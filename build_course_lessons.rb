@@ -4,11 +4,6 @@ require "json"
 
 ROOT = File.expand_path("..", __dir__)
 PATH = File.join(ROOT, "data/huayu/course_lessons.json")
-LANGS = %w[en ru vi de ind ja].freeze
-
-KINDS = %w[word collocation measure_word phrase character].freeze
-RANK = KINDS.each_with_index.to_h { |kind, index| [kind, index] }
-TASK_KINDS = %w[meaning word reading cloze reply street order pair].freeze
 
 PREFERRED = {
   "一個人" => ["ㄧˊ ˙ㄍㄜ ㄖㄣˊ", "yí ge rén"],
@@ -237,293 +232,65 @@ PREFERRED = {
 
 data = JSON.parse(File.read(PATH))
 lessons = data.fetch("lessons", []).sort_by { |lesson| lesson["number"] }
-stages = data.fetch("stages", [])
-
+stages = data.fetch("stages", []).sort_by { |stage| stage["order"].to_i }
 grammar = JSON.parse(File.read(File.join(ROOT, "data/huayu/grammar_lessons.json"))).to_h { |row| [row["slug"], row] }
 
-texts = lessons.flat_map { |lesson| lesson["vocabulary"].map { |word| word["zh"] } }.uniq
-best = {}
-Lexeme.where(kind: KINDS, text: texts).find_each do |lexeme|
-  current = best[lexeme.text]
-  best[lexeme.text] = lexeme if current.nil? || RANK[lexeme.kind] < RANK[current.kind]
-end
+texts = lessons.flat_map { |lesson| Array(lesson["vocabulary"]).map { |word| word["zh"] } }.uniq
+pairs = lessons.flat_map { |lesson| Array(lesson["vocabulary"]).map { |word| word.values_at("zh", "pos") } }
+entries = Huayu::CourseLessons.lexemes_for(pairs)
 
 unread = []
+unlinked = []
 unknown_grammar = []
 
 lessons.each do |lesson|
-  lesson["vocabulary"].each do |word|
-    override = PREFERRED[word["zh"]]
-    lexeme = best[word["zh"]]
-    if override
-      word["zhuyin"], word["pinyin"] = override
-    elsif lexeme && lexeme.readings["zhuyin"].present?
-      word["zhuyin"] = lexeme.readings["zhuyin"]
-      word["pinyin"] = lexeme.readings["pinyin"]
-    end
-
+  Array(lesson["vocabulary"]).each do |word|
+    lexeme = entries[[word["zh"], Huayu::CourseLessons.measure?(word["pos"])]]
+    reading = PREFERRED[word["zh"]] ||
+      (lexeme && lexeme.readings["zhuyin"].present? && lexeme.readings.values_at("zhuyin", "pinyin"))
+    word["zhuyin"], word["pinyin"] = reading if reading
     unread << "#{lesson["slug"]}: #{word["zh"]}" if word["zhuyin"].blank?
+    unlinked << "#{lesson["slug"]}: #{word["zh"]}" if lexeme.nil?
   end
 
-  lesson["grammar"].each do |ref|
-    unknown_grammar << "#{lesson["slug"]}: #{ref["slug"]}" unless grammar.key?(ref["slug"])
-  end
+  slugs = Array(lesson["grammar"]).map { |ref| ref["slug"] } +
+    lesson.dig("text", "lines").to_a.flat_map { |line| Array(line["grammar"]) } +
+    Array(lesson["tasks"]).filter_map { |task| task["grammar"].presence }
+  slugs.uniq.each { |slug| unknown_grammar << "#{lesson["slug"]}: #{slug}" unless grammar.key?(slug) }
 end
 
 analyzer = Huayu::TextAnalyzer.new(locale: :en)
+builder = Huayu::CourseTasks.new(lessons, segment: -> (text) { analyzer.segment(text) })
 
-POOL = lessons
-  .flat_map do |lesson|
-    lesson["vocabulary"].map { |word|
-      word.slice("zh", *LANGS, "pos", "zhuyin").merge("lesson" => lesson["number"])
-    }
-  end
-  .freeze
-
-REPLIES = lessons
-  .flat_map do |lesson|
-    lesson.dig("text", "lines").each_cons(2).filter_map do |first, second|
-      next if first["who"].nil? || second["who"].nil? || first["who"] == second["who"]
-
-      {"zh" => second["zh"], "lesson" => lesson["number"]}
-    end
-  end
-  .freeze
-
-STREET = lessons
-  .flat_map { |lesson| Array(lesson["usage"]).map { |entry| entry.merge("lesson" => lesson["number"]) } }
-  .freeze
-
-def gloss_of(word) = word.slice(*LANGS)
-
-def near(rng, candidates, correct, distinct)
-  candidates
-    .reject { |candidate| distinct.call(candidate, correct) }
-    .map { |candidate|
-      score = 0
-      score += 3 if candidate["pos"] && candidate["pos"] == correct["pos"]
-      score += 4 if (candidate["zh"].to_s.chars & correct["zh"].to_s.chars).any?
-      score += 2 if candidate["lesson"] == correct["lesson"]
-      if candidate["lesson"] && correct["lesson"]
-        gap = (candidate["lesson"] - correct["lesson"]).abs
-        score += 4 if gap <= 3
-        score += 2 if gap.between?(4, 8)
-        score -= 4 if gap > 15
-      end
-
-      score += 3 if candidate["zhuyin"].to_s.split.size == correct["zhuyin"].to_s.split.size
-      [score + rng.rand(4), candidate]
-    }
-    .sort_by { |score, candidate| [-score, candidate["zh"].to_s] }
-    .map(&:last)
-end
-
-def pick(rng, candidates, correct, distinct, count = 3)
-  chosen = []
-  near(rng, candidates, correct, distinct).each do |candidate|
-    break if chosen.size == count
-    next if chosen.any? { |taken| distinct.call(candidate, taken) }
-
-    chosen << candidate
-  end
-
-  chosen
-end
-
-def shuffled(rng, size)
-  order = (0...size).to_a
-  loop do
-    order = order.shuffle(random: rng)
-    break unless order.each_with_index.all? { |value, index| value == index }
-  end
-
-  order
-end
-
-def choice(rng, kind, correct, others, key, extra = {})
-  options = [correct] + others
-  order = shuffled(rng, options.size)
-  {"kind" => kind, "options" => order.map { |index| key.call(options[index]) }, "answer" => order.index(0)}.merge(extra)
-end
-
-SAME_WORD = -> (a, b) { a["zh"] == b["zh"] }
-SAME_GLOSS = -> (a, b) { a["zh"] == b["zh"] || a["en"] == b["en"] }
-SAME_LINE = -> (a, b) { a["zh"] == b["zh"] }
-
-def build_tasks(lesson, analyzer, rng, want_street: true)
-  vocab = lesson["vocabulary"].map { |word| word.merge("lesson" => lesson["number"]) }
-  lines = lesson.dig("text", "lines")
-  tasks = []
-  used = []
-
-  fresh = lambda do |minimum = 1|
-    candidates = vocab.reject { |word| used.include?(word["zh"]) || word["zh"].length < minimum }
-    candidates = vocab.reject { |word| word["zh"].length < minimum } if candidates.empty?
-    word = candidates[rng.rand(candidates.size)]
-    used << word["zh"]
-    word
-  end
-
-  2.times do
-    word = fresh.call
-    tasks <<
-      choice(
-        rng,
-        "meaning",
-        word,
-        pick(rng, POOL, word, SAME_GLOSS),
-        -> (other) { gloss_of(other) },
-        "zh" => word["zh"]
-      )
-  end
-
-  word = fresh.call
-  tasks <<
-    choice(rng, "word", word, pick(rng, POOL, word, SAME_WORD), -> (other) { other["zh"] }, "gloss" => gloss_of(word))
-
-  readable = vocab.select { |entry| entry["zhuyin"].present? && entry["zh"].length >= 2 && used.exclude?(entry["zh"]) }
-  readable = vocab.select { |entry| entry["zhuyin"].present? } if readable.empty?
-  if readable.any?
-    word = readable[rng.rand(readable.size)]
-    used << word["zh"]
-    tasks <<
-      choice(
-        rng,
-        "reading",
-        word,
-        pick(rng, POOL, word, SAME_WORD),
-        -> (other) { other["zh"] },
-        "zh" => word["zhuyin"]
-      )
-  end
-
-  cloze = []
-  lines.each do |line|
-    break if cloze.size >= 2
-
-    hit = vocab.find do |entry|
-      entry["zh"].length >= 2 &&
-        line["zh"].scan(entry["zh"]).size == 1 &&
-        cloze.none? { |_, taken| taken["zh"] == entry["zh"] }
-    end
-
-    cloze << [line, hit] if hit
-  end
-
-  cloze.each do |line, word|
-    tasks <<
-      choice(
-        rng,
-        "cloze",
-        word,
-        pick(rng, POOL, word, SAME_WORD),
-        -> (other) { other["zh"] },
-        "zh" => line["zh"].sub(word["zh"], "＿＿"),
-        "gloss" => line.slice(*LANGS)
-      )
-  end
-
-  turns = lines.each_cons(2).select { |a, b| a["who"] && b["who"] && a["who"] != b["who"] }
-  if turns.any?
-    ask, answer = turns[rng.rand(turns.size)]
-    others = REPLIES.reject { |reply| reply["lesson"] == lesson["number"] }
-    close = others.select { |reply| (reply["lesson"] - lesson["number"]).abs <= 8 }
-    others = close if close.size >= 3
-    tasks <<
-      choice(
-        rng,
-        "reply",
-        {"zh" => answer["zh"]},
-        pick(rng, others, {"zh" => answer["zh"], "lesson" => lesson["number"]}, SAME_LINE),
-        -> (reply) { reply["zh"] },
-        "zh" => ask["zh"],
-        "gloss" => ask.slice(*LANGS)
-      )
-  end
-
-  short = lines.select { |line| line["zh"].delete("？！。，、「」…：").length.between?(5, 26) }
-  if short.any?
-    source = short[rng.rand(short.size)]
-    chunks = analyzer.segment(source["zh"].delete("？！。，、「」…：")).reject(&:blank?)
-    while chunks.size > 8
-      index = chunks.each_index.min_by { |i| i + 1 < chunks.size ? chunks[i].length + chunks[i + 1].length : 99 }
-      break if index.nil? || index + 1 >= chunks.size
-
-      chunks = chunks[0...index] + [chunks[index] + chunks[index + 1]] + chunks[(index + 2)..]
-    end
-
-    if chunks.size.between?(3, 8)
-      tasks <<
-        {
-          "kind" => "order",
-          "gloss" => source.slice(*LANGS),
-          "chunks" => chunks,
-          "order" => shuffled(rng, chunks.size),
-          "answer" => 0
-        }
-    end
-  end
-
-  usable = lines.select { |line| line["zh"].length.between?(4, 18) }
-  pairs = if usable.size >= 4
-    usable.shuffle(random: rng).first(4).map { |line| line.slice("zh", *LANGS) }
-  else
-    vocab.shuffle(random: rng).first(4).map { |word| word.slice("zh", *LANGS) }
-  end
-
-  tasks << {"kind" => "pair", "pairs" => pairs, "order" => shuffled(rng, pairs.size), "answer" => 0} if pairs.size == 4
-
-  own = Array(lesson["usage"])
-  if want_street && own.any?
-    entry = own[rng.rand(own.size)]
-    others = STREET.reject { |row| row["lesson"] == lesson["number"] || row["street"] == entry["street"] }
-    distractors = pick(rng, others, entry, -> (a, b) { a["street"] == b["street"] }, 3).map { |row|
-      {"zh" => row["street"]}
-    }
-    if distractors.size == 3
-      tasks <<
-        choice(
-          rng,
-          "street",
-          {"zh" => entry["street"]},
-          distractors,
-          -> (row) { row["zh"] },
-          "zh" => entry["standard"]
-        )
-    end
-  end
-
-  tasks
-end
-
-lessons.each { |lesson| lesson["exercises"] = build_tasks(lesson, analyzer, Random.new(lesson["number"] * 7919 + 13)) }
+lessons.each { |lesson| lesson["exercises"] = builder.exercises(lesson, Random.new(lesson["number"] * 7919 + 13)) }
 
 stages.each do |stage|
   own = lessons.select { |lesson| lesson["stage"] == stage["slug"] }
-  next stage["exam"] = [] if own.empty?
-
-  rng = Random.new(stage["order"].to_i * 104_729 + 7)
-  drawn = own.flat_map { |lesson|
-    build_tasks(lesson, analyzer, Random.new(lesson["number"] * 31 + stage["order"].to_i), want_street: false)
-  }
-  by_kind = drawn.group_by { |task| task["kind"] }
-  wanted = {"meaning" => 6, "word" => 3, "reading" => 3, "cloze" => 4, "reply" => 2, "order" => 1, "pair" => 1}
-  exam = wanted.flat_map { |kind, count| Array(by_kind[kind]).shuffle(random: rng).first(count) }.compact
-  exam += drawn.shuffle(random: rng).first(20 - exam.size) if exam.size < 20
-  stage["exam"] = exam.shuffle(random: rng)
+  stage["exam"] = own.empty? ? [] : builder.exam(stage, own)
 end
 
-File.write(PATH, JSON.pretty_generate({"stages" => stages, "lessons" => lessons}))
+File.write(PATH, JSON.pretty_generate(data.merge("stages" => stages, "lessons" => lessons)))
 
-short = lessons.select { |lesson| lesson["exercises"].size < 6 }
-strange = lessons.flat_map { |lesson| lesson["exercises"] }.reject { |task| TASK_KINDS.include?(task["kind"]) }
+short = lessons.select { |lesson| lesson["exercises"].size < Huayu::CourseTasks::TARGET }
+unused = PREFERRED.keys - texts
+spoken = lessons.flat_map { |lesson| lesson.dig("text", "lines").to_a.map { |line| line["zh"] } }.join("\n")
+absent = unused.reject { |word| spoken.include?(word) }
+
+def listed(title, rows)
+  puts("#{title}: #{rows.size}")
+  rows.each { |row| puts("  #{row}") }
+end
 
 puts(
   "lessons #{lessons.size}, tasks #{lessons.sum { |lesson| lesson["exercises"].size }}, exams #{stages.sum { |stage| stage["exam"].size }}"
 )
-puts("words without a reading: #{unread.size}")
-unread.first(30).each { |row| puts("  #{row}") }
-puts("grammar slugs that do not exist: #{unknown_grammar.size}")
-unknown_grammar.first(30).each { |row| puts("  #{row}") }
-puts("lessons with fewer than six tasks: #{short.size}")
-puts("tasks of an unknown kind: #{strange.size}")
+listed("words without a reading", unread)
+listed("grammar slugs that do not exist", unknown_grammar.uniq)
+listed(
+  "lessons with fewer than #{Huayu::CourseTasks::TARGET} exercises",
+  short.map { |lesson| "#{lesson["number"]} #{lesson["slug"]}: #{lesson["exercises"].size}" }
+)
+listed("tasks of an unknown kind", builder.unknown_kinds.uniq)
+listed("authored tasks that could not be built", builder.problems.uniq)
+listed("vocabulary words with no lexeme to link to", unlinked)
+puts("preferred readings not in any vocabulary list: #{unused.size}, of them absent from every line: #{absent.size}")
