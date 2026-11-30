@@ -44,6 +44,14 @@ stages.each do |stage|
   stage["exam"] = own.empty? ? [] : builder.exam(stage, own)
 end
 
+missing = builder.missing_extras.uniq
+unless missing.empty?
+  abort(
+    "order sentences with no authored extras in data/huayu/course_order_extras.json:\n" +
+      missing.map { |sentence| "  #{sentence}" }.join("\n")
+  )
+end
+
 File.write(PATH, JSON.pretty_generate(data.merge("stages" => stages, "lessons" => lessons)))
 
 short = lessons.select { |lesson| lesson["exercises"].size < Huayu::CourseTasks::TARGET }
@@ -64,4 +72,5 @@ listed(
 )
 listed("tasks of an unknown kind", builder.unknown_kinds.uniq)
 listed("authored tasks that could not be built", builder.problems.uniq)
+listed("lessons with no line that fits a word order task", builder.unplaced_orders.uniq)
 listed("vocabulary words with no lexeme to link to", unlinked)
