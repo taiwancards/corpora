@@ -14,7 +14,16 @@ module Tocfl
     PASSAGE_MARK = /\A[（(]\s*[一二三四五六七八九十]+\s*[)）]\z/
     INTRO_HINT = /\A(以下是|下面是|請聽|請你|請閱讀|請看)/
     SENTENCE_END = /[。！？」』…]\z/
+    KANA = /[ぁ-ゟ゠-ヿ]/
+    LATIN = /[A-Za-zÀ-ɏḀ-ỿ]/
     MIN_PICTURE = 22
+    WORD_GAP = 1.0
+    MIN_SIDE = 12
+    MIN_PIECE = 4
+    ATTACH = 20
+    REACH = 200
+    SLIVER = 8
+    SHARE = 0.4
 
     Anchor = Data.define(:number, :page, :token)
     Instruction = Data.define(:rows, :text)
@@ -63,6 +72,13 @@ module Tocfl
     def stray_previews = @previews || {}
 
     def shadow_tokens = (@shadow_tokens ||= Set.new.compare_by_identity)
+
+    def markers
+      @markers ||= begin
+        labels = @page_rows.values.flatten.flat_map(&:words).select { |token| token.text.match?(Text::LABEL_ONLY) }
+        labels + @anchors.map(&:token) + stray_previews.values.map(&:token)
+      end
+    end
 
     private
 
@@ -143,14 +159,29 @@ module Tocfl
     def directions(rows)
       body = rows.drop_while { |row| !row.compact_text.match?(START) }
       body = body.take_while { |row| !row.compact_text.match?(EXAMPLE) }
-      chinese, english = body.partition.with_index { |_row, index|
-        body[0..index].none? { |row| row.compact_text.match?(DIRECTIONS) }
-      }
+      turn = body.index { |row| translation?(row) } || body.size
+      chinese = body[0...turn]
+      translation = body[turn..]
+      compact = translation.any? { |row| row.compact_text.match?(KANA) }
       parts = [
         Text.join(chinese.map { |row| row.words.map(&:text).join(" ") }).gsub(/\s+/, ""),
-        Text.join(english.flat_map { |row| row.words.map(&:text) }).gsub(/\s+/, " ")
+        translation.map { |row| spaced(row.words) }.join(" ").gsub(/\s+/, compact ? "" : " ").strip
       ]
       parts.reject(&:empty?).join("\n").then { |text| text.empty? ? nil : text }
+    end
+
+    def spaced(words)
+      words.each_with_index.each_with_object(+"") do |(word, index), out|
+        out << " " if index.positive? && word.x0 - words[index - 1].x1 > WORD_GAP
+        out << word.text
+      end
+    end
+
+    def translation?(row)
+      text = row.compact_text
+      return true if text.match?(DIRECTIONS) || text.match?(KANA)
+
+      text.scan(LATIN).size > text.scan(Text::CJK).size
     end
 
     def candidate_anchors
@@ -307,12 +338,29 @@ module Tocfl
 
     def pictures_in(page, box, tokens = nil)
       tokens ||= tokens_in(page, box)
-      masks = tokens.map { |token|
+      page_box = document.page_box(page)
+      reach = Box.new(0, [box.y0 - REACH, 0].max, page_box.width, [box.y1 + REACH, page_box.height].min)
+      nearby = @page_tokens.fetch(page).select { |token| reach.intersects?(token.box) }
+      masks = (nearby + tokens).uniq.map { |token|
         token.box.pad(token.text.match?(Text::LABEL_ONLY) || token.text.match?(Text::ANCHOR) ? 4 : 1.5)
       }
-      components = document.components(page, box, masks: masks, merge: 9)
+      pieces = document.components(page, box, masks: masks, merge: 9).flat_map do |component|
+        bands(page, component, box, masks).map do |band|
+          [band, across(page, band, box, masks), sliver?(page, band, box, masks)]
+        end
+      end
+
+      solid = pieces.reject(&:last).map(&:first)
+      components = pieces.filter_map do |band, whole, sliver|
+        next if sliver && solid.none? { |other| !other.equal?(band) && distance(other, band) <= SLIVER }
+        next whole if box.contains_center?(whole)
+        next band if !sliver && band.height >= SHARE * whole.height
+
+        band if sliver && whole.height - band.height < SLIVER
+      end
+
       large, small = components.partition { |component|
-        component.width >= MIN_PICTURE && component.height >= MIN_PICTURE
+        [component.width, component.height].max >= MIN_PICTURE && [component.width, component.height].min >= MIN_SIDE
       }
       large = large.reject do |component|
         markers = tokens.count { |token|
@@ -322,16 +370,78 @@ module Tocfl
         markers >= 2 || (markers == 1 && tokens.count { |token| component.contains_center?(token.box) } > 3)
       end
 
-      small.select { |piece| piece.width >= 8 }.each do |piece|
-        host = large.find { |picture|
-          picture.overlap_x(piece) >= 0.5 * piece.width && (piece.y0 - picture.y1).between?(-2, 16)
-        }
-        next unless host
+      attach(large, small.select { |piece| piece.area >= MIN_PIECE })
+    end
 
-        large[large.index(host)] = Box.around([host, piece])
+    def bands(page, piece, box, masks)
+      touches = piece.y0 <= box.y0 + 2 || piece.y1 >= box.y1 - 2
+      return [piece] unless touches
+
+      rows = (piece.y0.floor...piece.y1.ceil).map { |y| inked_row?(page, piece, y, masks) }
+      runs = rows.each_with_index.chunk_while { |(a, _), (b, _)| a == b }.select { |run| run.first.first }
+      return [piece] if runs.size < 2
+
+      runs.filter_map do |run|
+        top = piece.y0.floor + run.first.last
+        bottom = piece.y0.floor + run.last.last + 1
+        document.ink_box(page, Box.new(piece.x0, top, piece.x1, bottom), masks: masks)
+      end
+    end
+
+    def sliver?(page, band, box, masks)
+      return false if band.height >= SLIVER
+
+      (band.y0 <= box.y0 + 2 && band.y0 >= 1 && inked_row?(page, band, band.y0 - 1, masks)) ||
+        (band.y1 >= box.y1 - 2 && inked_row?(page, band, band.y1, masks))
+    end
+
+    def across(page, piece, box, masks)
+      page_box = document.page_box(page)
+      parts = [piece]
+      if piece.y0 <= box.y0 + 2
+        above = Box.new(0, [box.y0 - REACH, 0].max, page_box.width, box.y0 + 1)
+        parts += document.components(page, above, masks: masks, merge: 3).select { |part|
+          part.overlap_x(piece).positive? && part.y1 >= box.y0 - 1
+        }
+      end
+
+      if piece.y1 >= box.y1 - 2
+        below = Box.new(0, box.y1 - 1, page_box.width, [box.y1 + REACH, page_box.height].min)
+        parts += document.components(page, below, masks: masks, merge: 3).select { |part|
+          part.overlap_x(piece).positive? && part.y0 <= box.y1 + 1
+        }
+      end
+
+      Box.around(parts)
+    end
+
+    def inked_row?(page, piece, y, masks)
+      !document.ink_box(page, Box.new(piece.x0, y, piece.x1, y + 1), masks: masks).nil?
+    end
+
+    def attach(large, small)
+      pending = small.dup
+      loop do
+        pairs = pending.filter_map do |piece|
+          index = large.each_index.min_by { |position| distance(large[position], piece) }
+          index && distance(large[index], piece) <= ATTACH ? [piece, index] : nil
+        end
+
+        break if pairs.empty?
+
+        pairs.each do |piece, index|
+          large[index] = Box.around([large[index], piece])
+          pending.delete(piece)
+        end
       end
 
       large
+    end
+
+    def distance(a, b)
+      across = [[a.x0, b.x0].max - [a.x1, b.x1].min, 0].max
+      down = [[a.y0, b.y0].max - [a.y1, b.y1].min, 0].max
+      [across, down].max
     end
 
     def parse_item(anchor, region, page)
@@ -483,18 +593,6 @@ module Tocfl
 
           options[index] = options[index].with(picture: Box.around([options[index].picture, piece]))
           true
-        end
-
-        options = options.map do |option|
-          next option unless option.picture
-
-          covering = ordered.map(&:last).select { |label|
-            label.box.overlap_x(option.picture) > 0 && label.y1 > option.picture.y0 && label.y1 < option.picture.y0 + 15
-          }
-          next option if covering.empty?
-
-          trimmed = Box.new(option.picture.x0, covering.map(&:y1).max + 1, option.picture.x1, option.picture.y1)
-          option.with(picture: document.ink_box(page, trimmed) || trimmed)
         end
 
         top = ordered.first[0].y0

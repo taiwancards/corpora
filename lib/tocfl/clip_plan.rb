@@ -9,6 +9,7 @@ module Tocfl
     SHARED = /\A(\d)-(\d{1,3})-0\z/
     ITEM = /\A(\d)-(\d{1,3})(?:-1)?\z/
     SEQUENTIAL = /\A\d{3}\z/
+    ANNOUNCEMENT = 15
 
     attr_reader :opening, :closing, :intros, :timelines, :problems, :scheme
 
@@ -74,6 +75,10 @@ module Tocfl
         else
           @intros[part].concat(list)
         end
+      end
+
+      if @opening.empty? && @intros[1].size > 1 && @intros[1].first.seconds < ANNOUNCEMENT
+        @opening << @intros[1].shift
       end
 
       @part_groups.each do |groups|

@@ -13,6 +13,7 @@ module Tocfl
     OUTPUT_DPI = 200
     INK_LEVEL = 235
     SOLID_LEVEL = 210
+    FAINT_LEVEL = 245
     WORD = %r{<word xMin="([\d.]+)" yMin="([\d.]+)" xMax="([\d.]+)" yMax="([\d.]+)">(.*?)</word>}
     PAGE = /<page width="([\d.]+)" height="([\d.]+)">/
 
@@ -138,6 +139,37 @@ module Tocfl
       end
 
       file
+    end
+
+    def fine(page)
+      @lock.synchronize do
+        return @fine.last if @fine&.first == page
+
+        @fine = [
+          page,
+          begin
+            file = File.join(cache_dir, "p#{page}-#{OUTPUT_DPI}.pgm")
+            unless File.exist?(file)
+              run(
+                "pdftoppm",
+                "-r",
+                OUTPUT_DPI.to_s,
+                "-gray",
+                "-f",
+                page.to_s,
+                "-l",
+                page.to_s,
+                "-singlefile",
+                path,
+                file.delete_suffix(".pgm")
+              )
+            end
+
+            Ink.read(file)
+          end
+        ]
+        @fine.last
+      end
     end
 
     def ink_box(page, box, masks: [])

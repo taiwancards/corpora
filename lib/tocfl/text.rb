@@ -13,8 +13,9 @@ module Tocfl
     CJK = /[㐀-鿿豈-﫿]/
     PUNCTUATION_START = /\A[，。、；：？！」』）)】,.;:?!]/
     BLANK = "＿＿"
-    MISENCODED = /[帄帅頇詴尌爮緐乊亯]/
-    MISENCODED_AMBIGUOUS = /付/
+    WIDE_PUNCTUATION = /[\u3000-\u303F\uFF01-\uFF0F\uFF1A-\uFF20\uFF3B-\uFF40\uFF5B-\uFF65─—…《》「」『』]/
+    MISENCODED = /[帄帅頇詴尌爮緐乊亯孙爯]/
+    MISENCODED_AMBIGUOUS = /[付仙]/
 
     module_function
 
@@ -42,7 +43,6 @@ module Tocfl
       unit = word.box.width / [cumulative.last, 0.5].max
       ranges.map do |from, to|
         piece = raw[from...to].strip
-        piece = "(#{Regexp.last_match(1)})" if piece.match(LABEL_ONLY)
         box = Box.new(
           word.box.x0 + (cumulative[from] * unit),
           word.box.y0,
@@ -65,6 +65,7 @@ module Tocfl
             out.end_with?(BLANK) ||
             token.start_with?(BLANK) ||
             (cjk_edge?(out[-1]) && cjk_edge?(token[0])) ||
+            out[-1].match?(WIDE_PUNCTUATION) ||
             token.match?(PUNCTUATION_START)
           out << token
         else
@@ -73,7 +74,7 @@ module Tocfl
       end
     end
 
-    def cjk_edge?(char) = char.match?(CJK) || char.match?(/[　-〿＀-￯「」『』]/)
+    def cjk_edge?(char) = char.match?(CJK) || char.match?(/[　-〿＀-￯「」『』□]/)
 
     def normalize(text)
       text

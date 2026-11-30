@@ -12,13 +12,15 @@ require_relative "lib/tocfl/cover"
 require_relative "lib/tocfl/scale"
 
 root = File.expand_path("..", __dir__)
+option = -> (name) { ARGV.find { |arg| arg.start_with?("--#{name}=") }&.split("=", 2)&.last }
 papers_dir = File.join(root, "data/tocfl_official/papers")
-media_dir = File.join(root, "media/tocfl_official")
-bundles_dir = File.join(root, "data/tocfl_official/bundles")
+media_dir = File.expand_path(option.call("media") || File.join(root, "media/tocfl_official"))
+bundles_dir = File.expand_path(option.call("out") || File.join(root, "data/tocfl_official/bundles"))
 out = File.join(root, "data/huayu/tocfl_papers.json")
 only = ARGV.reject { |arg| arg.start_with?("--") }.to_set
 skip_bundles = ARGV.include?("--keys-only")
 write_index = ARGV.include?("--write-index")
+abort("--write-index records data/ paths and cannot be combined with --out") if write_index && option.call("out")
 
 unless File.directory?(papers_dir)
   puts("no official papers under #{papers_dir}")
@@ -280,3 +282,6 @@ reports.each do |report|
   report[:problems].first(12).each { |problem| puts("    ! #{problem}") }
   puts("    ! … #{report[:problems].size - 12} more") if report[:problems].size > 12
 end
+
+failed = reports.select { |report| report[:problems].any? { |problem| problem.start_with?("build failed") } }
+abort("#{failed.size} bundles failed: #{failed.map { |report| report[:slug] }.join(", ")}") if failed.any?
