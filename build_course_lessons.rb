@@ -29,7 +29,7 @@ lessons.each do |lesson|
   end
 
   slugs = Array(lesson["grammar"]).map { |ref| ref["slug"] } +
-    lesson.dig("text", "lines").to_a.flat_map { |line| Array(line["grammar"]) } +
+    Huayu::CourseBlocks.all_parts(lesson["text"]).flat_map { |line| Array(line["grammar"]) } +
     Array(lesson["tasks"]).filter_map { |task| task["grammar"].presence }
   slugs.uniq.each { |slug| unknown_grammar << "#{lesson["slug"]}: #{slug}" unless grammar.key?(slug) }
 end
@@ -74,3 +74,4 @@ listed("tasks of an unknown kind", builder.unknown_kinds.uniq)
 listed("authored tasks that could not be built", builder.problems.uniq)
 listed("lessons with no line that fits a word order task", builder.unplaced_orders.uniq)
 listed("vocabulary words with no lexeme to link to", unlinked)
+listed("blocks, targets, links or recycled words that fail the course check", Huayu::CourseCheck.new(data).call)
