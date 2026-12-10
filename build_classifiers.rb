@@ -94,6 +94,11 @@ NOT_A_NOUN = %w[
 ]
   .to_set
 
+CURATED = [
+  %w[位 攝影師],
+  %w[名 攝影師]
+].to_set.freeze
+
 EXCLUDE = [
   %w[行 博物館],
   %w[行 遺址],
@@ -325,7 +330,10 @@ tocfl, moe_pos = parts_of_speech
 tocfl_nouns = tocfl.filter_map { |word, pos| word if pos.to_s.split("/").include?("N") }.to_set
 moe_nouns = moe_pos.filter_map { |word, tags| word if tags.include?("名") }.to_set
 
+curated_nouns = CURATED.map(&:last).to_set
+
 noun_test = lambda do |word|
+  return true if curated_nouns.include?(word)
   return false if NOT_A_NOUN.include?(word) || word.match?(/\A#{NUM_RUN}\z/)
   return tocfl_nouns.include?(word) if word.length == 1
 
@@ -341,7 +349,7 @@ from_cedict = cedict_pairs(words).select { |(classifier, _), _| classifiers.incl
 from_corpus, loose, usage, sentences = corpus_pairs(classifiers, words, noun_test)
 
 pairs = {}
-(from_moe | from_cedict.keys.to_set | from_corpus.keys.to_set).each do |pair|
+(from_moe | from_cedict.keys.to_set | from_corpus.keys.to_set | CURATED).each do |pair|
   classifier, noun = pair
   next if NOT_A_NOUN.include?(noun)
 
@@ -349,6 +357,7 @@ pairs = {}
   sources << "moe" if from_moe.include?(pair)
   sources << "cedict" if from_cedict.key?(pair)
   sources << "corpus" if from_corpus.key?(pair)
+  sources << "curated" if CURATED.include?(pair)
 
   (pairs[classifier] ||= []) <<
     {
@@ -386,7 +395,7 @@ kept = ours.sort.to_h do |classifier, category|
   allowed = NOUN_CATEGORIES.include?(category)
   chosen = pairs.fetch(classifier, []).select { |row|
     !EXCLUDE.include?([classifier, row["noun"]]) &&
-      ((%w[moe cedict] & row["sources"]).any? || (allowed && row["count"] >= MIN_CORPUS))
+      ((%w[moe cedict curated] & row["sources"]).any? || (allowed && row["count"] >= MIN_CORPUS))
   }
   [classifier, {"usage" => usage.fetch(classifier, 0), "nouns" => chosen}]
 end
