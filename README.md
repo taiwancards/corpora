@@ -33,8 +33,9 @@ variables at your own copies of the sources.
 Attribution and license transparency. Home pages only: no download endpoints or
 credentials, here or in the scripts.
 
-Fifteen of the twenty are natively composed in Taiwan. Three are mechanically
-converted to Taiwan orthography and two are translated from English; they are
+Eighteen of the twenty-three in `content_sources.json` are natively composed in
+Taiwan. Three are mechanically converted to Taiwan orthography and two are
+translated from English; they are
 tagged as such on the `production` axis, counted for comparison, and excluded
 from the reference model. The origin filter runs on every source, and the
 lexical detectors fire on the converted and translated ones alone.
@@ -47,17 +48,16 @@ lexical detectors fire on the converted and translated ones alone.
 | [教育部重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) — MOE Revised Dictionary                    | academic    | CC BY-ND 3.0 TW                                 |
 | [教育部國語辭典簡編本](https://dict.concised.moe.edu.tw/) — MOE Concised Dictionary                      | academic    | CC BY-ND 3.0 TW                                 |
 | [教育部成語典](https://dict.idioms.moe.edu.tw/) — MOE Dictionary of Idioms                               | literary    | CC BY-ND 3.0 TW                                 |
-| [國家教育研究院 TBCL](https://coct.naer.edu.tw/) — NAER proficiency benchmark examples                   | colloquial  | NAER open government declaration                |
+| [國家教育研究院 TBCL](https://coct.naer.edu.tw/page.jsp?ID=41) — NAER proficiency benchmark examples     | colloquial  | CC BY 4.0; NAER open government declaration     |
 | [樂詞網](https://terms.naer.edu.tw/) — NAER bilingual terminology, signage and counters                  | official    | NAER open government declaration                |
 | [全國姓名統計分析](https://www.ris.gov.tw/) — Ministry of the Interior naming statistics                 | reference   | OGDL v1                                         |
 | [全字庫 CNS 11643](https://www.cns11643.gov.tw/) — components, stroke order, zhuyin, syllable recordings | reference   | OGDL v1 or SIL OFL 1.1                          |
-| [小學堂](https://xiaoxue.iis.sinica.edu.tw/) — 廣韻 rhyme tables, Academia Sinica                        | reference   | CC0 1.0                                         |
+| [小學堂](https://xiaoxue.iis.sinica.edu.tw/) — 廣韻 rhyme tables, Academia Sinica                        | reference   | Public Domain Mark 1.0                          |
 | [立法院開放資料](https://data.ly.gov.tw/) — Legislative Yuan Open Data                                   | colloquial  | OGDL v1                                         |
 | [新北市政府開放資料](https://data.ntpc.gov.tw/) — New Taipei City press releases                         | publicistic | Copyright Act art. 9 + OGDL v1                  |
-| ROC ministry press releases                                                                              | publicistic | Copyright Act art. 9 (not subject to copyright) |
 | [Mozilla Common Voice](https://commonvoice.mozilla.org/) (zh-TW)                                         | colloquial  | CC0 1.0                                         |
 | [維基百科](https://zh.wikipedia.org/) — Chinese Wikipedia                                                | academic    | CC BY-SA 4.0                                    |
-| [維基詞典](https://zh.wiktionary.org/) — Wiktionary                                                      | academic    | CC BY-SA 4.0                                    |
+| [維基詞典](https://en.wiktionary.org/) — English Wiktionary, Chinese entries                             | academic    | CC BY-SA 4.0                                    |
 | [維基導遊](https://zh.wikivoyage.org/) — Wikivoyage, Taiwan articles                                     | publicistic | CC BY-SA 4.0                                    |
 | [維基文庫](https://zh.wikisource.org/) — Taiwanese vernacular literature                                 | literary    | public domain                                   |
 
@@ -110,7 +110,7 @@ and peak resident size for anything run through twpipeline are recorded in
 
 Viterbi over Kneser–Ney bigrams with a token penalty, EM re-segmentation,
 entropy pruning. Frequency dispersion-corrected by deviation of proportions.
-Gold set of 510 cases; bigram over unigram at p < 1e-6 (McNemar), confirmed by
+Gold set of 530 cases; bigram over unigram at p < 1e-6 (McNemar), confirmed by
 paired bootstrap over F1. Collocation significance by Dunning's log-likelihood,
 ranked by logDice. Phonetic series scored by modal 廣韻 rhyme group over the
 members sharing a component; confusability by inverse-document-frequency

@@ -39,8 +39,25 @@ preferred = {
   "了" => ["˙ㄌㄜ", "le"],
   "個" => ["˙ㄍㄜ", "ge"],
   "誰" => ["ㄕㄟˊ", "shéi"],
-  "和" => ["ㄏㄢˋ", "hàn"]
+  "和" => ["ㄏㄢˋ", "hàn"],
+  "著" => ["˙ㄓㄜ", "zhe"],
+  "啦" => ["˙ㄌㄚ", "la"],
+  "喔" => ["˙ㄛ", "o"],
+  "咧" => ["˙ㄌㄧㄝ", "lie"],
+  "累" => ["ㄌㄟˋ", "lèi"],
+  "給" => ["ㄍㄟˇ", "gěi"],
+  "與" => ["ㄩˇ", "yǔ"],
+  "幾" => ["ㄐㄧˇ", "jǐ"],
+  "喝" => ["ㄏㄜ", "hē"],
+  "更" => ["ㄍㄥˋ", "gèng"],
+  "差" => ["ㄔㄚ", "chā"],
+  "幹嘛" => ["ㄍㄢˋ ㄇㄚˊ", "gàn má"]
 }
+
+spoken = lessons
+  .flat_map { |lesson| lesson["examples"] }
+  .select { |example| example["zhuyin"] }
+  .to_h { |example| [example["zh"].gsub(/\P{Han}/, ""), example.slice("zhuyin", "pinyin")] }
 
 reading_of = lambda do |lexeme, key|
   set = lexeme.reading_set.first || {}
@@ -66,8 +83,8 @@ reading = lambda do |text|
   text.scan(/\p{Han}+/).each do |piece|
     segment.call(piece).each do |part|
       if (override = preferred[part])
-        zhuyin << override[0]
-        pinyin << override[1]
+        zhuyin.concat(override[0].split)
+        pinyin.concat(override[1].split)
         next
       end
 
@@ -91,7 +108,7 @@ reading = lambda do |text|
   {"zhuyin" => zhuyin.join(" "), "pinyin" => pinyin.join(" ")}
 end
 
-readings = wanted.to_h { |text| [text, reading.call(text)] }
+readings = wanted.to_h { |text| [text, spoken[text] || reading.call(text)] }
 
 added = 0
 missing = []

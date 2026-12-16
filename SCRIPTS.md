@@ -143,7 +143,7 @@ decisions themselves live there and are shared with the Rails application.
 
 Segmentation is Viterbi decoding over a Kneser–Ney bigram model with a token
 penalty, refined by EM re-segmentation and pruned by the entropy criterion.
-It is evaluated on a 510-case gold set; the bigram model beats the unigram
+It is evaluated on a 530-case gold set; the bigram model beats the unigram
 baseline at p < 1e-6 by McNemar's test, confirmed by a 10,000-round paired
 bootstrap.
 

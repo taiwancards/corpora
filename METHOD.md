@@ -12,7 +12,7 @@ only where it outscores the alternative on the gold set.
 Viterbi over a Kneser–Ney bigram model with a token penalty, refined by EM
 re-segmentation, pruned by the relative-entropy criterion of Stolcke (1998).
 
-Gold set of 510 cases. Bigram over unigram at p < 1e-6 (McNemar), confirmed by a
+Gold set of 530 cases. Bigram over unigram at p < 1e-6 (McNemar), confirmed by a
 10,000-round paired bootstrap over F1.
 
 ## Frequency
