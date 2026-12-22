@@ -225,8 +225,8 @@ module CangjieContent
               "char" => "車",
               "pieces" => %w[十 田 十],
               "why" => {
-                "ru" => "Сверху вниз: перекладина, квадрат с начинкой, снова перекладина.",
-                "en" => "Top to bottom: a bar, a filled square, another bar."
+                "ru" => "Сверху вниз: крест, квадрат с начинкой, снова крест.",
+                "en" => "Top to bottom: a cross, a filled square, another cross."
               }
             },
             {
@@ -415,8 +415,8 @@ module CangjieContent
               "char" => "書",
               "pieces" => %w[聿 土 日],
               "why" => {
-                "ru" => "Кисть — голова. Тело 曰 съедается вместе с перекладиной: 土 и 日.",
-                "en" => "The brush is the head. The body takes the bar and the sun: 土 and 日."
+                "ru" => "Кисть 聿 — голова: от неё берут 中 и последний кусок 土. Тело 曰 — солнце, 日.",
+                "en" => "The brush 聿 is the head: it gives 中 and ends on 土. The body 曰 is the sun, 日."
               }
             },
             {

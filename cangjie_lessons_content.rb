@@ -759,8 +759,8 @@ module CangjieContent
               "char" => "取",
               "pieces" => %w[耳 十 又],
               "why" => {
-                "ru" => "Голова 耳 не буква, поэтому берут её первый кусок 「⺊」 и последний 十. Тело 又 — вода.",
-                "en" => "The head 耳 is not a letter, so it gives its first piece 「⺊」 and its last 十. The body 又 is water."
+                "ru" => "Голова 耳 не буква, поэтому берут её первый кусок 「𠃑」 и последний 十. Тело 又 — вода.",
+                "en" => "The head 耳 is not a letter, so it gives its first piece 「𠃑」 and its last 十. The body 又 is water."
               }
             }
           ]
@@ -925,8 +925,8 @@ module CangjieContent
           "kind" => "note",
           "tone" => "info",
           "text" => {
-            "ru" => "土 стоит на клавише G недалеко от 木 (D) и 十 (J). Все три часто встречаются в теле знака подряд: 時 — 日土木戈.",
-            "en" => "土 sits on G, near 木 (D) and 十 (J). All three often turn up in a row inside a body: 時 is 日土木戈."
+            "ru" => "土 стоит на клавише G недалеко от 木 (D) и 十 (J). 土 и 木 часто идут в теле знака подряд: 時 — 日土木戈.",
+            "en" => "土 sits on G, near 木 (D) and 十 (J). 土 and 木 often turn up in a row inside a body: 時 is 日土木戈."
           }
         }
       ],

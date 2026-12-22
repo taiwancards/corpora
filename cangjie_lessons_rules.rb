@@ -236,8 +236,8 @@ module CangjieContent
               "char" => "由",
               "wrong" => "la",
               "why" => {
-                "ru" => "Внутри рамки есть черта — значит 田, а не 日.",
-                "en" => "There is a bar inside the frame, so 田 and not 日."
+                "ru" => "Вертикаль продолжается внутри рамки и пересекает черту — значит 田, а не 日.",
+                "en" => "The vertical runs on inside the frame and crosses the bar, so 田 and not 日."
               }
             },
             {
@@ -396,16 +396,16 @@ module CangjieContent
               "char" => "粵",
               "pieces" => %w[丿 田 一 𠃊 コ],
               "why" => {
-                "ru" => "Последний код — уголок コ. Дерево внутри него не набирается.",
-                "en" => "The last code is the コ corner. The tree inside it is never typed."
+                "ru" => "Голова заканчивается замкнутой рамкой: берут только контур 田, а 米 внутри пропускают. Последний код — уголок コ.",
+                "en" => "The head ends on a closed frame: only its outline 田 is taken, and the 米 inside is skipped. The last code is the コ corner."
               }
             },
             {
               "char" => "夠",
               "pieces" => %w[𠂊 𠂊 勹 口],
               "why" => {
-                "ru" => "Последний код тела — обёртка 勹, а точка внутри пропущена.",
-                "en" => "The body's last code is the 勹 wrap; the dot inside it is skipped."
+                "ru" => "Голова 多 заканчивается крюком 𠂊, а точка внутри него пропущена.",
+                "en" => "The head 多 ends on the 𠂊 hook; the dot inside it is skipped."
               }
             },
             {
@@ -532,8 +532,8 @@ module CangjieContent
       stage: "exceptions",
       title: {"ru" => "Составные знаки", "en" => "Compound characters"},
       lede: {
-        "ru" => "Семь форм, которые всегда — где угодно в знаке — берут ровно два кода: первый и последний.",
-        "en" => "Seven shapes that always take exactly two codes — first and last — wherever they turn up."
+        "ru" => "Шесть форм, которые всегда — где угодно в знаке — берут ровно два кода: первый и последний.",
+        "en" => "Six shapes that always take exactly two codes — first and last — wherever they turn up."
       },
       blocks: [
         {

@@ -85,6 +85,7 @@ Produces the files the application reads at runtime.
 | `build_moe_revised.rb`         | senses of the unabridged dictionary, trimmed to the learner-relevant head                                          | `bundle exec ruby corpora/build_moe_revised.rb`                                               |
 | `build_naer.rb`                | bilingual signage, counter and culture terminology                                                                 | `bundle exec ruby corpora/build_naer.rb`                                                      |
 | `build_names.rb`               | surname and given-name frequencies from the national naming statistics                                             | `bundle exec ruby corpora/build_names.rb`                                                     |
+| `build_given_names.rb`         | given-name characters, pairs and tone patterns, counted from Wikidata labels as people write them; dry without `--write` | `bundle exec ruby corpora/build_given_names.rb --write`                                       |
 | `build_grammar_examples.rb`    | corpus sentences that attest each grammar point                                                                    | `bin/rails runner corpora/build_grammar_examples.rb`                                          |
 | `annotate_grammar_examples.rb` | zhuyin, pinyin, segments and sentence links on every grammar example                                               | `bin/rails runner corpora/annotate_grammar_examples.rb`                                       |
 | `build_grammar_glossary.rb`    | readings for every Han run in a grammar lesson; adds what is missing and leaves existing entries alone             | `bin/rails runner corpora/build_grammar_glossary.rb`                                          |
@@ -149,3 +150,9 @@ bootstrap.
 
 Frequency uses deviation of proportions for dispersion, so a word that occurs
 often but only in one register is not treated as common.
+
+## Cangjie textbook: do not rerun
+
+`build_cangjie_lessons.rb` and `cangjie_lessons_*.rb` hold only Russian and English, in an older wording.
+A rerun overwrites `data/huayu/cangjie_lessons.json` and drops vi, de, ind and ja. No task calls them; edit the
+data file instead.
