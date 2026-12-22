@@ -54,6 +54,11 @@ module Cyrillic
     Syllable.new(initial:, final: rest)
   end
 
+  def standard?(pinyin)
+    parsed = parse(pinyin)
+    parsed.final == "-i" || (Taiwan::INITIALS.key?(parsed.initial) && Taiwan::FINALS.key?(parsed.final))
+  end
+
   def plain(pinyin)
     pinyin
       .to_s
@@ -87,7 +92,7 @@ module Cyrillic
       "h" => "х",
       "j" => "дз",
       "q" => "ч",
-      "x" => "щ",
+      "x" => "с",
       "zh" => "дж",
       "ch" => "ч",
       "sh" => "ш",
@@ -118,7 +123,7 @@ module Cyrillic
       "io" => "ё",
       "ie" => "е",
       "iao" => "яо",
-      "iou" => "иу",
+      "iou" => "ю",
       "ian" => "ен",
       "in" => "ин",
       "iang" => "ян",
@@ -126,7 +131,7 @@ module Cyrillic
       "iong" => "юн",
       "u" => "у",
       "ua" => "уа",
-      "uo" => "уо",
+      "uo" => "о",
       "uai" => "уай",
       "uei" => "уэй",
       "uan" => "уан",
@@ -139,12 +144,52 @@ module Cyrillic
       "ün" => "юн"
     }.freeze
 
-    ZERO_FINALS = FINALS.merge("iou" => "ю", "uen" => "уэн").freeze
+    ZERO_FINALS = FINALS
+      .merge(
+        "uo" => "во",
+        "ua" => "ва",
+        "uai" => "вай",
+        "uei" => "вэй",
+        "uan" => "ван",
+        "uen" => "вэн",
+        "uang" => "ван",
+        "ueng" => "вэн"
+      )
+      .freeze
 
-    HARD_AFTER = {"я" => "а", "ё" => "о", "ю" => "у", "е" => "е", "и" => "и"}.freeze
-    APICAL = {"zh" => "и", "ch" => "ы", "sh" => "и", "r" => "и", "z" => "ы", "c" => "ы", "s" => "ы"}.freeze
+    APICAL = {"zh" => "и", "ch" => "и", "sh" => "и", "r" => "и", "z" => "ы", "c" => "ы", "s" => "ы"}.freeze
 
     module_function
+
+    def syllable(pinyin)
+      parsed = Cyrillic.parse(pinyin)
+      if parsed.final == "-i"
+        return APICAL.fetch(parsed.initial).then { |vowel| INITIALS.fetch(parsed.initial) + vowel }
+      end
+
+      return ZERO_FINALS.fetch(parsed.final) if parsed.initial.empty?
+      return "чиу" if parsed.initial == "q" && parsed.final == "iou"
+
+      INITIALS.fetch(parsed.initial) + FINALS.fetch(parsed.final)
+    end
+  end
+
+  module FormerTaiwan
+    INITIALS = Taiwan::INITIALS.merge("x" => "щ").freeze
+    FINALS = Taiwan::FINALS.merge("iou" => "иу", "uo" => "уо").freeze
+    ZERO_FINALS = FINALS.merge("iou" => "ю", "uen" => "уэн").freeze
+    HARD_AFTER = {"я" => "а", "ё" => "о", "ю" => "у", "е" => "е", "и" => "и"}.freeze
+    APICAL = Taiwan::APICAL.merge("ch" => "ы").freeze
+
+    module_function
+
+    def spellings(pinyin)
+      [syllable(pinyin), Taiwan.syllable(pinyin).sub(/\Aс(?=[яёюе])/, "щ")]
+        .select { |text|
+          text == syllable(pinyin) || text.start_with?("щ")
+        }
+        .uniq
+    end
 
     def syllable(pinyin)
       parsed = Cyrillic.parse(pinyin)
@@ -244,6 +289,8 @@ module Cyrillic
     APICAL = {"zh" => "и", "ch" => "и", "sh" => "и", "r" => "и", "z" => "ы", "c" => "ы", "s" => "ы"}.freeze
 
     module_function
+
+    def spellings(pinyin) = [syllable(pinyin)]
 
     def syllable(pinyin)
       parsed = Cyrillic.parse(pinyin)

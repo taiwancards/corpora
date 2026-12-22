@@ -422,6 +422,7 @@ class CyrillicTest < Minitest::Test
   def test_writes_every_standard_syllable_in_both_systems
     SYLLABLES.each do |syllable|
       refute_empty(Cyrillic::Taiwan.syllable(syllable), syllable)
+      refute_empty(Cyrillic::FormerTaiwan.syllable(syllable), syllable)
       refute_empty(Cyrillic::Palladius.syllable(syllable), syllable)
     end
   end
@@ -432,14 +433,14 @@ class CyrillicTest < Minitest::Test
 
   def test_writes_the_course_cast_as_it_sounds
     assert_equal("Дин", taiwan("dīng"))
-    assert_equal("Дан-щу", taiwan("dān", "xù", hyphen: true))
+    assert_equal("Дан-сю", taiwan("dān", "xù", hyphen: true))
     assert_equal("Лин", taiwan("lín"))
     assert_equal("Ан-ан", taiwan("ān", "ān", hyphen: true))
     assert_equal("Бо-хан", taiwan("bó", "hàn", hyphen: true))
-    assert_equal("Ю-щи", taiwan("yòu", "xī", hyphen: true))
-    assert_equal("Дзя-щан", taiwan("jiā", "xiáng", hyphen: true))
+    assert_equal("Ю-си", taiwan("yòu", "xī", hyphen: true))
+    assert_equal("Дзя-сян", taiwan("jiā", "xiáng", hyphen: true))
     assert_equal("И-дзюн", taiwan("yí", "jūn", hyphen: true))
-    assert_equal("Щао-мэй", taiwan("xiǎo", "měi", hyphen: true))
+    assert_equal("Сяо-мэй", taiwan("xiǎo", "měi", hyphen: true))
   end
 
   def test_keeps_aspiration_in_the_choice_of_letter
@@ -450,18 +451,49 @@ class CyrillicTest < Minitest::Test
     )
   end
 
-  def test_tells_the_palatal_from_the_retroflex_by_the_vowel_letter
-    refute_equal(taiwan("qí"), taiwan("chī"))
-    refute_equal(taiwan("qiáng"), taiwan("cháng"))
-    assert_equal("Чы", taiwan("chī"))
+  def test_never_writes_the_former_letters
+    assert_empty(SYLLABLES.map { |syllable| Cyrillic::Taiwan.syllable(syllable) }.grep(/щ|чы|уо|\Aу[аэ]/))
+    assert_equal(%w[qiu], SYLLABLES.select { |syllable| Cyrillic::Taiwan.syllable(syllable).include?("иу") })
   end
 
-  def test_tells_common_surnames_apart
-    assert_equal(%w[Лиу Лю], [taiwan("liú"), taiwan("lǚ")])
-    assert_equal(%w[Щу Ще Щао], [taiwan("xǔ"), taiwan("xiè"), taiwan("xiāo")])
+  def test_writes_x_as_an_ordinary_s
     assert_equal(
-      %w[Уан Джан Дзен Хуэй Гуэй],
-      [taiwan("wáng"), taiwan("zhāng"), taiwan("jiǎn"), taiwan("huī"), taiwan("guì")]
+      %w[Си Ся Сен Сян Сяо Се Син Син Сюн Сю Сю Сюэн Сюэ Сюн],
+      %w[xī xià xián xiāng xiǎo xiè xīn xìng xióng xiù xǔ xuān xuē xūn].map { |syllable|
+        taiwan(syllable)
+      }
+    )
+  end
+
+  def test_opens_a_syllable_with_v_except_for_wu
+    assert_equal(
+      %w[Ван Ван Вэй Вэн Вэн Во Ва Вай У],
+      %w[wáng wàn wèi wén wēng wǒ wá wài wú].map { |syllable| taiwan(syllable) }
+    )
+    assert_equal(%w[Хуан Хуэй Гуэй], %w[huáng huī guì].map { |syllable| taiwan(syllable) })
+  end
+
+  def test_shortens_the_glides_after_a_consonant
+    assert_equal(%w[Го Ло Джо Хо], %w[guō luó zhuó huǒ].map { |syllable| taiwan(syllable) })
+    assert_equal(%w[Лю Лю Дзю Чиу Ю], %w[liú lǚ jiǔ qiū yóu].map { |syllable| taiwan(syllable) })
+  end
+
+  def test_keeps_the_affricates
+    assert_equal(
+      %w[Чи Чи Чан Чян Джан Дзен],
+      %w[chī qí cháng qiáng zhāng jiǎn].map { |syllable| taiwan(syllable) }
+    )
+  end
+
+  def test_turns_every_former_spelling_into_exactly_one_new_one
+    renewed = SYLLABLES
+      .group_by { |syllable| Cyrillic::FormerTaiwan.syllable(syllable) }
+      .transform_values { |list| list.map { |syllable| Cyrillic::Taiwan.syllable(syllable) }.uniq }
+
+    assert_empty(renewed.reject { |_former, spellings| spellings.one? })
+    assert_equal(
+      [["си"], ["ван"], ["сю"], ["го"], ["лю"]],
+      renewed.values_at("щи", "уан", "щу", "гуо", "лиу")
     )
   end
 
