@@ -27,6 +27,9 @@ unless File.directory?(papers_dir)
   exit
 end
 
+explanations_file = File.join(root, "data/tocfl_official/explanations.json")
+explanations = File.exist?(explanations_file) ? JSON.parse(File.read(explanations_file)) : {}
+
 text_of = lambda do |file|
   path = File.join(papers_dir, file)
   return nil unless File.exist?(path)
@@ -206,7 +209,8 @@ Tocfl::Catalog.sets.each do |entry|
         levels: Tocfl::Catalog::LEVELS[band],
         minutes: Tocfl::Cover.minutes(Tocfl::Document.new(File.join(papers_dir, paper))),
         scale: scales.for(band, skill, entry[:set]),
-        editions: editions
+        editions: editions,
+        explanations: explanations[slug]
       }
       begin
         reports <<

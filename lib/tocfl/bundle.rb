@@ -50,6 +50,7 @@ module Tocfl
       @script = @script_document && Script.new(@script_document).parse
 
       parts = build_parts
+      explain(parts) if paper[:explanations]
       bundle = {
         "v" => VERSION,
         "slug" => paper[:slug],
@@ -94,6 +95,17 @@ module Tocfl
     def listening? = paper[:skill] == "listening"
 
     private
+
+    def explain(parts)
+      parts.flat_map { |part| part["groups"] }.flat_map { |group| group["items"] }.each do |item|
+        official = paper[:explanations][item["n"].to_s]
+        next @report[:problems] << "q#{item["n"]} has no official explanation" unless official
+
+        printed = official["key"]
+        item["explanation"] = {"text" => official["text"]}
+        item["explanation"]["misprint"] = printed if printed != paper[:answers][item["n"].to_s]
+      end
+    end
 
     def letters_for(part, items)
       counts = items.map { |item| item.options.size }.reject(&:zero?)
@@ -368,6 +380,7 @@ module Tocfl
           marks = emphasis(transcript, rows.map { |row| [row.page, row.words] }, document: @script_document)
           group["transcript_emphasis"] = marks if marks.any?
         end
+
         if transcript.nil? && cluster[:script]
           pictures = transcript_pictures(cluster[:script], group["id"])
           group["transcript_image"] = pictures.first if pictures.any?
