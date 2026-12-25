@@ -8,8 +8,6 @@ module Registers
 
   module_function
 
-  def sentence_split(text) = TWFilter::Sentences.split(text, clause: true)
-
   def judge(window, tolerance: nil, evidence_per_100: nil)
     policy = POLICY
     policy = policy.with(block_tolerance: tolerance) if tolerance

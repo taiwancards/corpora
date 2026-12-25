@@ -11,7 +11,6 @@ RANDOM_PER_SOURCE = Integer(ENV.fetch("MINE_RANDOM", "12"))
 STRIDE = Integer(ENV.fetch("MINE_STRIDE", "7"))
 LOW = 0.5
 HIGH = 2.5
-CORPUS_HAN_RUN = /[\u{4E00}-\u{9FFF}]+/
 
 words, = Segmenter.vocabulary(Corpus.corpora("segvocab.json"))
 limit = Segmenter.max_word(words)
@@ -33,7 +32,7 @@ Corpus.data("corpora/sentences").glob("*.json").sort.each do |path|
   rows.each_with_index do |text, index|
     next unless (index % STRIDE).zero?
 
-    text.scan(CORPUS_HAN_RUN).each do |run|
+    text.scan(Segmenter::CORPUS_HAN_RUN).each do |run|
       next unless (MIN_LEN..MAX_LEN).cover?(run.length)
       next unless seen.add?(run)
 

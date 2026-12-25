@@ -2,429 +2,460 @@
 
 require "json"
 
-ROOT = File.expand_path("..", __dir__)
+ROOT = ENV.fetch("CANGJIE_ROOT") { File.expand_path("..", __dir__) }
+SOURCE = File.join(ROOT, "corpora/cangjie")
 LOOKUP = File.join(ROOT, "storage/json/cangjie5.json")
-INDEX = File.join(ROOT, "data/huayu/cangjie_index.json")
-PATH = File.join(ROOT, "data/huayu/cangjie_lessons.json")
+INDEX = ENV.fetch("CANGJIE_INDEX") { File.join(ROOT, "data/huayu/cangjie_index.json") }
+STROKES = File.join(ROOT, "data/dictionaries/moe_strokes/graphics.txt")
+TARGET = ENV.fetch("CANGJIE_TARGET") { File.join(ROOT, "data/huayu/cangjie_lessons.json") }
+PARTIAL = ENV["CANGJIE_PARTIAL"] == "1"
 
-require_relative "../app/services/huayu/cangjie"
+require File.join(ROOT, "app/services/huayu/cangjie")
 
-KEYS = Huayu::Cangjie::KEYS
-CORE = 120
-EXAM_LEVELS = %w[Novice1 Novice2 A1].freeze
+module CangjieCourse
+  KEYS = Huayu::Cangjie::KEYS
+  LOCALES = {"ru" => "ru", "vi" => "vi", "de" => "de", "ind" => "id", "ja" => "ja"}.freeze
+  PUNCTUATION = "，。？！、「」"
+  CORE = 120
+  EXAM = %w[Novice1 Novice2 A1].freeze
+  TEXT_FIELDS = %w[title lede text name hook lead question why gloss cut punctuation].freeze
 
-GROUPS = [
-  {
-    "id" => "nature",
-    "zh" => "哲理類",
-    "keys" => %w[a b c d e f g],
-    "ru" => "Природа: то, что снаружи человека",
-    "en" => "Nature: the world outside a person"
-  },
-  {
-    "id" => "strokes",
-    "zh" => "筆劃類",
-    "keys" => %w[h i j k l m n],
-    "ru" => "Черты: не иероглифы, а движения кисти",
-    "en" => "Strokes: not characters but brush movements"
-  },
-  {
-    "id" => "body",
-    "zh" => "人體類",
-    "keys" => %w[o p q r],
-    "ru" => "Человек: то, что при нём самом",
-    "en" => "The body: what a person is made of"
-  },
-  {
-    "id" => "shapes",
-    "zh" => "字形類",
-    "keys" => %w[s t u v w y],
-    "ru" => "Формы: замкнутые и полузамкнутые очертания",
-    "en" => "Shapes: closed and half-closed outlines"
-  },
-  {
-    "id" => "special",
-    "zh" => "特別鍵",
-    "keys" => %w[x z],
-    "ru" => "Служебные клавиши",
-    "en" => "Utility keys"
-  }
-].freeze
+  def self.read(name) = JSON.parse(File.read(File.join(SOURCE, name)))
 
-STAGES = [
-  {"id" => "basics", "ru" => "Как работает цанцзе", "en" => "How Cangjie works"},
-  {"id" => "letters", "ru" => "Двадцать четыре буквы", "en" => "The twenty-four letters"},
-  {"id" => "splitting", "ru" => "Разбиение иероглифа", "en" => "Splitting a character"},
-  {"id" => "exceptions", "ru" => "Исключения", "en" => "Exceptions"},
-  {"id" => "taiwan", "ru" => "Тайвань на клавиатуре", "en" => "Taiwan on the keyboard"}
-].freeze
+  class Texts
+    attr_reader :used
 
-AUXILIARY = {
-  "a" => 1,
-  "b" => 5,
-  "c" => 3,
-  "d" => 2,
-  "e" => 4,
-  "f" => 4,
-  "g" => 1,
-  "h" => 2,
-  "i" => 3,
-  "j" => 1,
-  "k" => 3,
-  "l" => 3,
-  "m" => 4,
-  "n" => 6,
-  "o" => 7,
-  "p" => 6,
-  "q" => 4,
-  "r" => 0,
-  "s" => 5,
-  "t" => 6,
-  "u" => 3,
-  "v" => 5,
-  "w" => 2,
-  "y" => 4
-}.freeze
+    def initialize
+      @tables = LOCALES.to_h do |stored, file|
+        path = File.join(SOURCE, "texts/#{file}.json")
+        [stored, File.exist?(path) ? JSON.parse(File.read(path)) : {}]
+      end
 
-CONFUSABLE = {
-  "a" => %w[b w r],
-  "b" => %w[a n s],
-  "c" => %w[f t o],
-  "d" => %w[j q h],
-  "e" => %w[i v n],
-  "f" => %w[c n h],
-  "g" => %w[j m q],
-  "h" => %w[i o d],
-  "i" => %w[h y e],
-  "j" => %w[d m g],
-  "k" => %w[i o x],
-  "l" => %w[h j n],
-  "m" => %w[j l g],
-  "n" => %w[s p v],
-  "o" => %w[c h k],
-  "p" => %w[o n u],
-  "q" => %w[d g m],
-  "r" => %w[w a s],
-  "s" => %w[n r b],
-  "t" => %w[c y j],
-  "u" => %w[v l p],
-  "v" => %w[u n e],
-  "w" => %w[r a b],
-  "y" => %w[i t o],
-  "x" => %w[k i n],
-  "z" => %w[x m j]
-}.freeze
+      @used = {}
+    end
 
-class Table
-  def initialize(path)
-    raw = JSON.parse(File.read(path))
-    @primary = {}
-    @all = Hash.new { |memo, key| memo[key] = [] }
-    raw.each do |code, chars|
-      chars.each do |char|
-        @primary[char] ||= code
-        @all[char] << code
+    def call(english)
+      return if english.nil?
+
+      @used[english] = true
+      @tables.each_with_object({"en" => english}) do |(stored, table), row|
+        row[stored] = table[english] if table[english]
       end
     end
+
+    def missing = @tables.transform_values { |table| @used.keys - table.keys }
+    def stale = @tables.transform_values { |table| table.keys - @used.keys }
   end
 
-  MARKED = {"晾" => "xayrf", "筍" => "xhpa"}.freeze
+  class Table
+    attr_reader :index
 
-  def code(char)
-    return MARKED[char] if MARKED.key?(char)
-    return nil if @primary[char].nil?
-
-    Huayu::Cangjie.canonical(char, @primary[char])
-  end
-
-  def codes(char) = @all[char]
-  def known?(char) = @primary.key?(char)
-end
-
-class Builder
-  attr_reader :problems
-
-  def initialize(table)
-    @table = table
-    @problems = []
-    @lessons = []
-  end
-
-  def lesson(slug, stage:, key: nil, **rest)
-    row = {"slug" => slug, "stage" => stage, "key" => key}
-    row["letter"] = KEYS.fetch(key) if key
-    row.merge!(rest.transform_keys(&:to_s))
-    @lessons << row
-    row
-  end
-
-  def entry(char, slug)
-    code = @table.code(char)
-    if code.nil?
-      @problems << "#{slug}: #{char} has no Cangjie code"
-      return nil
+    def initialize
+      @index = JSON.parse(File.read(INDEX))
+      @rows = @index.values.flatten.to_h { |row| [row["char"], row] }
+      @codes = Hash.new { |memo, key| memo[key] = [] }
+      @chars = JSON.parse(File.read(LOOKUP))
+      @chars.each { |code, chars| chars.each { |char| @codes[char] << code unless code.start_with?("x") } }
     end
 
-    {"char" => char, "code" => code, "parts" => code.chars.map { |letter| KEYS.fetch(letter) }}
+    def code(char) = @rows.dig(char, "code")
+    def known?(char) = @rows.key?(char)
+    def codes(char) = [code(char), *(@codes[char] - [code(char)])]
+    def rank(char) = @rows.dig(char, "rank") || Float::INFINITY
+    def rows = @rows.values
+
+    def mates(char)
+      same = rows.select { |row| row["code"] == code(char) }.map { |row| row["char"] }
+      same.sort_by { |other| [rank(other), other] }
+    end
   end
 
-  def entries(chars, slug) = Array(chars).filter_map { |char| entry(char, slug) }
-  def resolve!
-    @lessons.each_with_index do |lesson, index|
-      lesson["id"] = index + 1
+  class Quiz
+    PLAN = {"keys" => {type: 6, key: 2, choose: 4, line: 2}, "rules" => {type: 6, key: 0, choose: 6, line: 2}}.freeze
+
+    def initialize(lessons, chars, shared, table)
+      @lessons = lessons
+      @chars = chars
+      @table = table
+      @near = Hash.new { |memo, key| memo[key] = [] }
+      shared["confusables"].each do |row|
+        row["keys"].permutation(2) { |left, right| @near[left] |= [right] }
+      end
+
+      @groups = shared["groups"]
+    end
+
+    def call(lesson, position)
+      return [] if lesson["quiz"].nil? || lesson["slug"] == "setup"
+
+      @random = Random.new(lesson["slug"].sum)
+      plan = PLAN.fetch(lesson["key"] ? "keys" : "rules")
+      choices = lesson["quiz"].fetch("choose", []).uniq { |row| row["char"] || row["shape"] }.first(plan[:choose])
+      @asked = choices.filter_map { |row| row["char"] }
+      [
+        *types(lesson, position, plan[:type]),
+        *shapes(lesson, position, plan[:key]),
+        *choices.map { |row| {"kind" => "choose", **row} },
+        *lines(lesson, plan[:line])
+      ].then { |tasks| spread(tasks) }
+    end
+
+    private
+
+    def typed(lesson) = CangjieCourse.blocks(lesson, "try").flat_map { |block| block["chars"] }.uniq
+
+    def types(lesson, position, count)
+      own = typed(lesson).select { |char| @chars.dig(char, "code").to_s.size > 1 } - @asked
+      earlier = @lessons.first(position).map { |row| typed(row) - own - @asked }.reject(&:empty?)
+      review = [earlier[-1], earlier[-3], earlier.sample(random: @random)].compact.filter_map do |pool|
+        pool.sort_by { |char| @table.rank(char) }.first(8).sample(random: @random)
+      end
+
+      review = review.uniq.first(own.size < 3 ? count - own.size : 2)
+      picked = own.sort_by { |char| @table.rank(char) }.first(count - review.size) + review
+      rest = (earlier.flatten - picked).sort_by { |char| @table.rank(char) }
+      (picked + rest).uniq.first(count).map { |char| {"kind" => "type", "char" => char} }
+    end
+
+    def shapes(lesson, position, count)
+      return [] if count.zero?
+
+      own = rows(lesson).select { |row| row["key"] == lesson["key"] }.sample(1, random: @random)
+      past = @lessons.first(position).flat_map { |row| rows(row) }
+      near = past.select { |row| @near[lesson["key"]].include?(row["key"]) }
+      (own + (near.any? ? near : past).sample(count - own.size, random: @random)).map { |row| shape(row, lesson) }
+    end
+
+    def rows(lesson)
+      CangjieCourse
+        .blocks(lesson, "shapes")
+        .flat_map { |block| block["rows"] }
+        .map { |row| {"key" => lesson["key"], **row} }
+    end
+
+    def shape(row, lesson)
+      family = @groups.find { |group| group["keys"].include?(row["key"]) }["keys"]
+      pool = (@near[row["key"]] + family + lesson["taught"].chars).uniq & lesson["taught"].chars
+      options = ([row["key"]] + (pool - [row["key"]]).first(3)).shuffle(random: @random)
+      {
+        "kind" => "key",
+        "shape" => row.slice("from", "strokes"),
+        "options" => options.map { |key| {"key" => key} },
+        "answer" => options.index(row["key"]),
+        "why" => row["hook"]
+      }
+    end
+
+    def lines(lesson, count)
+      pool = lesson["words"].to_a + CangjieCourse.blocks(lesson, "line").flat_map { |block| block["items"] }
+      pool.select { |item| item["text"].size <= 5 }.sample(count, random: @random).map do |item|
+        {"kind" => "line", "items" => [item]}
+      end
+    end
+
+    def spread(tasks)
+      kinds = tasks.group_by { |task| task["kind"] }.values.sort_by { |rows| -rows.size }
+      kinds
+        .flat_map { |rows| rows.each_with_index.map { |task, slot| [(slot + 0.5) / rows.size, task] } }
+        .sort_by
+        .with_index { |(place, _), order| [place, order] }
+        .map(&:last)
+    end
+  end
+
+  def self.blocks(lesson, kind)
+    walk = -> (rows) { rows.to_a.flat_map { |row| [row, *walk.call(row["blocks"])] } }
+    walk.call(lesson["blocks"]).select { |row| row["kind"] == kind }
+  end
+
+  class Build
+    attr_reader :problems, :texts
+
+    def initialize
+      @problems = []
+      @texts = Texts.new
+      @table = Table.new
+      @shared = CangjieCourse.read("shared.json")
+      parts = %w[a b].select { |half| File.exist?(File.join(SOURCE, "lessons_#{half}.json")) }
+      @lessons = parts.flat_map { |half| CangjieCourse.read("lessons_#{half}.json") }
+      @chars = {}
+      parts.each do |half|
+        CangjieCourse.read("chars_#{half}.json").each do |char, row|
+          @problems << "#{char}: explained twice" if @chars.key?(char)
+          @chars[char] ||= row
+        end
+      end
+
+      @japan = File.exist?(File.join(SOURCE, "japan.json")) ? CangjieCourse.read("japan.json") : {}
+      @problems << "notes without a character: #{(@japan.keys - @chars.keys).join}" if (@japan.keys - @chars.keys).any?
+      @outlines = {}
+    end
+
+    def call
+      number
+      check
+      quiz = Quiz.new(@lessons, @chars, @shared, @table)
+      tasks = @lessons.each_with_index.map { |lesson, position| quiz.call(lesson, position) }
+      @wanted = wanted(tasks)
+      load_outlines
+      @wanted.each { |char| check_strokes(char) if @chars.key?(char) }
+      check_shapes(tasks)
+      payload(tasks)
+    end
+
+    private
+
+    def number
+      taught = +""
+      @lessons.each_with_index do |lesson, position|
+        taught << lesson.fetch("teaches", lesson["key"].to_s).delete(taught.empty? ? " " : taught)
+        lesson["id"] = position + 1
+        lesson["taught"] = taught.dup
+      end
+
+      slugs = @lessons.map { |lesson| lesson["slug"] }
+      strays = @shared["rule_lessons"].values - slugs
+      @problems << "rules without a lesson: #{strays.join(", ")}" if strays.any? && !PARTIAL
+      @problems << "slugs repeat: #{slugs.tally.select { |_, count| count > 1 }.keys}" if slugs.uniq.size != slugs.size
+      late = KEYS.keys - ["z"] - taught.chars
+      @problems << "keys missing: #{late.join}" if late.any? && !PARTIAL
+    end
+
+    def lines(lesson)
+      lesson["words"].to_a + CangjieCourse.blocks(lesson, "line").flat_map { |block| block["items"] }
+    end
+
+    def check
+      @chars.each do |char, row|
+        @problems << "#{char}: code #{row["code"]}, table #{@table.code(char)}" if row["code"] != @table.code(char)
+        @problems << "#{char}: #{row["parts"].size} parts for #{row["code"]}" if row["parts"].size != row["code"].size
+        @problems << "#{char}: unknown rule #{row["rule"]}" unless @shared["rules"].key?(row["rule"])
+        other = row.dig("not", "code")
+        @problems << "#{char}: the wrong code #{other} is accepted" if other && @table.codes(char).include?(other)
+        @problems << "#{char}: no wrong split" if other.nil? && row["code"].chars.uniq.size > 1
+        size = [row["cut"], row["why"], row.dig("not", "text")].compact.sum { |text| text.split.size }
+        @problems << "#{char}: #{size} words" if size > 50
+      end
+
+      @lessons.each { |lesson| check_lesson(lesson) }
+    end
+
+    def check_lesson(lesson)
       slug = lesson["slug"]
-      Array(lesson["blocks"]).each { |block| resolve_block(block, slug) }
-      lesson["bank"] = entries(lesson["bank"], slug)
-      audit(lesson)
-    end
+      setup = slug == "setup" ? %w[作 面] : []
+      tried = CangjieCourse.blocks(lesson, "try").flat_map { |block| block["chars"] }
+      tried.each { |char|
+        @problems << "#{slug}: #{char} has no explanation" unless @chars.key?(char) || setup.include?(char)
+      }
+      (tried - setup).each { |char| typeable(slug, char, lesson["taught"]) }
+      lines(lesson).each do |item|
+        (item["text"].chars - PUNCTUATION.chars - setup).each { |char|
+          typeable("#{slug} #{item["text"]}", char, lesson["taught"])
+        }
+      end
 
-    attach_index
-    pool = @lessons.flat_map { |lesson| lesson["bank"] }.uniq { |row| row["char"] }
-    shapes = @lessons.flat_map { |lesson| shape_rows(lesson) }
-    @lessons.each { |lesson| lesson["drills"] = Drills.new(lesson, pool, shapes).call }
-    self
-  end
-
-  def payload
-    {
-      "groups" => GROUPS,
-      "stages" => STAGES,
-      "core" => @core.to_a,
-      "exam" => @exam.to_a,
-      "lessons" => @lessons
-    }
-  end
-
-  def attach_index
-    return @problems << "cangjie_index.json is missing; run corpora/build_cangjie_index.rb" unless File.exist?(INDEX)
-
-    index = JSON.parse(File.read(INDEX))
-    rows = index.values.flatten
-    @core = rows
-      .select { |row| row["rank"] }
-      .sort_by { |row| row["rank"] }
-      .first(CORE)
-      .map { |row| row.slice("char", "code") }
-    @exam = rows
-      .select { |row| EXAM_LEVELS.include?(row["level"]) }
-      .sort_by { |row| [EXAM_LEVELS.index(row["level"]), row["rank"] || Float::INFINITY] }
-      .map { |row| row.slice("char", "code") }
-    @lessons.each do |lesson|
-      listing = index[lesson["key"].to_s]
-      next if listing.nil?
-
-      lesson["index"] = listing.map { |row| row.slice("char", "code", "level") }
-    end
-  end
-
-  private
-
-  def shape_rows(lesson)
-    return [] if lesson["key"].nil?
-
-    Array(lesson["blocks"])
-      .select { |block| block["kind"] == "shapes" }
-      .flat_map { |block| Array(block["rows"]) }
-      .select { |row| row["glyph"] }
-      .map { |row| {"glyph" => row["glyph"], "rotate" => row["rotate"], "key" => lesson["key"], "id" => lesson["id"]} }
-  end
-
-  def audit(lesson)
-    key = lesson["key"]
-    return if key.nil? || key == "z" || lesson["stage"] != "letters"
-
-    rows = lesson["bank"] +
-      Array(lesson["blocks"])
-        .select { |block| block["kind"] == "shapes" }
-        .flat_map { |block| Array(block["rows"]).flat_map { |row| row["chars"].to_a } }
-
-    rows.each do |row|
-      next if row["code"].include?(key)
-
-      @problems << "#{lesson["slug"]}: #{row["char"]} (#{row["code"]}) never presses #{key}"
-    end
-
-    shown = Array(lesson["blocks"])
-      .select { |block| block["kind"] == "shapes" }
-      .sum { |block| Array(block["rows"]).size }
-    wanted = AUXILIARY[key].to_i + 1
-    return if shown >= wanted || AUXILIARY[key].nil?
-
-    @problems << "#{lesson["slug"]}: shows #{shown - 1} auxiliary shapes, the 字母表 lists #{wanted - 1}"
-  end
-
-  def resolve_block(block, slug)
-    Array(block["rows"]).each do |row|
-      row["chars"] = entries(row["chars"], slug) if row.key?("chars")
-      resolve_walk(row, slug) if row.key?("char")
-    end
-
-    block["chars"] = entries(block["chars"], slug) if block.key?("chars")
-  end
-
-  def resolve_walk(row, slug)
-    resolved = entry(row["char"], slug)
-    return if resolved.nil?
-
-    row.merge!(resolved)
-    if row["wrong"].is_a?(String)
-      wrong = row["wrong"]
-      row["wrong"] = {"code" => wrong, "parts" => wrong.chars.map { |letter| KEYS.fetch(letter) }}
-      @problems << "#{slug}: #{row["char"]} wrong code equals the right one" if wrong == row["code"]
-    end
-
-    return if row["pieces"].nil?
-
-    return if row["pieces"].size == row["code"].size
-
-    @problems << "#{slug}: #{row["char"]} has #{row["pieces"].size} pieces for code #{row["code"]}"
-  end
-end
-
-class Drills
-  TASKS = 14
-  QUOTA = {shape: 3, which: 2, first: 3, split: 3, code: 3}.freeze
-
-  def initialize(lesson, pool, shapes)
-    @lesson = lesson
-    @pool = pool
-    @shape_pool = shapes
-    @random = Random.new(lesson["slug"].sum)
-  end
-
-  def call
-    banks = {shape: shape_tasks, which: which_tasks, first: first_tasks, split: split_tasks, code: code_tasks}
-    banks = banks.to_h { |kind, rows| [kind, kind == :shape ? rows : rows.shuffle(random: @random)] }
-    taken = QUOTA.flat_map { |kind, count| banks[kind].first(count) }
-    spare = QUOTA.flat_map { |kind, count| banks[kind].drop(count) }
-    (taken + spare).first(TASKS)
-  end
-
-  private
-
-  def shapes
-    @shapes ||= Array(@lesson["blocks"])
-      .select { |block| block["kind"] == "shapes" }
-      .flat_map { |block| Array(block["rows"]) }
-      .select { |row| row["glyph"] }
-  end
-
-  def bank = @lesson["bank"].to_a
-  def key_options(right)
-    pool = (CONFUSABLE.fetch(right, []) + KEYS.keys - [right, "x", "z"]).uniq
-    options = ([right] + pool.first(6).shuffle(random: @random).first(3)).shuffle(random: @random)
-    {
-      "options" => options.map { |letter| {"key" => letter, "letter" => KEYS.fetch(letter)} },
-      "answer" => options.index(right)
-    }
-  end
-
-  def shape_tasks
-    own = shapes.first(2).map { |row| shape_task(row["glyph"], row["rotate"], @lesson["key"]) }
-    seen = @shape_pool.select { |row| row["id"] < @lesson["id"] && row["key"] != @lesson["key"] }
-    revision = seen
-      .shuffle(random: @random)
-      .first(4)
-      .map { |row| shape_task(row["glyph"], row["rotate"], row["key"]) }
-
-    own + revision
-  end
-
-  def shape_task(glyph, rotate, key)
-    {"kind" => "shape", "glyph" => glyph, "rotate" => rotate}.merge(key_options(key))
-  end
-
-  def first_tasks
-    bank.first(6).map do |row|
-      {"kind" => "first", "char" => row["char"]}.merge(key_options(row["code"][0]))
-    end
-  end
-
-  def code_tasks
-    bank.map { |row| {"kind" => "code", "char" => row["char"], "code" => row["code"]} }
-  end
-
-  def which_tasks
-    key = @lesson["key"]
-    return [] if key.nil? || key == "z"
-
-    strangers = @pool.reject { |row| row["code"].include?(key) }
-    return [] if strangers.size < 3
-
-    bank.select { |row| row["code"].include?(key) }.map do |row|
-      others = strangers.sample(3, random: @random)
-      options = ([row] + others).shuffle(random: @random)
-      {
-        "kind" => "which",
-        "glyph" => @lesson["letter"],
-        "options" => options.map { |item| {"char" => item["char"], "code" => item["code"]} },
-        "answer" => options.index(row)
+      [*CangjieCourse.blocks(lesson, "choose"), *lesson.dig("quiz", "choose")].each { |row|
+        check_choice(slug, row, lesson)
       }
     end
-  end
 
-  def split_tasks
-    bank.select { |row| row["code"].size.between?(2, 5) }.map do |row|
-      wrong = wrong_codes(row["code"])
-      options = ([row["code"]] + wrong).shuffle(random: @random)
+    def typeable(place, char, taught)
+      return @problems << "#{place}: #{char} is not in the list" unless @table.known?(char)
+
+      late = @table.code(char).chars - taught.chars - ["x"]
+      @problems << "#{place}: #{char} needs #{late.join}" if late.any?
+    end
+
+    def check_choice(slug, row, lesson)
+      options = row["options"].to_a
+      place = "#{slug} choose #{row["char"] || row.dig("shape", "from")}"
+      @problems << "#{place}: answer out of range" unless options[row["answer"].to_i]
+      @problems << "#{place}: an option without a reason" unless options.all? { |option| option["why"] }
+      typeable(place, row["char"], lesson["taught"]) if row["char"] && row["ask"] == "reading"
+      return unless row["ask"] == "reading"
+
+      right = options[row["answer"]]["code"]
+      @problems << "#{place}: answer #{right}, table #{@table.code(row["char"])}" if right != @table.code(row["char"])
+      extra = options.each_with_index.count { |option, slot|
+        slot != row["answer"] && @table.codes(row["char"]).include?(option["code"])
+      }
+      @problems << "#{place}: two right answers" if extra.positive?
+    end
+
+    def drawn(lesson, tasks)
+      rows = [
+        *CangjieCourse.blocks(lesson, "shapes").flat_map { |block| block["rows"] },
+        *[*CangjieCourse.blocks(lesson, "choose"), *lesson.dig("quiz", "choose"), *tasks].filter_map { |row|
+          row["shape"]
+        }
+      ]
+      rows +
+        [*CangjieCourse.blocks(lesson, "choose"), *lesson.dig("quiz", "choose")]
+          .select { |row| row["ask"] == "cut" }
+          .map { |row|
+            {"from" => row["char"], "strokes" => row["options"].flat_map { |option| option["cut"].flatten }.uniq}
+          }
+    end
+
+    def wanted(tasks)
+      chars = @lessons.each_with_index.flat_map do |lesson, position|
+        [
+          *CangjieCourse.blocks(lesson, "try").flat_map { |block| block["chars"] },
+          *lines(lesson).flat_map { |item| item["text"].chars },
+          *CangjieCourse.blocks(lesson, "choose").filter_map { |row| row["char"] },
+          *lesson.dig("quiz", "choose").to_a.filter_map { |row| row["char"] },
+          *CangjieCourse.blocks(lesson, "shapes").flat_map { |block| block["rows"].flat_map { |row| row["chars"] } },
+          *drawn(lesson, tasks[position]).map { |row| row["from"] }
+        ]
+      end
+
+      (chars + top + @chars.keys).uniq - PUNCTUATION.chars
+    end
+
+    def top
+      @top ||= CangjieCourse.read("top.json")
+    end
+
+    def load_outlines
+      needed = @wanted.to_h { |char| [char, true] }
+      File.foreach(STROKES) do |line|
+        next unless needed.key?(line[14])
+
+        row = JSON.parse(line)
+        @outlines[row["character"]] = row["strokes"]
+      end
+
+      (@wanted - @outlines.keys).each { |char| @problems << "#{char}: no outline" }
+    end
+
+    def check_strokes(char)
+      total = @outlines[char]&.size or return
+
+      row = @chars[char]
+      used = row["parts"].reject { |part| part["shared"] }.flat_map { |part| part["strokes"] } + row["dropped"].to_a
+      @problems << "#{char}: empty part" if row["parts"].any? { |part| part["strokes"].empty? }
+      @problems << "#{char}: strokes #{used.sort.inspect} of #{total}" if used.sort != (1..total).to_a
+    end
+
+    def check_shapes(tasks)
+      @lessons.each_with_index do |lesson, position|
+        drawn(lesson, tasks[position]).each do |row|
+          total = @outlines[row["from"]]&.size.to_i
+          bad = row["strokes"].to_a.reject { |stroke| stroke.between?(1, total) }
+          if bad.any? || row["strokes"].to_a.empty?
+            @problems << "#{lesson["slug"]}: #{row["from"]} strokes #{row["strokes"].inspect} of #{total}"
+          end
+        end
+      end
+    end
+
+    def localized(value, field = nil)
+      case value
+      when Hash
+        value.to_h { |key, item| [key, localized(item, key)] }
+      when Array
+        value.map { |item| localized(item, field == "steps" ? "text" : nil) }
+      when String
+        TEXT_FIELDS.include?(field) ? @texts.call(value) : value
+      else
+        value
+      end
+    end
+
+    def line_items(rows)
+      rows.to_a.map { |item| {"text" => item["text"], "gloss" => @texts.call(item["gloss"])} }
+    end
+
+    def block(row)
+      case row["kind"]
+      when "line"
+        localized(row.except("items")).merge("items" => line_items(row["items"]))
+      when "details"
+        localized(row.except("blocks")).merge("blocks" => row["blocks"].map { |item| block(item) })
+      else
+        localized(row)
+      end
+    end
+
+    def character(char)
+      row = {"codes" => @table.codes(char), "mates" => @table.mates(char), "strokes" => @outlines[char]}
+      entry = @chars[char]
+      return row if entry.nil?
+
+      parts = entry["parts"].each_with_index.map do |part, slot|
+        {"key" => entry["code"][slot], **part, "name" => @texts.call(part["name"])}
+      end
+
+      row
+        .merge(
+          "parts" => parts,
+          "dropped" => entry["dropped"].to_a,
+          "rule" => entry["rule"],
+          "cut" => @texts.call(entry["cut"]),
+          "why" => @texts.call(entry["why"]),
+          "not" => entry["not"] && {"code" => entry["not"]["code"], "text" => @texts.call(entry["not"]["text"])},
+          "note" => @texts.call(entry["note"]),
+          "japan" => @japan[char]
+        )
+        .compact
+    end
+
+    def pool(chars) = chars.map { |char| {"char" => char, "codes" => @table.codes(char)} }
+
+    def payload(tasks)
+      exam = @table
+        .rows
+        .select { |row| EXAM.include?(row["level"]) }
+        .sort_by { |row| [EXAM.index(row["level"]), row["rank"] || Float::INFINITY] }
       {
-        "kind" => "split",
-        "char" => row["char"],
-        "options" => options.map { |code| {"code" => code, "parts" => code.chars.map { |l| KEYS.fetch(l) }} },
-        "answer" => options.index(row["code"])
+        "stages" => @shared["stages"].map { |row| {"id" => row["id"], **@texts.call(row["name"])} },
+        "groups" => @shared["groups"].map { |row| {**row.slice("id", "zh", "keys"), **@texts.call(row["name"])} },
+        "rules" => @shared["rules"].transform_values { |name| @texts.call(name) },
+        "rule_lessons" => @shared["rule_lessons"],
+        "confusables" => @shared["confusables"].map { |row|
+          {"keys" => row["keys"], "text" => @texts.call(row["text"])}
+        },
+        "core" => pool(top.first(CORE)),
+        "exam" => pool(exam.map { |row| row["char"] }),
+        "top" => top,
+        "chars" => @wanted.to_h { |char| [char, character(char)] },
+        "lessons" => @lessons.each_with_index.map { |lesson, position| assemble(lesson, tasks[position]) }
       }
     end
-  end
 
-  def wrong_codes(code)
-    seen = [code]
-    guard = 0
-    while seen.size < 4 && guard < 40
-      guard += 1
-      candidate = @random.rand(3).zero? ? swap(code) : mutate(code)
-      seen << candidate if candidate && !seen.include?(candidate)
+    def assemble(lesson, tasks)
+      {
+        **lesson.slice("id", "slug", "stage", "key"),
+        "letter" => lesson["key"] && KEYS.fetch(lesson["key"]),
+        "title" => @texts.call(lesson["title"]),
+        "lede" => @texts.call(lesson["lede"]),
+        "blocks" => lesson["blocks"].map { |row| block(row) },
+        "words" => line_items(lesson["words"]),
+        "quiz" => tasks.map { |row| block(row) },
+        "index" => @table.index[lesson["key"].to_s].to_a.map { |row| row.slice("char", "code", "level") },
+        "taught" => lesson["taught"]
+      }.compact
     end
-
-    while seen.size < 4
-      seen << (seen.last + KEYS.keys.sample(random: @random))
-    end
-
-    seen.drop(1)
-  end
-
-  def swap(code)
-    return nil if code.size < 2
-
-    spot = @random.rand(code.size - 1)
-    chars = code.chars
-    chars[spot], chars[spot + 1] = chars[spot + 1], chars[spot]
-    chars.join
-  end
-
-  def mutate(code)
-    spot = @random.rand(code.size)
-    chars = code.chars
-    chars[spot] = CONFUSABLE.fetch(chars[spot], KEYS.keys).sample(random: @random)
-    chars.join
   end
 end
 
-require_relative "cangjie_lessons_content"
-require_relative "cangjie_lessons_strokes"
-require_relative "cangjie_lessons_shapes"
-require_relative "cangjie_lessons_rules"
-
-table = Table.new(LOOKUP)
-builder = Builder.new(table)
-CangjieContent::SECTIONS.each { |section| CangjieContent.public_send(section, builder) }
-builder.resolve!
-
-if builder.problems.any?
-  warn("#{builder.problems.size} problems:")
-  builder.problems.each { |line| warn("  #{line}") }
-  abort("#{PATH} not written")
+build = CangjieCourse::Build.new
+payload = build.call
+missing = build.texts.missing.transform_values(&:size)
+stale = build.texts.stale.transform_values(&:size)
+puts(
+  "#{payload["lessons"].size} lessons, #{payload["chars"].count { |_, row| row["parts"] }} explained characters, #{build.texts.used.size} texts, missing #{missing}, stale #{stale}"
+)
+if ENV["CANGJIE_TEXTS"]
+  File.write(ENV["CANGJIE_TEXTS"], "#{JSON.pretty_generate(build.texts.used.keys)}\n")
 end
 
-payload = builder.payload
-File.write(PATH, "#{JSON.pretty_generate(payload)}\n")
-puts("#{payload["lessons"].size} lessons -> #{PATH}")
+build.problems << "texts missing: #{missing}" if missing.values.any?(&:positive?) && !PARTIAL
+if build.problems.any?
+  warn("#{build.problems.size} problems:")
+  build.problems.each { |line| warn("  #{line}") }
+  abort("#{TARGET} not written") unless PARTIAL
+end
+
+File.write(TARGET, "#{JSON.generate(payload)}\n")
+puts("#{File.size(TARGET) / 1024} KB -> #{TARGET}")

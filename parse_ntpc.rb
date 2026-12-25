@@ -9,7 +9,6 @@ require_relative "lib/origin_filter"
 TAG = /<[^>]+>/
 SPACE = /[ \t　 ]+/
 BREAK = %r{<br\s*/?>|</p>}i
-HAN = /[\u{4E00}-\u{9FFF}]/
 TERMINAL = %w[。 ！ ？].freeze
 
 BOILERPLATE = %w[

@@ -34,23 +34,6 @@ PAIRS = [
   %w[先 再]
 ].freeze
 
-RELATIONS = %w[
-  modifier
-  modified
-  manner
-  complement
-  degree
-  disposal
-  passive
-  resultative
-  aspect
-  negated
-  preposition
-  classifier
-  construction
-]
-  .freeze
-
 def measure_words
   path = Corpus.data("huayu/measure_words.json")
   return Set.new unless path.exist?

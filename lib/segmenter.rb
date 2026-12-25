@@ -4,14 +4,13 @@ require_relative "corpus"
 
 module Segmenter
   HAN_RUN = /[\u{4E00}-\u{9FFF}\u{3400}-\u{4DBF}]+/
+  CORPUS_HAN_RUN = /[\u{4E00}-\u{9FFF}]+/
   SENT_SPLIT = /[。！？；\n]/
   MAX_WORD = 8
 
   Model = Data.define(:cost, :char_cost, :unseen_word, :unseen_char, :max_word)
 
   module_function
-
-  def han_runs(text) = text.scan(HAN_RUN)
 
   def max_word(words) = [words.map(&:length).max.to_i, MAX_WORD].min
 

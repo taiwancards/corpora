@@ -6,7 +6,9 @@ require "rexml/document"
 require "rexml/streamlistener"
 require "zlib"
 
-require_relative "lib/origin_filter"
+require_relative "lib/sentences"
+
+include(Sentences)
 
 TERMINAL = %w[。 ！ ？].freeze
 TAG = /<[^>]+>/
@@ -28,10 +30,6 @@ TAIWAN = /臺灣|台灣|臺北|台北|高雄|臺中|台中|臺南|台南|新北|
 CHINA = /北京|上海|廣州|深圳|重慶|成都|武漢|西安|杭州|南京|天津|香港|澳門|廣東|福建|浙江|江蘇|山東|河南|四川|湖南|湖北|遼寧/
 CHINA_QUOTES = /[“”]/
 
-def own(*parts) = Pathname(ENV.fetch("OWN_CORPORA_DIR") { Corpus.data("corpora").to_s }).join(*parts)
-
-def out_dir = own("sentences")
-
 def han_length(text) = text.unpack("U*").count { |code| code >= 0x4E00 && code <= 0x9FFF }
 
 def usable?(text, min_han: 6, max_han: 60, min_ratio: 0.65)
@@ -43,21 +41,6 @@ def usable?(text, min_han: 6, max_han: 60, min_ratio: 0.65)
 end
 
 def terminal?(text) = TERMINAL.any? { |mark| text.end_with?(mark) }
-
-def thin(rows, cap)
-  return rows if cap.nil? || rows.length <= cap
-
-  step = rows.length / cap.to_f
-  Array.new(cap) { |index| rows[(index * step).to_i] }
-end
-
-def write(slug, sentences)
-  out_dir.mkpath
-  unique = sentences.uniq
-  path = Corpus.write_json(out_dir.join("#{slug}.json"), unique)
-  Corpus.report(slug, sentences: unique.length)
-  unique
-end
 
 def pieces_of(line)
   TWFilter::Sentences.split(line, clause: false).filter_map { |piece| Corpus.strip(piece).presence }
@@ -280,9 +263,8 @@ def extract_wikivoyage
   path = Corpus.corpora("wikivoyage/zhwikivoyage.xml.bz2")
   return Corpus.say("wikivoyage: no dump, skipped") unless path.exist?
 
-  xml = IO.popen(["bzip2", "-dc", path.to_s], "rb", &:read)
   listener = WikivoyageListener.new
-  REXML::Parsers::StreamParser.new(xml, listener).parse
+  IO.popen(["bzip2", "-dc", path.to_s], "rb") { |xml| REXML::Parsers::StreamParser.new(xml, listener).parse }
 
   wanted = listener.pages.select { |title, body| about_taiwan?(title, body) }
 

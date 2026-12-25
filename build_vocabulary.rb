@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative "lib/corpus"
+require_relative "lib/segmenter"
 
 MAX_LENGTH = 8
 MIN_COMPOSITE = 3
@@ -28,16 +28,15 @@ def keepable(added, known)
   added.reject { |word| word.length >= MIN_COMPOSITE && composite?(word, known) }
 end
 
-def entries(value) = (value.is_a?(Hash) ? value.keys : Array(value)).to_set
-
 base = Corpus.read_json(Corpus.corpora("dict.json"))
-words = entries(base.fetch("words"))
-chars = entries(base.fetch("chars"))
+words = Segmenter.entries(base.fetch("words"))
+chars = Segmenter.entries(base.fetch("chars"))
 Corpus.report("application dictionary", words: words.size, characters: chars.size)
 
 supplement = Corpus.data("huayu/segmentation_vocab.json")
 if supplement.exist?
-  added = entries(Corpus.read_json(supplement).fetch("words"))
+  added = Segmenter
+    .entries(Corpus.read_json(supplement).fetch("words"))
     .select { |text| (2..MAX_LENGTH).cover?(text.length) }
   words.merge(added)
   Corpus.report("+ runtime supplement", headwords: added.size, words: words.size)

@@ -1,0 +1,6135 @@
+{
+  "一": {
+    "code": "m",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A key's own character always costs one key."
+  },
+  "人": {
+    "code": "o",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "person"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A key's own character is never taken apart, even though you see two strokes."
+  },
+  "口": {
+    "code": "r",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "Three strokes of the pen, one key: Cangjie counts shapes, not strokes."
+  },
+  "日": {
+    "code": "a",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A box with one bar inside is a single shape, the sun."
+  },
+  "二": {
+    "code": "mm",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Two bars, one above the other.",
+    "why": "Each bar is one 一. The upper one is typed first."
+  },
+  "三": {
+    "code": "mmm",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Three bars from top to bottom.",
+    "why": "Nothing joins them, so each bar is typed on its own."
+  },
+  "品": {
+    "code": "rrr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Three mouths: one on top, two below.",
+    "why": "The top one is typed first, then the lower two from left to right."
+  },
+  "昌": {
+    "code": "aa",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A sun standing on a wider sun.",
+    "why": "Wide or narrow, a box with one bar inside is 日."
+  },
+  "晶": {
+    "code": "aaa",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Three suns, built like 品.",
+    "why": "Top first, then the lower two from left to right."
+  },
+  "旦": {
+    "code": "am",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "The sun above the horizon.",
+    "why": "You read downward: first the sun, then the bar under it.",
+    "not": {
+      "code": "ma",
+      "text": "Bar first is 百, where the bar lies on top."
+    }
+  },
+  "石": {
+    "code": "mr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "bar with slant"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "whole",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "fewest",
+    "cut": "A bar with a slant growing from it, then a mouth.",
+    "why": "The slant starts from the bar, so 一 takes both in one press.",
+    "not": {
+      "code": "mmr",
+      "text": "There is only one bar. The slant grows from it and has no key of its own."
+    }
+  },
+  "百": {
+    "code": "ma",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "bar with slant"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "fewest",
+    "cut": "A bar with a short slant, then a sun.",
+    "why": "The little slant hangs from the bar. The same 一 as in 石 swallows it.",
+    "not": {
+      "code": "am",
+      "text": "That is 旦, where the bar lies under the sun."
+    }
+  },
+  "仁": {
+    "code": "omm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A person on the left, two bars on the right.",
+    "why": "Side by side at equal height: left comes first. Then the right part from top to bottom.",
+    "not": {
+      "code": "mmo",
+      "text": "The person stands on the left, and left is typed before right."
+    }
+  },
+  "但": {
+    "code": "oam",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A person on the left, 旦 on the right.",
+    "why": "Left first. Then 旦 the way you already type it: sun, bar.",
+    "not": {
+      "code": "amo",
+      "text": "Left stands before right, however much bigger the right side is."
+    }
+  },
+  "合": {
+    "code": "omr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A roof, a bar, a mouth.",
+    "why": "Nothing stands side by side here, so you read straight down.",
+    "not": {
+      "code": "orm",
+      "text": "The bar lies above the mouth, so it comes before it."
+    }
+  },
+  "哈": {
+    "code": "romr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          6
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A mouth on the left, 合 on the right.",
+    "why": "The left piece comes first. Then 合 runs downward: roof, bar, mouth.",
+    "not": {
+      "code": "omrr",
+      "text": "That types the right side before the left one."
+    }
+  },
+  "唱": {
+    "code": "raa",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A mouth on the left, two suns on the right.",
+    "why": "Left first, then the suns from top to bottom.",
+    "not": {
+      "code": "ara",
+      "text": "The mouth is not between the suns. It stands left of both."
+    }
+  },
+  "佰": {
+    "code": "oma",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "bar with slant"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A person on the left, 百 on the right.",
+    "why": "First the left piece, then 百 from top to bottom: bar with its slant, sun.",
+    "not": {
+      "code": "mao",
+      "text": "The person stands on the left, so it cannot come last."
+    }
+  },
+  "卜": {
+    "code": "y",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A post with a twig on the right is this key's own character."
+  },
+  "上": {
+    "code": "ym",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A post with a twig, standing on a bar.",
+    "why": "The post sticks up highest, so 卜 comes first and the bar second.",
+    "not": {
+      "code": "my",
+      "text": "That is 下, where the bar is on top."
+    }
+  },
+  "下": {
+    "code": "my",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A bar with a post and twig hanging from it.",
+    "why": "The bar is the highest piece, so 一 opens the code.",
+    "not": {
+      "code": "ym",
+      "text": "That is 上: the same two pieces turned over."
+    }
+  },
+  "卡": {
+    "code": "ymy",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "上 and 下 sharing one bar.",
+    "why": "Read down: twig, bar, twig. The shared bar is typed once.",
+    "not": {
+      "code": "ymmy",
+      "text": "There is only one bar on the page, so there is only one 一 in the code."
+    }
+  },
+  "占": {
+    "code": "yr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "whole",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A post with a twig on top of a mouth.",
+    "why": "The higher piece first: 卜, then 口.",
+    "not": {
+      "code": "ry",
+      "text": "The mouth is at the bottom, so it cannot open the code."
+    }
+  },
+  "佔": {
+    "code": "oyr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A person on the left, 占 on the right.",
+    "why": "Left first, then 占 from top to bottom.",
+    "not": {
+      "code": "yro",
+      "text": "The person stands on the left. It opens the code."
+    }
+  },
+  "足": {
+    "code": "ryo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "whole",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "whole",
+        "name": "legs"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A mouth, a post with a twig, two legs.",
+    "why": "Read down. The legs at the foot are the shape 人.",
+    "not": {
+      "code": "rym",
+      "text": "The foot is no flat bar: a short slant meets a long right stroke, and that is 人."
+    }
+  },
+  "言": {
+    "code": "ymmr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "whole",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A lid, two bars, a mouth.",
+    "why": "The dot sits on a bar, and the two together are the lid, 卜. Then straight down.",
+    "not": {
+      "code": "mmmr",
+      "text": "The dot and the bar under it are one shape, not a loose bar."
+    }
+  },
+  "是": {
+    "code": "amyo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "legs"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut under the sun. Head 日, body the rest.",
+    "why": "The body has exactly three pieces: bar, 卜, legs. Nothing is dropped.",
+    "not": {
+      "code": "amo",
+      "text": "The post with a twig is a piece of its own, as in 上."
+    }
+  },
+  "促": {
+    "code": "oryo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "legs"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut after 亻. The body is 足.",
+    "why": "A head of one key, then a body of three pieces. All of them fit.",
+    "not": {
+      "code": "ory",
+      "text": "A body may use three keys, and the legs are the third."
+    }
+  },
+  "這": {
+    "code": "yymr",
+    "parts": [
+      {
+        "strokes": [
+          8,
+          9,
+          10,
+          11
+        ],
+        "role": "head",
+        "name": "road"
+      },
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "body",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [
+      4
+    ],
+    "rule": "cut",
+    "cut": "The road carries 言. The road is the head.",
+    "why": "The body 言 has four pieces and may keep three: first, second, last. One bar goes.",
+    "not": {
+      "code": "ymry",
+      "text": "A part that runs under the rest is a head, and a head comes first."
+    }
+  },
+  "信": {
+    "code": "oymr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [
+      6
+    ],
+    "rule": "cut",
+    "cut": "Cut after 亻. The body is 言.",
+    "why": "Four pieces are one too many for a body. It keeps its first, second and last.",
+    "not": {
+      "code": "oymmr",
+      "text": "Alone, 言 has four keys. As a body it has room for three."
+    }
+  },
+  "吾": {
+    "code": "mmr",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [
+      2,
+      3
+    ],
+    "rule": "cut",
+    "cut": "Cut above the mouth. The head is 五.",
+    "why": "五 is more than one shape, so it gives its first and its last: two bars.",
+    "not": {
+      "code": "mr",
+      "text": "A head of several shapes shows both its ends, not only the top one."
+    }
+  },
+  "智": {
+    "code": "ora",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [
+      3,
+      4,
+      5
+    ],
+    "rule": "cut",
+    "cut": "Cut above the sun. The head is all of 知.",
+    "why": "知 gives its first piece, the cap, and its last, the mouth. The middle is dropped.",
+    "not": {
+      "code": "oa",
+      "text": "A head of several shapes owes you two keys: first and last."
+    }
+  },
+  "了": {
+    "code": "nn",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "hook"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A bent stroke on top, a hooked post below.",
+    "why": "Both are hooks, and each is a stroke of its own. So two presses.",
+    "not": {
+      "code": "n",
+      "text": "One key for the whole would be 弓 itself, and this is not 弓."
+    }
+  },
+  "丁": {
+    "code": "mn",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "hook"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A bar with a hooked post hanging from it.",
+    "why": "Bar on top, hook below.",
+    "not": {
+      "code": "my",
+      "text": "In 下 the post has a twig. Here it ends in a hook."
+    }
+  },
+  "可": {
+    "code": "mnr",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "head",
+        "name": "hook"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "丁 reaches over the mouth and down its side. That makes it the head.",
+    "why": "Finish the wrapper first: bar, hook. Then the mouth inside.",
+    "not": {
+      "code": "mrn",
+      "text": "The mouth sits inside the wrapper, so it waits until the wrapper is done."
+    }
+  },
+  "何": {
+    "code": "omnr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "hook"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut after 亻. The body is 可.",
+    "why": "The body keeps the order you know: bar, hook, mouth.",
+    "not": {
+      "code": "omrn",
+      "text": "丁 still wraps the mouth, so its hook comes before 口."
+    }
+  },
+  "門": {
+    "code": "an",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "left leaf"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "whole",
+        "name": "right leaf"
+      }
+    ],
+    "dropped": [],
+    "rule": "pair",
+    "cut": "Two door leaves, always typed 日弓.",
+    "why": "The left leaf looks like 日. The right one ends in a hook.",
+    "not": {
+      "code": "aa",
+      "text": "The second key marks the hook at the right foot, not a second sun."
+    }
+  },
+  "們": {
+    "code": "oan",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "left leaf"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "role": "body",
+        "name": "right leaf"
+      }
+    ],
+    "dropped": [],
+    "rule": "pair",
+    "cut": "Cut after 亻. The body is a door.",
+    "why": "門 is 日弓 wherever it stands, inside a character or alone.",
+    "not": {
+      "code": "oaan",
+      "text": "A fixed pair has two keys. It is never spelled out."
+    }
+  },
+  "問": {
+    "code": "anr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "left leaf"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "head",
+        "name": "right leaf"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "pair",
+    "cut": "A mouth in a doorway. The door wraps it and is the head.",
+    "why": "The door is 日弓, then comes what it holds.",
+    "not": {
+      "code": "arn",
+      "text": "The wrapper is finished before you look inside."
+    }
+  },
+  "間": {
+    "code": "ana",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "left leaf"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "head",
+        "name": "right leaf"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "pair",
+    "cut": "Sunlight through a doorway.",
+    "why": "The door first, 日弓, then the sun inside.",
+    "not": {
+      "code": "aan",
+      "text": "The second sun is inside the door, so it comes after both door keys."
+    }
+  },
+  "吃": {
+    "code": "ron",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          6
+        ],
+        "role": "body",
+        "name": "long bend"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut after the mouth. The body is 乞.",
+    "why": "乞 is a cap and one long bent stroke that ends in a hook: 人, 弓.",
+    "not": {
+      "code": "rmn",
+      "text": "The slant and the short bar belong together. They are the cap, 人."
+    }
+  },
+  "次": {
+    "code": "mmno",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "person"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut after the two short bars. The body is 欠.",
+    "why": "The left part is two bars, like 二. Then the top hook and the person under it.",
+    "not": {
+      "code": "mno",
+      "text": "The two bars do not touch. They are two pieces and need two keys."
+    }
+  },
+  "久": {
+    "code": "no",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A hook on top, a long right stroke below.",
+    "why": "The short slant and the bend make the top hook, 弓. The right stroke is half of 人.",
+    "not": {
+      "code": "oo",
+      "text": "The bend at the top is what your eye catches. It makes the shape 弓."
+    }
+  },
+  "欠": {
+    "code": "no",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "person"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A hook on top, a person below.",
+    "why": "The two pieces of 久 again, so the code is the same. Pick 欠 with 2.",
+    "not": {
+      "code": "oo",
+      "text": "The top stroke bends down on the right. That bend is 弓."
+    }
+  },
+  "哥": {
+    "code": "mrnr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "stack"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          10
+        ],
+        "role": "whole",
+        "name": "hook"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "whole",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "fewest",
+    "cut": "Two bars joined by a post, a mouth between them, then hook and mouth.",
+    "why": "The two bars and their post are one shape on 一.",
+    "not": {
+      "code": "mrmnr",
+      "text": "The lower bar already belongs to the stack. Do not pay for it twice."
+    }
+  },
+  "歌": {
+    "code": "mrno",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "stack"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          13,
+          14
+        ],
+        "role": "body",
+        "name": "person"
+      }
+    ],
+    "dropped": [
+      2,
+      3,
+      4,
+      10
+    ],
+    "rule": "cut",
+    "cut": "Cut down the middle: 哥 on the left, 欠 on the right.",
+    "why": "The head 哥 gives first and last: stack, mouth. Then 欠.",
+    "not": {
+      "code": "mrnrn",
+      "text": "Four keys for the head are two too many."
+    }
+  },
+  "停": {
+    "code": "oyrn",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          11
+        ],
+        "role": "body",
+        "name": "hook"
+      }
+    ],
+    "dropped": [
+      8,
+      9,
+      10
+    ],
+    "rule": "cut",
+    "cut": "Cut after 亻. The body is 亭.",
+    "why": "From top to bottom the body keeps first, second and last: lid, mouth, hook.",
+    "not": {
+      "code": "oyr",
+      "text": "A body has three keys to give, and the hook at the foot is its last piece."
+    }
+  },
+  "吹": {
+    "code": "rno",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "person"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A mouth on the left, 欠 on the right.",
+    "why": "Left first, then the top hook and the person.",
+    "not": {
+      "code": "rnn",
+      "text": "Only the top has a bend. The two legs below are 人."
+    }
+  },
+  "像": {
+    "code": "onao",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "lying sun"
+      },
+      {
+        "strokes": [
+          13,
+          14
+        ],
+        "role": "body",
+        "name": "two short strokes"
+      }
+    ],
+    "dropped": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "rule": "cut",
+    "cut": "Cut after 亻. The body is 象.",
+    "why": "A long body: first the top hook, second the lying sun, last the two short strokes at the lower right.",
+    "not": {
+      "code": "oao",
+      "text": "The hook on top is higher than the sun and comes before it."
+    }
+  },
+  "訂": {
+    "code": "yrmn",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          9
+        ],
+        "role": "body",
+        "name": "hook"
+      }
+    ],
+    "dropped": [
+      3,
+      4
+    ],
+    "rule": "cut",
+    "cut": "言 is the head, 丁 the body.",
+    "why": "Alone, 言 has four keys. As a head it shows two: lid and mouth.",
+    "not": {
+      "code": "ymmrn",
+      "text": "A head never gives more than two keys."
+    }
+  },
+  "竹": {
+    "code": "h",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "bamboo"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "Six strokes, one press. It is the key's own character."
+  },
+  "白": {
+    "code": "ha",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "whole",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A short slant on top of a sun.",
+    "why": "The slant is the highest piece, so it opens the code.",
+    "not": {
+      "code": "ma",
+      "text": "In 百 a bar lies on top. Here there is none, only the slant."
+    }
+  },
+  "伯": {
+    "code": "oha",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A person on the left, 白 on the right.",
+    "why": "Head 亻, then the body 白: slant, sun.",
+    "not": {
+      "code": "oa",
+      "text": "The slant above the sun is a piece. Without it you would type a plain 日."
+    }
+  },
+  "迫": {
+    "code": "yha",
+    "parts": [
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "head",
+        "name": "road"
+      },
+      {
+        "strokes": [
+          1
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "The road runs under 白, so the road is the head.",
+    "why": "A road always comes first. Then slant, sun.",
+    "not": {
+      "code": "hay",
+      "text": "You write the road last by hand, but Cangjie takes the wrapper first."
+    }
+  },
+  "八": {
+    "code": "ho",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "alone",
+    "cut": "A slant on the left, a long right stroke on the right.",
+    "why": "A gap keeps them side by side: left, then right.",
+    "not": {
+      "code": "o",
+      "text": "In 人 the two strokes touch. Here there is a gap."
+    }
+  },
+  "入": {
+    "code": "oh",
+    "parts": [
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      },
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      }
+    ],
+    "dropped": [],
+    "rule": "alone",
+    "cut": "A long right stroke, with a slant leaning against it.",
+    "why": "The slant starts below the tip of the right stroke. The higher piece goes first: 人, then 竹.",
+    "not": {
+      "code": "o",
+      "text": "Inside other characters this shape is one key. Alone it is spelled out."
+    }
+  },
+  "行": {
+    "code": "hommn",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          6
+        ],
+        "role": "body",
+        "name": "hook"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut down the middle. Head 彳, body the right side.",
+    "why": "彳 is a slant above a side person: 竹人. The right side is bar, bar, hook.",
+    "not": {
+      "code": "ommn",
+      "text": "彳 has one slant more than 亻, and that slant is 竹."
+    }
+  },
+  "答": {
+    "code": "homr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "bamboo top"
+      },
+      {
+        "strokes": [
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          9
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut under the bamboo. The body is 合.",
+    "why": "The bamboo top is one key, however many strokes it has. Then 合: roof, bar, mouth.",
+    "not": {
+      "code": "hhomr",
+      "text": "Both halves of the bamboo make one shape."
+    }
+  },
+  "簡": {
+    "code": "hana",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "bamboo top"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "role": "body",
+        "name": "left leaf"
+      },
+      {
+        "strokes": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "role": "body",
+        "name": "right leaf"
+      },
+      {
+        "strokes": [
+          15,
+          16,
+          17,
+          18
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "pair",
+    "cut": "Bamboo on top, 間 below.",
+    "why": "One key for the head. The body is the door, 日弓, and the sun inside it.",
+    "not": {
+      "code": "haan",
+      "text": "The door is a fixed pair and stays together. The sun waits."
+    }
+  },
+  "后": {
+    "code": "hmr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "slanted awning"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "An awning that opens with a slant, then a bar and a mouth.",
+    "why": "The awning hangs over the rest and is the head. Its first stroke is slanted, so 竹.",
+    "not": {
+      "code": "mmr",
+      "text": "A flat first stroke would be 一, as in 石. This one slopes."
+    }
+  },
+  "訴": {
+    "code": "yrhmy",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "slanted awning"
+      },
+      {
+        "strokes": [
+          10
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      }
+    ],
+    "dropped": [
+      3,
+      4
+    ],
+    "rule": "cut",
+    "cut": "言 on the left, 斥 on the right.",
+    "why": "The head shows lid and mouth. The body has three pieces: slanted awning, bar, post with a twig.",
+    "not": {
+      "code": "yrhm",
+      "text": "The body has room for three keys. The post with a twig is its third piece."
+    }
+  },
+  "追": {
+    "code": "yhrr",
+    "parts": [
+      {
+        "strokes": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "role": "head",
+        "name": "road"
+      },
+      {
+        "strokes": [
+          1
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "upper box"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "lower box"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "The road is the head. Above it: a slant and two boxes.",
+    "why": "After the road, read down: slant, box, box. Empty boxes are 口.",
+    "not": {
+      "code": "yha",
+      "text": "迫 has one box with a bar in it. 追 has two boxes that hang on one post."
+    }
+  },
+  "台": {
+    "code": "ir",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A curled stroke with its dot, above a mouth.",
+    "why": "The curl is the dot grown to the left. One shape, one key: 戈.",
+    "not": {
+      "code": "iir",
+      "text": "The curl and the dot next to it are typed together."
+    }
+  },
+  "云": {
+    "code": "mmi",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "curled dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Two bars, then the curl with its dot.",
+    "why": "Read down. The curl is 戈, as in 台.",
+    "not": {
+      "code": "mi",
+      "text": "The two bars do not touch, so each one costs a key."
+    }
+  },
+  "夕": {
+    "code": "ni",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A top hook with a dot in its bend.",
+    "why": "The hook reaches highest, so 弓 opens the code. The dot inside the bend follows.",
+    "not": {
+      "code": "no",
+      "text": "The small stroke hangs inside the bend and crosses nothing. It is a dot."
+    }
+  },
+  "外": {
+    "code": "niy",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "head",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut down the middle: 夕 on the left, 卜 on the right.",
+    "why": "夕 gives hook and dot. The right side is a key's own character.",
+    "not": {
+      "code": "ny",
+      "text": "The head has two shapes, so it gives two keys."
+    }
+  },
+  "名": {
+    "code": "nir",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "head",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "夕 above, a mouth below.",
+    "why": "The head is 夕: hook, dot. Then 口.",
+    "not": {
+      "code": "nr",
+      "text": "The dot inside the hook is a piece. Leave it out and the head is not complete."
+    }
+  },
+  "多": {
+    "code": "nini",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "head",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          6
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "One 夕 on top of another.",
+    "why": "Head and body are the same shape, so you type the same two keys twice.",
+    "not": {
+      "code": "nin",
+      "text": "The lower 夕 has its dot as well."
+    }
+  },
+  "店": {
+    "code": "iyr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "dotted awning"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "An awning with a dot on top. Under it, 占.",
+    "why": "The awning wraps from above and is the head. The dot on it makes it 戈.",
+    "not": {
+      "code": "myr",
+      "text": "Without the dot this awning would be 一, as in 石. Look at the very top."
+    }
+  },
+  "今": {
+    "code": "oin",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying hook"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut under the roof. Below it, a small stroke and a bend.",
+    "why": "The roof lifts off in one straight cut. Then dot, bend.",
+    "not": {
+      "code": "oi",
+      "text": "The bent stroke at the foot is a piece of its own: 弓."
+    },
+    "note": "The small stroke under the roof looks flat here. The code counts it as a dot."
+  },
+  "令": {
+    "code": "oini",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "The roof, then three pieces below it.",
+    "why": "今 with one more dot at the foot: roof, dot, bend, dot.",
+    "not": {
+      "code": "oin",
+      "text": "That is 今. The extra dot at the bottom needs its key."
+    },
+    "note": "The small stroke under the roof looks flat here. The code counts it as a dot."
+  },
+  "冷": {
+    "code": "imoii",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "head",
+        "name": "rising bar"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [
+      6
+    ],
+    "rule": "cut",
+    "cut": "Two drops on the left, 令 on the right.",
+    "why": "The drops are a dot and a rising bar. 令 has four pieces and keeps first, second, last.",
+    "not": {
+      "code": "yoii",
+      "text": "The two drops on the left are two separate shapes, not one."
+    },
+    "note": "The small stroke under the roof looks flat here. The code counts it as a dot."
+  },
+  "含": {
+    "code": "oinr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut under the roof, not under 今.",
+    "why": "A roof lifts off with one straight cut, so it alone is the head. The body: dot, bend, mouth.",
+    "not": {
+      "code": "onr",
+      "text": "With 今 as head you would cut lower than necessary. The head is the topmost part."
+    },
+    "note": "The small stroke under the roof looks flat here. The code counts it as a dot."
+  },
+  "之": {
+    "code": "ino",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "bend"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "bend",
+    "cut": "A dot, a stroke that turns a corner, a long right stroke.",
+    "why": "The turning part stays in one piece, and that piece is 弓.",
+    "not": {
+      "code": "yho",
+      "text": "A lid plus a slant would break the line at its corner."
+    },
+    "note": "On the screen the bend may look like two strokes. The code reads one."
+  },
+  "戈": {
+    "code": "i",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "halberd"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A bar, a long sweep, a slant and a dot, all threaded together: one press."
+  },
+  "或": {
+    "code": "irm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "role": "whole",
+        "name": "halberd"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "whole",
+        "name": "rising bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A 戈 that holds a mouth and a short bar.",
+    "why": "The bar of 戈 lies on top, and its long sweep fences in the rest. So 戈 first, then mouth and bar.",
+    "not": {
+      "code": "rmi",
+      "text": "The mouth is inside. The big shape around it comes first."
+    }
+  },
+  "心": {
+    "code": "p",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "heart"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "One hooked stroke and three dots, but a single shape."
+  },
+  "怕": {
+    "code": "pha",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side heart"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A heart standing on the left, 白 on the right.",
+    "why": "忄 is 心 made narrow, so it stays one key. Then slant, sun.",
+    "not": {
+      "code": "pa",
+      "text": "The slant above the sun is a piece of its own, as in 伯."
+    }
+  },
+  "念": {
+    "code": "oinp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "roof"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "heart"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut under the roof. A dot, a bend and a heart follow.",
+    "why": "The roof alone is the head. The body has room for all three.",
+    "not": {
+      "code": "onp",
+      "text": "That takes 今 as the head. The first clean cut is higher, under the roof."
+    },
+    "note": "The small stroke under the roof looks flat here. The code counts it as a dot."
+  },
+  "感": {
+    "code": "irp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          11,
+          12,
+          13
+        ],
+        "role": "head",
+        "name": "halberd"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9,
+          10
+        ],
+        "role": "body",
+        "name": "heart"
+      }
+    ],
+    "dropped": [
+      2,
+      3
+    ],
+    "rule": "cut",
+    "cut": "咸 reaches over the heart and down its right side.",
+    "why": "咸 is a crowded head, but a head shows only two pieces: first 戈, last the mouth.",
+    "not": {
+      "code": "ihrp",
+      "text": "The slant on the left is in the middle of the reading. A head drops its middle."
+    }
+  },
+  "必": {
+    "code": "ph",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "heart"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "whole",
+        "name": "slant"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A heart with a slant drawn through it.",
+    "why": "The heart is the larger shape and keeps all its dots. The slant follows.",
+    "not": {
+      "code": "hp",
+      "text": "The slant runs through 心 and does not lie on top of it, as the one in 白 does."
+    }
+  },
+  "比": {
+    "code": "pp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "spoon"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Two spoons side by side.",
+    "why": "A hooked stroke with a tick, twice. Each one is the middle of 心.",
+    "not": {
+      "code": "p",
+      "text": "There is a gap between the two spoons. One key would only type 心."
+    }
+  },
+  "化": {
+    "code": "op",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "spoon"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A person on the left, a spoon on the right.",
+    "why": "Two shapes, two keys.",
+    "not": {
+      "code": "oh",
+      "text": "The right side is no plain slant. It turns and hooks upward."
+    }
+  },
+  "此": {
+    "code": "ymp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "head",
+        "name": "rising bar"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "spoon"
+      }
+    ],
+    "dropped": [
+      3
+    ],
+    "rule": "cut",
+    "cut": "止 on the left, a spoon on the right.",
+    "why": "止 is a head of three shapes. It gives first and last: 卜, bar.",
+    "not": {
+      "code": "yp",
+      "text": "The bar at the foot of 止 is its last piece, and a head shows its last piece."
+    }
+  },
+  "些": {
+    "code": "ypmm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "post with a twig"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [
+      3,
+      4
+    ],
+    "rule": "cut",
+    "cut": "Cut across the middle: 此 above, 二 below.",
+    "why": "This time all of 此 is the head. Its first piece is 卜, its last the spoon.",
+    "not": {
+      "code": "ympmm",
+      "text": "Two keys are the limit for a head. The bar in the middle goes."
+    }
+  },
+  "代": {
+    "code": "oip",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "crossed sweep"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "亻 on the left. On the right, a crossed sweep with a dot.",
+    "why": "A dot at the upper right goes first. The crossed sweep is a relative of the spoon: 心.",
+    "not": {
+      "code": "opi",
+      "text": "You write the dot last by hand, but it counts as the highest point."
+    }
+  },
+  "式": {
+    "code": "ipm",
+    "parts": [
+      {
+        "strokes": [
+          6
+        ],
+        "role": "head",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          1,
+          5
+        ],
+        "role": "head",
+        "name": "crossed sweep"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "stack"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "The dot and the crossed sweep reach over a small stack. They are the head.",
+    "why": "Upper right dot first, then the sweep. Inside stand two bars joined by a post, one 一.",
+    "not": {
+      "code": "imp",
+      "text": "The sweep wraps the stack, so it comes before it."
+    }
+  },
+  "試": {
+    "code": "yripm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          13
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          8,
+          12
+        ],
+        "role": "body",
+        "name": "crossed sweep"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11
+        ],
+        "role": "body",
+        "name": "stack"
+      }
+    ],
+    "dropped": [
+      3,
+      4
+    ],
+    "rule": "cut",
+    "cut": "言 on the left, 式 on the right.",
+    "why": "The head gives lid and mouth. The body is 式 unchanged: dot, sweep, stack.",
+    "not": {
+      "code": "yrpmi",
+      "text": "Even inside a body, a dot at the upper right goes first."
+    }
+  },
+  "的": {
+    "code": "hapi",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Cut from top to bottom. Head 白, body 勺.",
+    "why": "白 is two shapes: slant, sun. 勺 is a wrap and the dot it holds.",
+    "not": {
+      "code": "hani",
+      "text": "The bent stroke runs down the side and ends in a barb. That is the wrap, 心, not the top hook."
+    }
+  },
+  "句": {
+    "code": "pr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A wrap with a mouth inside.",
+    "why": "The bent stroke with its slant folds around the mouth. That is the wrap, 心.",
+    "not": {
+      "code": "nr",
+      "text": "The top hook 弓 is short or ends in a slant. Here the stroke runs down the whole side of the mouth and ends in a barb."
+    }
+  },
+  "手": {
+    "code": "q",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "hand"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A slant, two bars and a hooked post. Together they are the key itself."
+  },
+  "打": {
+    "code": "qmn",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "hook"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 丁 on the right.",
+    "why": "扌 is 手 made narrow. Then bar, hook.",
+    "not": {
+      "code": "qn",
+      "text": "丁 is two shapes. The bar on top needs its key."
+    }
+  },
+  "找": {
+    "code": "qi",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "halberd"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 戈 on the right.",
+    "why": "Both are keys: one press each.",
+    "not": {
+      "code": "qip",
+      "text": "With its slant, the right side is a complete 戈. A key's own character is not taken apart."
+    }
+  },
+  "拍": {
+    "code": "qha",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 白 on the right.",
+    "why": "白 is slant and sun every time you meet it.",
+    "not": {
+      "code": "qa",
+      "text": "The slant above the sun is a piece. Leave it out and you typed 日."
+    }
+  },
+  "牛": {
+    "code": "hq",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "two bars on a post"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "A slant, then two bars on a post.",
+    "why": "The slant only touches the upper bar, so you can cut it off. The post with two bars stays whole: 手.",
+    "not": {
+      "code": "oq",
+      "text": "A cap needs the upper bar for itself. Here the post runs up through that bar."
+    }
+  },
+  "件": {
+    "code": "ohq",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "two bars on a post"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A person on the left, 牛 on the right.",
+    "why": "Head 亻, then 牛: slant, two bars on a post.",
+    "not": {
+      "code": "oq",
+      "text": "The slant stands beside the post, at the top left. It is a piece of its own."
+    }
+  },
+  "物": {
+    "code": "hqphh",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "two bars on a post"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "slant"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A narrow 牛 on the left, 勿 on the right.",
+    "why": "The head gives slant and post. 勿 is a wrap with two slants in it.",
+    "not": {
+      "code": "hqnhh",
+      "text": "The bent stroke folds around the slants. A wrap is 心, not 弓."
+    }
+  },
+  "生": {
+    "code": "hqm",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "two bars on a post"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "Slant, two bars on a post, long bar.",
+    "why": "You read it downward and cut only where pieces touch. The post ends on the last bar.",
+    "not": {
+      "code": "oqm",
+      "text": "A cap would take the upper bar for itself, and the post runs through that bar."
+    }
+  },
+  "星": {
+    "code": "ahqm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "two bars on a post"
+      },
+      {
+        "strokes": [
+          9
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A sun above, 生 below.",
+    "why": "Head 日. The body 生 has three pieces, and all three fit.",
+    "not": {
+      "code": "aoqm",
+      "text": "The body is 生, and in 生 no cap comes off."
+    }
+  },
+  "性": {
+    "code": "phqm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side heart"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "two bars on a post"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A heart on the left, 生 on the right.",
+    "why": "忄 is one key. Then 生 as always: slant, post, bar.",
+    "not": {
+      "code": "phq",
+      "text": "The long bar at the foot is the third piece of the body."
+    }
+  },
+  "年": {
+    "code": "oq",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "barred post"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "A cap on top, a barred post under it.",
+    "why": "The slant with its bar is a cap, 人. Below, one long post with two bars: 手. The short stroke at the left belongs to it.",
+    "not": {
+      "code": "hq",
+      "text": "In 牛 the post sticks out above the upper bar. Here it only starts there."
+    }
+  },
+  "失": {
+    "code": "hqo",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "two bars on a slanted post"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "Slant, two bars on a slanted post, right stroke.",
+    "why": "The long post crosses both bars. That makes 手. The right stroke is left over: 人.",
+    "not": {
+      "code": "oqo",
+      "text": "A cap would cut the upper bar off the post that runs through it."
+    }
+  },
+  "夫": {
+    "code": "qo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "two bars on a slanted post"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "right stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "Two bars on a slanted post, then a right stroke.",
+    "why": "One stroke crosses both bars, so bars and post are one 手.",
+    "not": {
+      "code": "hqo",
+      "text": "That is 失, with one more slant on top."
+    }
+  },
+  "我": {
+    "code": "hqi",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "whole",
+        "name": "halberd"
+      }
+    ],
+    "dropped": [],
+    "rule": "whole",
+    "cut": "A slant, a hand, a halberd.",
+    "why": "The hand and 戈 share the long bar, so no straight cut exists. Read the pieces from left to right.",
+    "not": {
+      "code": "qi",
+      "text": "The slant on top is not part of the hand. 找 is the character without it."
+    }
+  },
+  "象": {
+    "code": "napo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "lying sun"
+      },
+      {
+        "strokes": [
+          7,
+          8
+        ],
+        "role": "whole",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          11,
+          12
+        ],
+        "role": "whole",
+        "name": "two short strokes"
+      }
+    ],
+    "dropped": [
+      9,
+      10
+    ],
+    "rule": "whole",
+    "cut": "Top hook, lying sun, the wrap of 勿, two short strokes.",
+    "why": "No cut goes through. Such a character gives first, second, third and last.",
+    "not": {
+      "code": "naph",
+      "text": "The last key is the last piece on the page: the two short strokes, 人."
+    }
+  },
+  "凡": {
+    "code": "hni",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "long bend"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "bend",
+    "cut": "A slant, one long bent stroke, a dot inside.",
+    "why": "The bent stroke turns twice and stays in one piece: 弓.",
+    "not": {
+      "code": "hmi",
+      "text": "A flat bar would break the bend at its first corner."
+    }
+  },
+  "低": {
+    "code": "ohpm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "crossed sweep"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "亻 on the left, 氐 on the right.",
+    "why": "The body reads slant, crossed sweep, bar. The whole bent middle is one 心.",
+    "not": {
+      "code": "ohp",
+      "text": "The bar at the foot is loose. It is the last piece and needs its key."
+    }
+  },
+  "底": {
+    "code": "ihpm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "dotted awning"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "crossed sweep"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "An awning with a dot, over the right side of 低.",
+    "why": "The awning wraps the rest and is the head. The body is typed as in 低.",
+    "not": {
+      "code": "mhpm",
+      "text": "The dot on the awning makes it 戈. Without the dot it would be 一."
+    }
+  },
+  "態": {
+    "code": "ipp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          9,
+          10
+        ],
+        "role": "head",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          11,
+          12,
+          13,
+          14
+        ],
+        "role": "body",
+        "name": "heart"
+      }
+    ],
+    "dropped": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "rule": "cut",
+    "cut": "A heart under 能.",
+    "why": "The wide head gives only its two ends: the curled dot at the top left, the spoon at the lower right.",
+    "not": {
+      "code": "ip",
+      "text": "The spoon belongs to the head. The heart below is the whole body and needs a key too."
+    }
+  },
+  "指": {
+    "code": "qpa",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 旨 on the right.",
+    "why": "The body is a spoon on top of a sun.",
+    "not": {
+      "code": "qap",
+      "text": "The spoon stands above the sun, so it is typed first."
+    }
+  },
+  "急": {
+    "code": "nmp",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "heart"
+      }
+    ],
+    "dropped": [
+      3,
+      5
+    ],
+    "rule": "cut",
+    "cut": "A heart with a crowded head above it.",
+    "why": "The head starts with the hook on top and ends with the long bar that sticks out of its box. Everything between is dropped.",
+    "not": {
+      "code": "np",
+      "text": "A head of several shapes gives two keys, not one."
+    }
+  },
+  "惡": {
+    "code": "mmp",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "heart"
+      }
+    ],
+    "dropped": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "rule": "cut",
+    "cut": "A heart under 亞.",
+    "why": "亞 begins with a bar and ends with a bar. Those are its two keys.",
+    "not": {
+      "code": "mp",
+      "text": "First and last are two pieces, even when they look the same."
+    }
+  },
+  "替": {
+    "code": "qoa",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "two bars on a slanted post"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "head",
+        "name": "right stroke"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "rule": "cut",
+    "cut": "Two 夫 side by side, a sun below.",
+    "why": "Both 夫 together are the head. Its first piece is 手, its last the right stroke of the second 夫.",
+    "not": {
+      "code": "qoqoa",
+      "text": "A head has two keys, however wide it is."
+    }
+  },
+  "易": {
+    "code": "aphh",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "slant"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A sun above, 勿 below.",
+    "why": "勿 is a wrap that holds two slants. The body keeps all three pieces.",
+    "not": {
+      "code": "anhh",
+      "text": "The bent stroke wraps the slants, so it is 心."
+    }
+  },
+  "語": {
+    "code": "yrmmr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          11
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          12,
+          13,
+          14
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [
+      3,
+      4,
+      9,
+      10
+    ],
+    "rule": "again",
+    "cut": "Head 言: lid, mouth. The body 吾 splits again: 五 above 口.",
+    "why": "五 has several shapes and gives first and last, two bars. Then one key is left, for the last piece.",
+    "not": {
+      "code": "ymmrr",
+      "text": "A head never shows more than its two ends."
+    }
+  },
+  "得": {
+    "code": "hoami",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          11
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [
+      9,
+      10
+    ],
+    "rule": "again",
+    "cut": "Head 彳: 竹人. The body splits under the sun.",
+    "why": "The sun is one shape and takes one key. The rest gives two: first the bar, last the dot.",
+    "not": {
+      "code": "hoamm",
+      "text": "The second bar is in the middle of the rest. The last piece is the dot."
+    }
+  },
+  "提": {
+    "code": "qamo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "legs"
+      }
+    ],
+    "dropped": [
+      9,
+      10
+    ],
+    "rule": "again",
+    "cut": "扌 on the left, 是 on the right. The body splits under the sun.",
+    "why": "One key for the sun, two for the rest: first the bar, last the legs.",
+    "not": {
+      "code": "qamy",
+      "text": "The post with a twig is in the middle and is dropped."
+    }
+  },
+  "傷": {
+    "code": "ooah",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "sun"
+      },
+      {
+        "strokes": [
+          13
+        ],
+        "role": "body",
+        "name": "slant"
+      }
+    ],
+    "dropped": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "rule": "again",
+    "cut": "亻 on the left. The body splits under its cap.",
+    "why": "The cap is one key. The long rest gives first and last: sun, lowest slant.",
+    "not": {
+      "code": "ooap",
+      "text": "The wrap is in the middle of the rest. The last piece is the slant inside it."
+    }
+  },
+  "參": {
+    "code": "iiih",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          11
+        ],
+        "role": "body",
+        "name": "slant"
+      }
+    ],
+    "dropped": [
+      7,
+      8,
+      9,
+      10
+    ],
+    "rule": "again",
+    "cut": "The top curl is the head. The body splits again under the two lower curls.",
+    "why": "The two curls are first and last of their part. The rest gives only its last slant.",
+    "not": {
+      "code": "iiio",
+      "text": "One key is left after the curls. It goes to the last piece."
+    }
+  },
+  "從": {
+    "code": "hoooo",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "person"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "person"
+      },
+      {
+        "strokes": [
+          10,
+          11
+        ],
+        "role": "body",
+        "name": "legs"
+      }
+    ],
+    "dropped": [
+      8,
+      9
+    ],
+    "rule": "again",
+    "cut": "Head 彳. The body splits: two small people above, a foot below.",
+    "why": "The two people give two keys. The foot gives only its last piece, the legs.",
+    "not": {
+      "code": "hooyo",
+      "text": "The people are one part. It gives first and last before the foot gets its key."
+    }
+  },
+  "大": {
+    "code": "k",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "Two strokes crossing in an X, with a right leg: one press."
+  },
+  "天": {
+    "code": "mk",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "scissors",
+    "cut": "A bar on top of 大.",
+    "why": "The slanted post of 大 only touches the upper bar. You can cut there without hurting either piece.",
+    "not": {
+      "code": "qo",
+      "text": "In 夫 the post breaks through the upper bar. Here it stops under it."
+    }
+  },
+  "太": {
+    "code": "ki",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "big"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "大 with a dot below.",
+    "why": "The dot hangs at the foot, so it comes last.",
+    "not": {
+      "code": "ik",
+      "text": "That is 犬, with the dot at the upper right."
+    }
+  },
+  "犬": {
+    "code": "ik",
+    "parts": [
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "大 with a dot at the upper right.",
+    "why": "A dot in that corner always counts as the highest point. So it goes first.",
+    "not": {
+      "code": "ki",
+      "text": "That is 太, with the dot at the foot."
+    }
+  },
+  "又": {
+    "code": "nk",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "crossing stroke"
+      }
+    ],
+    "dropped": [],
+    "rule": "alone",
+    "cut": "A bent stroke, crossed by a long right stroke.",
+    "why": "The bend on top is 弓. The X where the strokes cross is 大.",
+    "not": {
+      "code": "mk",
+      "text": "The top is no loose bar. It turns the corner and runs on, so keep the bend."
+    }
+  },
+  "文": {
+    "code": "yk",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "crossed strokes"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A lid on top of an X.",
+    "why": "Dot and bar are the lid, 卜. The two crossed strokes below are 大.",
+    "not": {
+      "code": "yo",
+      "text": "In 人 the second stroke only touches the first. Here they cross."
+    }
+  },
+  "九": {
+    "code": "kn",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "crossed slant"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "long bend"
+      }
+    ],
+    "dropped": [],
+    "rule": "bend",
+    "cut": "A slant crossed by a long stroke with two turns.",
+    "why": "The crossing at the upper left is 大. The bent stroke is kept in one piece, 弓.",
+    "not": {
+      "code": "hn",
+      "text": "The slant does not stand alone. The other stroke crosses it."
+    }
+  },
+  "左": {
+    "code": "km",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "open cross"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "stack"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A leaning cross over two bars joined by a post.",
+    "why": "The cross is the upper left corner of 大. The three strokes inside are one stack, 一.",
+    "not": {
+      "code": "kmm",
+      "text": "Two bars tied together by a post are a single shape."
+    }
+  },
+  "右": {
+    "code": "kr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "open cross"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A leaning cross over a mouth.",
+    "why": "The cross covers the mouth from the upper left. That makes it the head: 大.",
+    "not": {
+      "code": "mr",
+      "text": "In 石 the slant begins at the bar. Here it breaks through it, and that is a cross."
+    }
+  },
+  "奇": {
+    "code": "kmnr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "big"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "hook"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "大 on top, 可 below.",
+    "why": "Head 大. The body 可 as always: bar, hook, mouth.",
+    "not": {
+      "code": "kmrn",
+      "text": "The hook belongs to the wrapper, which is finished before the mouth."
+    }
+  },
+  "知": {
+    "code": "okr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "head",
+        "name": "big"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "矢 on the left, a mouth on the right.",
+    "why": "矢 is a cap on top of 大. The post stops at the upper bar, so the cap comes off.",
+    "not": {
+      "code": "hor",
+      "text": "That reads 失, where the post breaks through the upper bar."
+    }
+  },
+  "政": {
+    "code": "mmok",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "head",
+        "name": "rising bar"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "crossed strokes"
+      }
+    ],
+    "dropped": [
+      2,
+      3,
+      4
+    ],
+    "rule": "cut",
+    "cut": "正 on the left, a cap over an X on the right.",
+    "why": "正 starts with a bar and ends with a bar. The right side is cap and X.",
+    "not": {
+      "code": "mok",
+      "text": "正 has more than one shape, so it shows both its first and its last."
+    }
+  },
+  "笑": {
+    "code": "hhk",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "bamboo top"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          8,
+          9,
+          10
+        ],
+        "role": "body",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Bamboo on top, 夭 below.",
+    "why": "One key for the bamboo. 夭 is a slant lying on 大.",
+    "not": {
+      "code": "hmk",
+      "text": "The first stroke of 夭 slopes down to the left. It is a slant, not a bar."
+    }
+  },
+  "夜": {
+    "code": "yonk",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "top hook"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "crossing stroke"
+      }
+    ],
+    "dropped": [
+      7
+    ],
+    "rule": "again",
+    "cut": "Cut under the lid. The body splits again: 亻, then the right side.",
+    "why": "亻 is one key. The right side gives first and last: top hook, X.",
+    "not": {
+      "code": "yoni",
+      "text": "The dot is in the middle and is dropped. The last piece is the long crossing stroke."
+    }
+  },
+  "產": {
+    "code": "ykmhm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "crossed strokes"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "flat awning"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          11
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [
+      8,
+      9,
+      10
+    ],
+    "rule": "again",
+    "cut": "文 on top. The body splits again: an awning, and 生 under it.",
+    "why": "文 gives lid and X. The awning has a flat first stroke, 一. 生 gives first and last.",
+    "not": {
+      "code": "ykmhq",
+      "text": "Only two keys are left for 生, and the second is its last piece."
+    }
+  },
+  "器": {
+    "code": "rrikr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          10
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "big"
+      },
+      {
+        "strokes": [
+          14,
+          15,
+          16
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [
+      11,
+      12,
+      13
+    ],
+    "rule": "again",
+    "cut": "Two mouths on top, 犬 in the middle, two mouths below.",
+    "why": "The top pair gives two keys. In the body 犬 gives dot and 大. The last mouth closes the code.",
+    "not": {
+      "code": "rrikrr",
+      "text": "Five keys are the limit. The lower pair shows only its last mouth."
+    }
+  },
+  "春": {
+    "code": "qka",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          4
+        ],
+        "role": "head",
+        "name": "two bars on a slanted post"
+      },
+      {
+        "strokes": [
+          3,
+          5
+        ],
+        "role": "head",
+        "name": "big"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A sun under a crowded top.",
+    "why": "The top holds 大, whose bar is the longest one. The upper two bars and the post above it are 手.",
+    "not": {
+      "code": "kqa",
+      "text": "The two short bars are at the top. You read downward, so 手 comes first."
+    }
+  },
+  "哭": {
+    "code": "rrik",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          4,
+          5,
+          6
+        ],
+        "role": "head",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          10
+        ],
+        "role": "body",
+        "name": "dot"
+      },
+      {
+        "strokes": [
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "Two mouths above 犬.",
+    "why": "The mouths stand side by side and form the head. 犬 begins with its dot at the upper right.",
+    "not": {
+      "code": "rrki",
+      "text": "大 with the dot first is 犬. With the dot last it would be 太."
+    }
+  },
+  "狗": {
+    "code": "khpr",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "crossed curve"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "wrap"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "犭 on the left, 句 on the right.",
+    "why": "犭 starts with a crossing at the top and ends with the lower slant: 大, 竹. Then wrap, mouth.",
+    "not": {
+      "code": "kpr",
+      "text": "犭 is more than one shape, so it owes you its last piece as well."
+    }
+  },
+  "疾": {
+    "code": "kok",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "head",
+        "name": "sickbed"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "cap"
+      },
+      {
+        "strokes": [
+          8,
+          9,
+          10
+        ],
+        "role": "body",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "疒 hangs over 矢 and is the head.",
+    "why": "The awning with two drops on its side is one shape on 大. Then cap and 大.",
+    "not": {
+      "code": "iok",
+      "text": "A bare awning with a dot is 戈. The two drops at the side turn it into 大."
+    }
+  },
+  "木": {
+    "code": "d",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "tree"
+      }
+    ],
+    "dropped": [],
+    "rule": "letter",
+    "cut": "The whole character is the key.",
+    "why": "A bar, a post and two branches grow together: one press."
+  },
+  "本": {
+    "code": "dm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A tree with a short bar at its foot.",
+    "why": "The tree is the larger shape and starts higher. The bar at the root comes last.",
+    "not": {
+      "code": "md",
+      "text": "The bar lies at the root. Nothing lies on top of the tree."
+    }
+  },
+  "林": {
+    "code": "dd",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "tree"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "Two trees side by side.",
+    "why": "Each one is a complete 木. Left, then right.",
+    "not": {
+      "code": "d",
+      "text": "A single tree has one post. Here you see two."
+    }
+  },
+  "村": {
+    "code": "ddi",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "hooked trunk"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A tree on the left, 寸 on the right.",
+    "why": "A post with a hook and one bar through it is the trunk of 木. Then the dot.",
+    "not": {
+      "code": "di",
+      "text": "The head is the tree, and the trunk opens the body. You need 木 twice."
+    }
+  },
+  "才": {
+    "code": "dh",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "whole",
+        "name": "hooked trunk"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "whole",
+        "name": "slant"
+      }
+    ],
+    "dropped": [],
+    "rule": "alone",
+    "cut": "A hooked trunk with a slant.",
+    "why": "The trunk of 木 is only a helper shape. Alone, the character is spelled out: trunk, slant.",
+    "not": {
+      "code": "d",
+      "text": "The second branch of the tree is missing, and the post ends in a hook."
+    }
+  },
+  "子": {
+    "code": "nd",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "hooked trunk"
+      }
+    ],
+    "dropped": [],
+    "rule": "bend",
+    "cut": "A bent stroke on top, a hooked trunk below.",
+    "why": "The bend stays whole: 弓. The hooked post with a bar through it is the trunk of 木.",
+    "not": {
+      "code": "nn",
+      "text": "In 了 no bar crosses the post. Here one does."
+    }
+  },
+  "付": {
+    "code": "odi",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "body",
+        "name": "hooked trunk"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A person on the left, 寸 on the right.",
+    "why": "Head 亻, then trunk and dot.",
+    "not": {
+      "code": "od",
+      "text": "The dot beside the trunk is a piece. Without it you type 休."
+    }
+  },
+  "也": {
+    "code": "pd",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          3
+        ],
+        "role": "whole",
+        "name": "crossed spoon"
+      },
+      {
+        "strokes": [
+          2
+        ],
+        "role": "whole",
+        "name": "lying trunk"
+      }
+    ],
+    "dropped": [],
+    "rule": "order",
+    "cut": "A crossed spoon and a lying trunk share one bar.",
+    "why": "Bar and long curve are the crossed spoon, 心. The same bar with the post through it is the trunk.",
+    "not": {
+      "code": "dp",
+      "text": "The spoon is larger and holds the trunk, so 心 goes first."
+    }
+  },
+  "他": {
+    "code": "opd",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          5
+        ],
+        "role": "body",
+        "name": "crossed spoon"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying trunk"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "亻 on the left, 也 on the right.",
+    "why": "Head 亻, then 也 as you know it: spoon, trunk.",
+    "not": {
+      "code": "odp",
+      "text": "也 keeps its order when it is a body."
+    }
+  },
+  "五": {
+    "code": "mdm",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "whole",
+        "name": "bar"
+      },
+      {
+        "strokes": [
+          2,
+          3
+        ],
+        "role": "whole",
+        "name": "lying trunk"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "whole",
+        "name": "bar"
+      }
+    ],
+    "dropped": [],
+    "rule": "whole",
+    "cut": "A bar, a trunk lying on its side, a bar.",
+    "why": "A post crosses a bent stroke. Turn it upright and you see the trunk of 木.",
+    "not": {
+      "code": "mnm",
+      "text": "The post cuts through the bend. Bend and post are one shape."
+    }
+  },
+  "快": {
+    "code": "pdk",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side heart"
+      },
+      {
+        "strokes": [
+          4
+        ],
+        "role": "body",
+        "name": "lying trunk"
+      },
+      {
+        "strokes": [
+          5,
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "big"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "忄 on the left, 夬 on the right.",
+    "why": "The corner at the top, crossed by the post, is a trunk lying on its side. Below it stands 大.",
+    "not": {
+      "code": "pnk",
+      "text": "The post runs through the bend. That makes it a trunk, 木."
+    }
+  },
+  "和": {
+    "code": "hdr",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "head",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "禾 on the left, a mouth on the right.",
+    "why": "禾 is a slant on top of a tree: two shapes, two keys.",
+    "not": {
+      "code": "dr",
+      "text": "The slant on top is what turns a tree into 禾."
+    }
+  },
+  "香": {
+    "code": "hda",
+    "parts": [
+      {
+        "strokes": [
+          1
+        ],
+        "role": "head",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "role": "head",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "禾 above, a sun below.",
+    "why": "The head gives slant and tree. The body is the box with one bar.",
+    "not": {
+      "code": "hdr",
+      "text": "In 和 the box is empty. Here it has a bar inside."
+    }
+  },
+  "來": {
+    "code": "doo",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          7,
+          8
+        ],
+        "role": "whole",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "whole",
+        "name": "person"
+      },
+      {
+        "strokes": [
+          5,
+          6
+        ],
+        "role": "whole",
+        "name": "person"
+      }
+    ],
+    "dropped": [],
+    "rule": "threaded",
+    "cut": "A tree with a small person on either side of the trunk.",
+    "why": "When something is pushed into a tree, the tree is typed first. Then the people, left and right.",
+    "not": {
+      "code": "ood",
+      "text": "The big tree holds everything together. It is not cut around the people."
+    }
+  },
+  "保": {
+    "code": "ord",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "mouth"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "tree"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "亻 on the left. On the right, a mouth on top of a tree.",
+    "why": "One key for the head. The body has two pieces, read downward.",
+    "not": {
+      "code": "odr",
+      "text": "The mouth is above the tree, so it is typed before it."
+    }
+  },
+  "休": {
+    "code": "od",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "role": "body",
+        "name": "tree"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A person leaning against a tree.",
+    "why": "Two shapes that are both keys: two presses.",
+    "not": {
+      "code": "do",
+      "text": "The person stands on the left and comes first."
+    }
+  },
+  "李": {
+    "code": "dnd",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "lying hook"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "hooked trunk"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A tree above, 子 below.",
+    "why": "Head 木. The body 子 is bend and trunk.",
+    "not": {
+      "code": "dd",
+      "text": "子 has two shapes. The bend on top needs its key."
+    }
+  },
+  "府": {
+    "code": "iodi",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "dotted awning"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "side person"
+      },
+      {
+        "strokes": [
+          6,
+          7
+        ],
+        "role": "body",
+        "name": "hooked trunk"
+      },
+      {
+        "strokes": [
+          8
+        ],
+        "role": "body",
+        "name": "dot"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "An awning with a dot, 付 under it.",
+    "why": "The awning is the head. The body 付 has three pieces, and all of them fit.",
+    "not": {
+      "code": "modi",
+      "text": "A dot sits on the awning, so it is 戈."
+    }
+  },
+  "歷": {
+    "code": "mhdm",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "flat awning"
+      },
+      {
+        "strokes": [
+          3
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          9,
+          10,
+          11,
+          12
+        ],
+        "role": "body",
+        "name": "tree"
+      },
+      {
+        "strokes": [
+          16
+        ],
+        "role": "body",
+        "name": "bar"
+      }
+    ],
+    "dropped": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      13,
+      14,
+      15
+    ],
+    "rule": "again",
+    "cut": "A flat awning. The body splits again: two 禾 above, 止 below.",
+    "why": "The pair of 禾 gives first and last: slant, tree. 止 gives only its last bar.",
+    "not": {
+      "code": "ihdm",
+      "text": "No dot sits on this awning. Its first stroke is flat: 一."
+    }
+  },
+  "抬": {
+    "code": "qir",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "curled dot"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8
+        ],
+        "role": "body",
+        "name": "mouth"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 台 on the right.",
+    "why": "Head 扌, then curl and mouth.",
+    "not": {
+      "code": "qmir",
+      "text": "The curl has no loose bar above it. It is one 戈."
+    }
+  },
+  "抗": {
+    "code": "qyhn",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2,
+          3
+        ],
+        "role": "head",
+        "name": "side hand"
+      },
+      {
+        "strokes": [
+          4,
+          5
+        ],
+        "role": "body",
+        "name": "lid"
+      },
+      {
+        "strokes": [
+          6
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          7
+        ],
+        "role": "body",
+        "name": "long bend"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "A hand on the left, 亢 on the right.",
+    "why": "The body has three pieces: lid, slant, long bend.",
+    "not": {
+      "code": "qyn",
+      "text": "The slant and the bend are two strokes that only touch. Each has its key."
+    }
+  },
+  "皆": {
+    "code": "ppha",
+    "parts": [
+      {
+        "strokes": [
+          1,
+          2
+        ],
+        "role": "head",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          3,
+          4
+        ],
+        "role": "head",
+        "name": "spoon"
+      },
+      {
+        "strokes": [
+          5
+        ],
+        "role": "body",
+        "name": "slant"
+      },
+      {
+        "strokes": [
+          6,
+          7,
+          8,
+          9
+        ],
+        "role": "body",
+        "name": "sun"
+      }
+    ],
+    "dropped": [],
+    "rule": "cut",
+    "cut": "比 above, 白 below.",
+    "why": "Two spoons for the head, slant and sun for the body.",
+    "not": {
+      "code": "ppa",
+      "text": "The box carries a slant on top. It is 白, not 日."
+    }
+  }
+}

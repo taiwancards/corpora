@@ -3,21 +3,7 @@
 
 require_relative "lib/bigram_model"
 
-EXTRA_REGISTER = {"vocus_prose" => "literary"}.freeze
-EXTRA_LICENCE = {"vocus_prose" => [false, false]}.freeze
-
 REGISTER_ORDER = %w[colloquial subtitles internet publicistic official academic literary].freeze
-REGISTER_NAME = {
-  "colloquial" => "colloquial",
-  "subtitles" => "subtitles",
-  "internet" => "internet",
-  "publicistic" => "publicistic",
-  "official" => "official",
-  "academic" => "academic",
-  "literary" => "literary"
-}.freeze
-
-CORPUS_HAN_RUN = /[\u{4E00}-\u{9FFF}]+/
 
 def thousands(value) = value.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
 
@@ -30,14 +16,8 @@ def source_meta
 
     meta[row["slug"]] = {
       "register" => register,
-      "name" => row.fetch("name", row["slug"]),
       "free" => !!row["license_commercial"] && !!row["license_derivatives"]
     }
-  end
-
-  EXTRA_REGISTER.each do |slug, register|
-    commercial, derivatives = EXTRA_LICENCE.fetch(slug, [false, false])
-    meta[slug] = {"register" => register, "name" => slug, "free" => commercial && derivatives}
   end
 
   meta
@@ -50,7 +30,7 @@ def count_source(path, words, model)
   types = Set.new
 
   rows.each do |text|
-    text.scan(CORPUS_HAN_RUN).each do |run|
+    text.scan(Segmenter::CORPUS_HAN_RUN).each do |run|
       chars += run.length
       Segmenter.segment(run, words, model).each do |piece|
         tokens += 1
@@ -97,7 +77,7 @@ def render(title, grouped)
     puts(
       format(
         "%-17s %9d %12s %12s %12s %12s",
-        REGISTER_NAME[register],
+        register,
         bucket["sources"],
         thousands(bucket["sentences"]),
         thousands(bucket["chars"]),

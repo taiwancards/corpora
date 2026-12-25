@@ -5,7 +5,6 @@ require "set"
 module JapaneseBridge
   module Kana
     SMALL = "ャュョァィゥェォヮ"
-    ENTERING = %w[ク キ ツ チ].freeze
     ROWS = {
       "カ" => "カキクケコ",
       "ガ" => "ガギグゲゴ",
@@ -180,8 +179,6 @@ module JapaneseBridge
     end
 
     def japanese?(char) = joyo.include?(char) || jinmei.include?(char)
-
-    def joyo?(char) = joyo.include?(char)
 
     def counterpart(char)
       return [char, SAME] if japanese?(char)

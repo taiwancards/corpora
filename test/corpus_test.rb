@@ -13,12 +13,23 @@ class CorpusTest < Minitest::Test
     end
   end
 
-  def test_write_json_creates_missing_directories
-    Dir.mktmpdir do |dir|
-      path = Corpus.write_json(File.join(dir, "a", "b", "c.json"), [1, 2, 3])
+  def test_parallel_slices_keep_the_order_of_the_input
+    assert_equal(
+      (1..10).map { |n| n * 2 },
+      Corpus.each_slice_parallel((1..10).to_a, workers: 3) { |slice| slice.map { |n| n * 2 } }.flatten
+    )
+  end
 
-      assert_path_exists(path.to_s)
+  def test_a_failed_worker_fails_the_run
+    _out, log = capture_subprocess_io do
+      error = assert_raises(RuntimeError) do
+        Corpus.each_slice_parallel([1, 2, 3], workers: 3) { |slice| slice == [2] ? raise("broken slice") : slice }
+      end
+
+      assert_equal("1 of 3 workers failed", error.message)
     end
+
+    assert_match(/broken slice/, log)
   end
 
   def test_source_refuses_to_guess_a_missing_url

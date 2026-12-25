@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-import json
-import re
 import glob
+import json
 import os
+import re
 import subprocess
 import tempfile
 from collections import Counter
@@ -77,7 +77,8 @@ def band_text(tmp, patterns):
             if not os.path.exists(txt):
                 subprocess.run(["pdftotext", "-q", pdf, txt], check=False)
             if os.path.exists(txt):
-                chunks.append(open(txt, encoding="utf-8", errors="ignore").read())
+                with open(txt, encoding="utf-8", errors="ignore") as handle:
+                    chunks.append(handle.read())
     return "\n".join(chunks)
 
 
@@ -155,7 +156,8 @@ def main():
         band: len(re.findall(r"[一-鿿]", text)) for band, text in bands.items()
     }
 
-    points = json.load(open(POINTS, encoding="utf-8"))
+    with open(POINTS, encoding="utf-8") as handle:
+        points = json.load(handle)
     out = []
     for point in points:
         compiled = compile_point(point["pattern"])

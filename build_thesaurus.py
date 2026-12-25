@@ -9,11 +9,11 @@ import re
 import numpy as np
 import openpyxl
 
-ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CORPORA = os.environ.get(
     "CORPORA_DIR", os.path.join(ROOT, "dict_and_corpora", "corpora")
 )
-DATA = os.environ.get("APP_DATA_DIR", os.path.join(ROOT, "data"))
+DATA = os.environ.get("DATA_DIR", os.path.join(ROOT, "data"))
 OUT = os.path.join(DATA, "huayu", "thesaurus.json")
 CACHE = os.path.join(ROOT, "dict_and_corpora", "thesaurus_tokens.npz")
 
@@ -260,7 +260,6 @@ def sppmi_rows(keys, counts, size, alpha, shift, min_count):
     context_totals = np.bincount(contexts, weights=counts, minlength=size)
     smoothed = context_totals**alpha
     smoothed_total = smoothed.sum()
-    grand_total = counts.sum()
 
     with np.errstate(divide="ignore", invalid="ignore"):
         value = np.log(

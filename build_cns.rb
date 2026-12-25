@@ -1,45 +1,13 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative "lib/corpus"
+require_relative "lib/cns"
 
-ROOT = Corpus.corpora("cns11643")
-UNICODE_FILES = %w[
-  CNS2UNICODE_Unicode_BMP.txt
-  CNS2UNICODE_Unicode_2.txt
-  CNS2UNICODE_Unicode_3.txt
-  CNS2UNICODE_Unicode_15.txt
-]
-  .freeze
-
-def read_pairs(name)
-  path = ROOT.join(name)
-  return {} unless path.exist?
-
-  path.each_line.with_object({}) do |line, memo|
-    code, *rest = line.split("\t").map(&:strip)
-    next if code.nil? || rest.empty?
-
-    memo[code] = rest
-  end
-end
-
-def unicode_index
-  UNICODE_FILES.each_with_object({}) do |name, memo|
-    read_pairs(name).each do |code, values|
-      point = values.first.to_s
-      next unless point.match?(/\A[0-9A-F]{4,6}\z/)
-
-      memo[code] ||= [point.to_i(16)].pack("U")
-    end
-  end
-end
-
-chars = unicode_index
+chars = Cns.characters
 Corpus.report("cns2unicode", codes: chars.size)
 
-strokes = read_pairs("CNS_stroke.txt").transform_values { |values| values.first.to_i }
-sequences = read_pairs("CNS_strokes_sequence.txt").transform_values(&:first)
+strokes = Cns.rows("CNS_stroke.txt").transform_values { |values| values.first.to_i }
+sequences = Cns.rows("CNS_strokes_sequence.txt").transform_values(&:first)
 
 wanted = Corpus.read_json(Corpus.data("huayu/moe4808.json")).to_set
 next_tier = Corpus.data("huayu/moe_next6343.json")

@@ -12,7 +12,6 @@ SOURCES = {
   "地方機關首長職稱壓縮檔.zip" => "titles"
 }.freeze
 
-HAN = /\A[\u{4E00}-\u{9FFF}\u{3400}-\u{4DBF}]+\z/
 MAX_LENGTH = 8
 PLACEHOLDER = /[_A-Za-z0-9（）()]/
 
@@ -33,7 +32,7 @@ def usable?(text)
   return false if text.empty? || text.length > MAX_LENGTH
   return false if text.match?(PLACEHOLDER)
 
-  text.match?(HAN)
+  text.match?(Corpus::HAN)
 end
 
 entries = {}

@@ -2,7 +2,6 @@
 
 require_relative "test_helper"
 require_relative "../lib/sentences"
-require_relative "../lib/registers"
 
 class SentencesTest < Minitest::Test
   GOOD = "今天天氣很好，我們一起去公園散步。"
@@ -41,19 +40,5 @@ class SentencesTest < Minitest::Test
   def test_usable_combines_shape_and_origin
     assert(Sentences.usable?(GOOD))
     refute(Sentences.usable?("請看這個視頻，然後給我發個信息好嗎。"))
-  end
-
-  def test_registers_keeps_a_clean_taiwanese_block
-    lines = ["我們搭捷運去台北車站喔。", "今天天氣很好，我們去公園散步。"]
-
-    assert_equal(lines, Registers.judge(lines))
-  end
-
-  def test_registers_discards_a_block_with_no_taiwan_evidence
-    assert_empty(Registers.judge(["這是一個句子。"], evidence_per_100: 100.0))
-  end
-
-  def test_registers_returns_nothing_for_an_empty_window
-    assert_empty(Registers.judge([]))
   end
 end

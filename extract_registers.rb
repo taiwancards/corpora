@@ -11,7 +11,6 @@ MARKUP = /\{[^}]*\}|<[^>]*>|\[[^\]]*\]|（[^）]*）|\([^)]*\)/
 LEAD = /\A[-–—•[[:space:]]　]+/
 
 WIKI_SENTENCE_MIN = 8
-BLOCK_TOLERANCE = Registers::POLICY.block_tolerance
 
 SKIP_TITLES = /\A(Wikipedia|Template|Category|File|Help|Portal|MediaWiki|模板|分類|檔案|幫助|維基百科|Module):/
 MODERN = /[的了是在有和]/

@@ -8,40 +8,24 @@ class OriginFilterTest < Minitest::Test
     assert(OriginFilter.keep?("今天天氣很好，我們去公園散步。"))
   end
 
-  def test_counts_han_characters_only
-    assert_equal(3, OriginFilter.han_length("台北市 2024"))
-    assert_equal(0, OriginFilter.han_length("Taipei 101"))
-  end
-
   def test_rejects_china_vocabulary
     verdict = OriginFilter.inspect_text("請把這個信息轉發給所有的同事。")
 
-    refute(verdict.ok?)
+    refute(verdict.ok)
     assert(verdict.reasons.any? { |reason| reason.start_with?("mainland") })
-  end
-
-  def test_exception_list_protects_legitimate_compounds
-    assert_empty(OriginFilter.china_hits("電視頻道播出新聞。"))
-    refute_empty(OriginFilter.china_hits("這個視頻很好看。"))
   end
 
   def test_rejects_cantonese_particles
     verdict = OriginFilter.inspect_text("你食咗飯未呀，我哋而家去邊度？")
 
-    refute(verdict.ok?)
+    refute(verdict.ok)
     assert(verdict.reasons.any? { |reason| reason.start_with?("cantonese") })
   end
 
-  def test_evidence_counts_taiwan_specific_usage
-    assert_operator(OriginFilter.evidence("我們搭捷運去，很方便喔。"), :>, 0)
-    assert_equal(0, OriginFilter.evidence("ABC"))
-  end
-
-  def test_verdict_exposes_the_reasons_it_refused
+  def test_an_accepted_sentence_carries_no_reasons
     verdict = OriginFilter.inspect_text("今天天氣很好。")
 
-    assert(verdict.ok?)
+    assert(verdict.ok)
     assert_empty(verdict.reasons)
-    assert_equal(6, verdict.han)
   end
 end

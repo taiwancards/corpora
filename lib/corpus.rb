@@ -130,42 +130,40 @@ module Corpus
     fast.positive? ? fast : levels
   end
 
-  def each_slice_parallel(items, workers: cores)
+  def each_slice_parallel(items, workers: cores, &)
     pool = [workers, items.length].min
     return [yield(items)] if pool <= 1
 
-    readers = items.each_slice((items.length / pool.to_f).ceil).map do |slice|
-      reader, writer = IO.pipe
+    fork_map(items.each_slice((items.length / pool.to_f).ceil), &).compact
+  end
+
+  def fork_map(shards)
+    jobs = shards.map do |shard|
+      reader, writer = IO.pipe(binmode: true)
       pid = fork do
         reader.close
-        writer.binmode
-        payload = Marshal.dump(yield(slice))
-        writer.write([payload.bytesize].pack("Q"))
-        writer.write(payload)
+        writer.write(Marshal.dump(yield(shard)))
         writer.close
         exit!(0)
+      rescue StandardError => error
+        warn(error.full_message)
+        exit!(1)
       end
 
       writer.close
       [pid, reader]
     end
 
-    results = readers.map do |_, reader|
-      reader.binmode
-      size = reader.read(8)&.unpack1("Q").to_i
-      body = size.positive? ? reader.read(size) : nil
+    results = jobs.map do |_, reader|
+      payload = reader.read
       reader.close
-      body ? Marshal.load(body) : nil
+      Marshal.load(payload) unless payload.empty?
     end
 
-    readers.each { |pid, _| Process.waitpid(pid) }
-    results.compact
-  end
+    failed = jobs.count { |pid, _| !Process.wait2(pid).last.success? }
+    raise "#{failed} of #{jobs.size} workers failed" if failed.positive?
 
-  def merge_counts(tables)
-    tables.each_with_object(Hash.new(0)) do |table, total|
-      table.each { |key, value| total[key] += value }
-    end
+    results
   end
 
   SPACE_EDGE = /\A[[:space:]]+|[[:space:]]+\z/

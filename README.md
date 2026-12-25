@@ -1,65 +1,95 @@
 # corpora
 
-Offline pipeline behind [TaiwanCards](https://github.com/taiwancards/taiwancards):
-collection, sentence extraction, segmentation, frequency and dispersion, and the
-statistical evaluation of all of it. Nothing here runs on the server.
+The offline data pipeline of [TaiwanCards](https://github.com/taiwancards/taiwancards),
+an application for learning Taiwanese Mandarin. It collects Taiwanese texts,
+splits them into sentences and words, and builds the frequency lists, segmentation
+model, thesaurus and other data files the application reads. It also holds the
+measurements behind those files.
 
-[SCRIPTS.md](SCRIPTS.md) — what each script does. [METHOD.md](METHOD.md) — the
-algorithms and their measurements.
+The scripts run on a developer's machine when a corpus or a method changes.
+Nothing here runs on the server.
+
+- [SCRIPTS.md](SCRIPTS.md): what each script does and how to run it
+- [METHOD.md](METHOD.md): the algorithms and their measurements
+
+## Layout
+
+| Path       | Contents                                                        |
+| ---------- | --------------------------------------------------------------- |
+| `*.rb`     | pipeline scripts, one task per file                             |
+| `*.py`     | the thesaurus and two scripts that read exam papers             |
+| `fetch.sh` | downloads the raw sources                                       |
+| `lib/`     | shared code: paths, segmentation, filtering, spreadsheet reader |
+| `rails/`   | scripts that move translations in and out of the database       |
+| `test/`    | unit tests for `lib/`                                           |
 
 ## Run the tests
 
-Unit tests cover the shared modules under `lib/`, where the algorithms live.
-They use only the standard library, so they need neither Rails nor a bundle.
-
-macOS: `brew install ruby`. Ubuntu: `sudo apt install -y ruby-full`.
+You need Ruby and one gem, [twfilter](https://github.com/taiwan-corpora/twfilter).
+Rails, a database and corpus files are not needed.
 
 ```bash
+gem install twfilter
 rake test
 ```
 
-Fixtures are hand-written and carry no corpus material, so the suite passes on
-a bare checkout with no data and no credentials.
+The fixtures are written by hand and contain no corpus material.
 
-## Configuration
+## Run the pipeline
 
-Every endpoint, key and path comes from `.env` in the application repository,
-which is never committed. No credential, host or download endpoint is stored
-here. Clone and the tests pass; nothing can be collected until you point the
-variables at your own copies of the sources.
+The repository lives in the `corpora/` directory of the application, and the
+scripts run from the application root with its bundle:
+
+```bash
+bundle exec ruby corpora/build_vocabulary.rb
+```
+
+Raw sources are read from `dict_and_corpora/corpora/` and results are written to
+`data/`, both in the application repository. No corpus text is included here, so a
+script does nothing useful until you have your own copies of the sources.
+
+Download addresses and keys come from `.env` in the application repository, which
+is never committed; `.env.dev` lists the variables. No credential or download
+endpoint is stored here. The one exception is the public Wikidata query service,
+which `build_given_names.rb` calls when it has no saved copy.
+
+| Variable               | Effect                                                                |
+| ---------------------- | --------------------------------------------------------------------- |
+| `CORPORA_DIR`          | where the raw sources are                                             |
+| `DATA_DIR`             | where the shared library reads and writes application data            |
+| `TWP_CORES`            | number of processes for scripts that use `Corpus.each_slice_parallel` |
+| `TWC_WORKERS`          | number of processes for the bigram counters, 1 by default             |
+| `FREQUENCY_PRODUCTION` | which sources `build_frequency.rb` counts, `native` by default        |
 
 ## Sources
 
-Attribution and license transparency. Home pages only: no download endpoints or
-credentials, here or in the scripts.
+Attribution and licenses. The links lead to home pages only.
 
-Eighteen of the twenty-three in `content_sources.json` are natively composed in
-Taiwan. Three are mechanically converted to Taiwan orthography and two are
-translated from English; they are
-tagged as such on the `production` axis, counted for comparison, and excluded
-from the reference model. The origin filter runs on every source, and the
-lexical detectors fire on the converted and translated ones alone.
+`content_sources.json` in the application lists twenty-three sources. Eighteen are
+natively composed in Taiwan, three are mechanically converted to Taiwan orthography
+and two are translated from English. The last five are counted for comparison and
+kept out of the reference model.
 
 ### Licenses permitting commercial use
 
-| Source                                                                                                   | Register    | License                                         |
-| -------------------------------------------------------------------------------------------------------- | ----------- | ----------------------------------------------- |
-| [全國法規資料庫](https://law.moj.gov.tw/) — Laws & Regulations Database                                  | official    | OGDL v1                                         |
-| [教育部重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) — MOE Revised Dictionary                    | academic    | CC BY-ND 3.0 TW                                 |
-| [教育部國語辭典簡編本](https://dict.concised.moe.edu.tw/) — MOE Concised Dictionary                      | academic    | CC BY-ND 3.0 TW                                 |
-| [教育部成語典](https://dict.idioms.moe.edu.tw/) — MOE Dictionary of Idioms                               | literary    | CC BY-ND 3.0 TW                                 |
-| [國家教育研究院 TBCL](https://coct.naer.edu.tw/page.jsp?ID=41) — NAER proficiency benchmark examples     | colloquial  | CC BY 4.0; NAER open government declaration     |
-| [樂詞網](https://terms.naer.edu.tw/) — NAER bilingual terminology, signage and counters                  | official    | NAER open government declaration                |
-| [全國姓名統計分析](https://www.ris.gov.tw/) — Ministry of the Interior naming statistics                 | reference   | OGDL v1                                         |
-| [全字庫 CNS 11643](https://www.cns11643.gov.tw/) — components, stroke order, zhuyin, syllable recordings | reference   | OGDL v1 or SIL OFL 1.1                          |
-| [小學堂](https://xiaoxue.iis.sinica.edu.tw/) — 廣韻 rhyme tables, Academia Sinica                        | reference   | Public Domain Mark 1.0                          |
-| [立法院開放資料](https://data.ly.gov.tw/) — Legislative Yuan Open Data                                   | colloquial  | OGDL v1                                         |
-| [新北市政府開放資料](https://data.ntpc.gov.tw/) — New Taipei City press releases                         | publicistic | Copyright Act art. 9 + OGDL v1                  |
-| [Mozilla Common Voice](https://commonvoice.mozilla.org/) (zh-TW)                                         | colloquial  | CC0 1.0                                         |
-| [維基百科](https://zh.wikipedia.org/) — Chinese Wikipedia                                                | academic    | CC BY-SA 4.0                                    |
-| [維基詞典](https://en.wiktionary.org/) — English Wiktionary, Chinese entries                             | academic    | CC BY-SA 4.0                                    |
-| [維基導遊](https://zh.wikivoyage.org/) — Wikivoyage, Taiwan articles                                     | publicistic | CC BY-SA 4.0                                    |
-| [維基文庫](https://zh.wikisource.org/) — Taiwanese vernacular literature                                 | literary    | public domain                                   |
+| Source                                                                                                   | Register    | License                                     |
+| -------------------------------------------------------------------------------------------------------- | ----------- | ------------------------------------------- |
+| [全國法規資料庫](https://law.moj.gov.tw/) — Laws & Regulations Database                                  | official    | OGDL v1                                     |
+| [教育部重編國語辭典修訂本](https://dict.revised.moe.edu.tw/) — MOE Revised Dictionary                    | academic    | CC BY-ND 3.0 TW                             |
+| [教育部國語辭典簡編本](https://dict.concised.moe.edu.tw/) — MOE Concised Dictionary                      | academic    | CC BY-ND 3.0 TW                             |
+| [教育部成語典](https://dict.idioms.moe.edu.tw/) — MOE Dictionary of Idioms                               | literary    | CC BY-ND 3.0 TW                             |
+| [國家教育研究院 TBCL](https://coct.naer.edu.tw/page.jsp?ID=41) — NAER proficiency benchmark examples     | colloquial  | CC BY 4.0; NAER open government declaration |
+| [樂詞網](https://terms.naer.edu.tw/) — NAER bilingual terminology, signage and counters                  | official    | NAER open government declaration            |
+| [全國姓名統計分析](https://www.ris.gov.tw/) — Ministry of the Interior naming statistics                 | reference   | OGDL v1                                     |
+| [全字庫 CNS 11643](https://www.cns11643.gov.tw/) — components, stroke order, zhuyin, syllable recordings | reference   | OGDL v1 or SIL OFL 1.1                      |
+| [小學堂](https://xiaoxue.iis.sinica.edu.tw/) — 廣韻 rhyme tables, Academia Sinica                        | reference   | Public Domain Mark 1.0                      |
+| [立法院開放資料](https://data.ly.gov.tw/) — Legislative Yuan Open Data                                   | colloquial  | OGDL v1                                     |
+| [新北市政府開放資料](https://data.ntpc.gov.tw/) — New Taipei City press releases                         | publicistic | Copyright Act art. 9 + OGDL v1              |
+| [Mozilla Common Voice](https://commonvoice.mozilla.org/) (zh-TW)                                         | colloquial  | CC0 1.0                                     |
+| [維基百科](https://zh.wikipedia.org/) — Chinese Wikipedia                                                | academic    | CC BY-SA 4.0                                |
+| [維基詞典](https://en.wiktionary.org/) — English Wiktionary, Chinese entries                             | academic    | CC BY-SA 4.0                                |
+| [維基導遊](https://zh.wikivoyage.org/) — Wikivoyage, Taiwan articles                                     | publicistic | CC BY-SA 4.0                                |
+| [維基文庫](https://zh.wikisource.org/) — Taiwanese vernacular literature                                 | literary    | public domain                               |
 
 ### Non-commercial or unresolved licenses
 
@@ -79,41 +109,20 @@ sources is redistributed.
 The application separates the two classes at import and records the license of
 every source beside the material derived from it.
 
-## Origin filtering
+Each source also carries four independent labels, `medium`, `production`,
+`formality` and `purpose`, besides its register. To build the full model, written to
+`corpus_frequency_full.json`, run `build_frequency.rb` with
+`FREQUENCY_PRODUCTION=native,converted,translated`.
 
-The origin filter is not defined here. `lib/origin_filter.rb`, `lib/sentences.rb`
-and `lib/registers.rb` are thin adapters over the
-[twfilter](https://github.com/taiwan-corpora/twfilter) gem, which the Rails
-application also loads, so the offline pipeline and the server cannot disagree
-about sentence boundaries, the character inventory or the China lexicon.
+## Origin filter
 
-Measured over 987 740 sentences from fifteen sources under `Policy.corpus`,
-twfilter 0.1.0: 2.36 % rejected overall, 0.12 % for 全國法規資料庫, and the lexical
-detectors fire on no natively composed source — only on the sources converted or
-translated from outside Taiwan, and on open web comments.
+The filter that keeps only Taiwanese text is the
+[twfilter](https://github.com/taiwan-corpora/twfilter) gem. The application loads the
+same gem, so both sides agree on sentence boundaries, characters and vocabulary.
+`lib/origin_filter.rb`, `lib/sentences.rb` and `lib/registers.rb` are thin adapters
+over it. The measurements are in [METHOD.md](METHOD.md#origin-filter).
 
-## Provenance axes
+## License
 
-Every source in `data/content_sources.json` carries four independent axes —
-`medium`, `production`, `formality`, `purpose` — in addition to the derived
-`register` label. `build_frequency.rb` uses `production` to select the reference
-model: `native` by default, `FREQUENCY_PRODUCTION=native,converted,translated`
-for the full model, written to `corpus_frequency_full.json`.
-
-## Resources
-
-`TWP_CORES` bounds `Corpus.each_slice_parallel`. Volume, wall time, CPU seconds
-and peak resident size for anything run through twpipeline are recorded in
-`work/benchmarks.jsonl`.
-
-## Method
-
-Viterbi over Kneser–Ney bigrams with a token penalty, EM re-segmentation,
-entropy pruning. Frequency dispersion-corrected by deviation of proportions.
-Gold set of 530 cases; bigram over unigram at p < 1e-6 (McNemar), confirmed by
-paired bootstrap over F1. Collocation significance by Dunning's log-likelihood,
-ranked by logDice. Phonetic series scored by modal 廣韻 rhyme group over the
-members sharing a component; confusability by inverse-document-frequency
-weighted Jaccard over CNS component sets.
-
-Details and measurements in [METHOD.md](METHOD.md).
+The code is under the [Apache License 2.0](LICENSE). The sources keep their own
+licenses, listed above.

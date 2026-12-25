@@ -12,8 +12,6 @@ module Tocfl
     EXAMPLE = /\A(例題|請看下面的例子|你會看到|Example|例如)/
     DIRECTIONS = /\ADirections\s*[:：]/i
     PASSAGE_MARK = /\A[（(]\s*[一二三四五六七八九十]+\s*[)）]\z/
-    INTRO_HINT = /\A(以下是|下面是|請聽|請你|請閱讀|請看)/
-    SENTENCE_END = /[。！？」』…]\z/
     KANA = /[ぁ-ゟ゠-ヿ]/
     LATIN = /[A-Za-zÀ-ɏḀ-ỿ]/
     MIN_PICTURE = 22
@@ -296,7 +294,7 @@ module Tocfl
       parts.each do |part|
         part[:entries] = part[:entries]
           .each_with_index
-          .sort_by { |(kind, payload, y), index| [entry_page(kind, payload), y || 0, index] }
+          .sort_by { |(_kind, payload, y), index| [payload.page, y || 0, index] }
           .map(&:first)
           .map { |kind, payload, _y| [kind, payload] }
       end
@@ -304,12 +302,9 @@ module Tocfl
       parts
     end
 
-    def entry_page(kind, payload) = kind == :item ? payload.page : payload.page
-
     def region_for(anchor, page_anchors, page, instruction_tops)
       token = anchor.token
       page_box = document.page_box(page)
-      content_rows = rows(page)
       left_edge = 12
       right_edge = page_box.width - 12
       same_band = page_anchors.reject { |other| other == anchor }.select { |other|
@@ -454,7 +449,6 @@ module Tocfl
       tokens = tokens.reject { |token| Text.residue?(token.text) }
       item_rows = Rows.build(tokens)
       item_rows, conflicts = drop_shadows(item_rows)
-      anchor_row_y = anchor.token.box
 
       labels = item_rows.flat_map { |row|
         row.words.select { |token| token.text.match?(Text::LABEL_ONLY) }.map { |token| [row, token] }

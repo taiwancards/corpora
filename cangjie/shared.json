@@ -1,0 +1,49 @@
+{
+  "stages": [
+    {"id": "first", "name": "First words"},
+    {"id": "core", "name": "The core keys"},
+    {"id": "middle", "name": "Half of everyday text"},
+    {"id": "wide", "name": "Almost everything"},
+    {"id": "full", "name": "The whole keyboard"}
+  ],
+  "groups": [
+    {"id": "nature", "zh": "哲理類", "keys": ["a", "b", "c", "d", "e", "f", "g"], "name": "Nature: sun, moon and the five elements"},
+    {"id": "strokes", "zh": "筆劃類", "keys": ["h", "i", "j", "k", "l", "m", "n"], "name": "Strokes: seven movements of the brush"},
+    {"id": "body", "zh": "人體類", "keys": ["o", "p", "q", "r"], "name": "The body: person, heart, hand, mouth"},
+    {"id": "shapes", "zh": "字形類", "keys": ["s", "t", "u", "v", "w", "y"], "name": "Outlines: open and closed shapes"},
+    {"id": "special", "zh": "特別鍵", "keys": ["x"], "name": "The key for tangled shapes"}
+  ],
+  "rules": {
+    "letter": "a key's own character",
+    "order": "which piece goes first",
+    "cut": "one cut",
+    "again": "the body splits again",
+    "whole": "cannot be cut",
+    "scissors": "cut only where pieces touch",
+    "fewest": "fewest keys",
+    "bend": "keep the bend",
+    "shell": "shell",
+    "pair": "fixed pair",
+    "threaded": "threaded shape",
+    "alone": "spelled out alone",
+    "hard": "tangled shape"
+  },
+  "rule_lessons": {"letter": "keyboard", "order": "order", "cut": "head-body", "again": "body-three", "whole": "whole", "scissors": "complete", "fewest": "complete", "bend": "complete", "shell": "contain", "pair": "n", "threaded": "special-chars", "alone": "h", "hard": "x"},
+  "confusables": [
+    {"keys": ["r", "w"], "text": "Look inside the box: empty is 口, filled is 田."},
+    {"keys": ["r", "a"], "text": "Look inside the box: empty is 口, one bar is 日."},
+    {"keys": ["a", "w"], "text": "One bar in the box is 日. A cross or any other filling is 田."},
+    {"keys": ["m", "i"], "text": "Look at the top left. A flat first stroke is 一, a dot on top is 戈."},
+    {"keys": ["m", "h"], "text": "Look at the first stroke. Flat is 一, slanted is 竹."},
+    {"keys": ["i", "h"], "text": "A dot is 戈, a slant is 竹. Look at how the stroke falls."},
+    {"keys": ["b", "j"], "text": "Look at the lid. With a dot on top it is 十, without a dot it is 月."},
+    {"keys": ["j", "d"], "text": "Look at the foot of the cross. Straight is 十, hooked is 木."},
+    {"keys": ["c", "f"], "text": "Look between the two dots. Nothing there is 金, a post between them is 火."},
+    {"keys": ["k", "q"], "text": "Count the bars on the slanted post: one is 大, two or more are 手."},
+    {"keys": ["n", "p"], "text": "A hook on top that ends in a slant is 弓. A hook that runs down the side and ends in a barb is 心."},
+    {"keys": ["u", "v"], "text": "Look at the end of the bend. With an upward hook it is 山, without one it is 女."},
+    {"keys": ["l", "i"], "text": "The clothes side has two dots on the right and is 中. The altar side has one and starts with 戈."},
+    {"keys": ["i", "y"], "text": "Two drops on the left are 戈 and 一. Two long dots at the foot are 卜."},
+    {"keys": ["o", "h"], "text": "A short slant with a bar growing from it is the cap 人. A bare slant is 竹."}
+  ]
+}

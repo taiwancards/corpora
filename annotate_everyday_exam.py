@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-import json
 import glob
+import json
 import os
-import re
 import subprocess
-import sys
 import tempfile
 from collections import Counter
 
@@ -14,6 +12,11 @@ MOCK = os.path.join(ROOT, "dict_and_corpora", "corpora", "tocfl_mock")
 
 STREET_ORIGINS = {"hokkien", "internet"}
 STREET_REGISTERS = {"casual", "vulgar"}
+
+
+def read_json(name):
+    with open(os.path.join(HUAYU, name), encoding="utf-8") as handle:
+        return json.load(handle)
 
 
 def mock_text():
@@ -26,18 +29,15 @@ def mock_text():
             txt = os.path.join(tmp, base + ".txt")
             subprocess.run(["pdftotext", "-q", pdf, txt], check=False)
             if os.path.exists(txt):
-                chunks.append(open(txt, encoding="utf-8", errors="ignore").read())
+                with open(txt, encoding="utf-8", errors="ignore") as handle:
+                    chunks.append(handle.read())
     return "\n".join(chunks)
 
 
 def main():
-    everyday = json.load(
-        open(os.path.join(HUAYU, "taiwan_everyday.json"), encoding="utf-8")
-    )
-    tocfl = json.load(
-        open(os.path.join(HUAYU, "tocfl_official.json"), encoding="utf-8")
-    )
-    tbcl = json.load(open(os.path.join(HUAYU, "school_levels.json"), encoding="utf-8"))
+    everyday = read_json("taiwan_everyday.json")
+    tocfl = read_json("tocfl_official.json")
+    tbcl = read_json("school_levels.json")
 
     tocfl_levels = {row["traditional"]: row["level"] for row in tocfl}
     tbcl_levels = {}

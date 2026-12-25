@@ -21,10 +21,6 @@ TAG_LINK = %r{/tags/([^"?]+)}
 
 def get(url, retries: 3)
   Http.get(url, headers: AGENT, retries: retries)
-rescue Net::HTTPClientException => error
-  return nil if %w[404 410].include?(error.response.code)
-
-  nil
 rescue StandardError
   nil
 end

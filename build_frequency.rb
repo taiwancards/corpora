@@ -14,7 +14,6 @@ WEIGHTS = {
 }.freeze
 
 ROUNDS = 3
-CORPUS_HAN_RUN = /[\u{4E00}-\u{9FFF}]+/
 
 PRODUCTION = ENV.fetch("FREQUENCY_PRODUCTION", "native").split(",").freeze
 MODEL = PRODUCTION == %w[native] ? "" : "_full"
@@ -45,11 +44,11 @@ end
 
 def merge!(into, from) = from.each { |token, count| into[token] += count }
 
-words, chars = Segmenter.vocabulary(Corpus.corpora("segvocab.json"))
+words, = Segmenter.vocabulary(Corpus.corpora("segvocab.json"))
 limit = Segmenter.max_word(words)
 
 per_corpus = sources.filter_map do |slug, register|
-  runs = texts(slug).flat_map { |text| text.scan(CORPUS_HAN_RUN) }
+  runs = texts(slug).flat_map { |text| text.scan(Segmenter::CORPUS_HAN_RUN) }
   next if runs.empty?
 
   word_counts, char_counts = Segmenter.expectation_maximisation(runs, words, limit, rounds: ROUNDS)

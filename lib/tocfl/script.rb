@@ -204,6 +204,7 @@ module Tocfl
             starts << text
             in_turn = false
           end
+
           in_turn = true if labelled
           ended << text if row.x1 < widest - SHORT
           [text, ocr]

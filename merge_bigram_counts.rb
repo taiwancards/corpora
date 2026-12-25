@@ -1,7 +1,7 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative "lib/corpus"
+require_relative "lib/pruning"
 
 PRIMARY = ENV.fetch("MERGE_PRIMARY")
 SECONDARY = ENV.fetch("MERGE_SECONDARY")
@@ -35,10 +35,7 @@ history = blend(first.fetch("history"), second.fetch("history"), scale)
 preceders = blend(first.fetch("preceders"), second.fetch("preceders"), scale)
 total = (first_total + (second_total * scale)).round
 
-ones = bigrams.each_value.count { |count| count == 1 }
-twos = bigrams.each_value.count { |count| count == 2 }
-denominator = ones + (2 * twos)
-discount = denominator.zero? ? 0.75 : ones.fdiv(denominator)
+discount = Pruning.discounts(bigrams)
 
 payload = {
   "bigrams" => bigrams,

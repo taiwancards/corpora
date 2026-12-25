@@ -6,17 +6,6 @@ require_relative "../lib/segmenter"
 class SegmenterTest < Minitest::Test
   WORDS = Set.new(%w[今天 天氣 很好 我們 公園 散步 台灣 學生 學校]).freeze
 
-  def test_han_runs_splits_on_punctuation
-    assert_equal(
-      %w[今天天氣很好 我們去公園散步],
-      Segmenter.han_runs("今天天氣很好，我們去公園散步。")
-    )
-  end
-
-  def test_han_runs_ignores_latin_and_digits
-    assert_equal(%w[台灣], Segmenter.han_runs("台灣 2024 GDP"))
-  end
-
   def test_max_word_is_the_longest_word_capped_at_the_ceiling
     assert_equal(4, Segmenter.max_word(%w[天 天氣 今天天氣]))
     assert_equal(Segmenter::MAX_WORD, Segmenter.max_word(["一二三四五六七八九十"]))

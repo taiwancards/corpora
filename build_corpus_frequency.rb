@@ -7,7 +7,6 @@ require_relative "lib/segmenter"
 
 WEIGHTS = {"ntpc" => 0.40, "concised" => 0.35, "law" => 0.15, "moe_revised" => 0.10}.freeze
 ROUNDS = 3
-CORPUS_HAN_RUN = /[\u{4E00}-\u{9FFF}]+/
 
 def law_texts
   path = Corpus.corpora("law/FalV.xml")
@@ -51,11 +50,11 @@ CORPORA = {
   "moe_revised" => method(:moe_revised_texts)
 }.freeze
 
-words, chars = Segmenter.vocabulary(Corpus.corpora("segvocab.json"))
+words, = Segmenter.vocabulary(Corpus.corpora("segvocab.json"))
 limit = Segmenter.max_word(words)
 
 per_corpus = CORPORA.filter_map do |name, source|
-  runs = source.call.flat_map { |text| text.scan(CORPUS_HAN_RUN) }
+  runs = source.call.flat_map { |text| text.scan(Segmenter::CORPUS_HAN_RUN) }
   next Corpus.say("#{name}: no data, skipped") if runs.empty?
 
   word_counts, char_counts = Segmenter.expectation_maximisation(runs, words, limit, rounds: ROUNDS)

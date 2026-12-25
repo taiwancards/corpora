@@ -206,7 +206,6 @@ module Tocfl
       return [] unless %i[stem option].include?(subject.role)
 
       placed = subject.placed
-      x, y, w, h = placed.pixels
       @markers.fetch(placed.document.path, []).select do |token|
         next false unless token.page == placed.page
         next false if subject.own&.any? { |own| own.equal?(token) }

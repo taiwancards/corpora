@@ -24,7 +24,8 @@ Dispersion-corrected by deviation of proportions, per register.
 Implemented in [twfilter](https://github.com/taiwan-corpora/twfilter) and shared
 with the Rails application. Conjunction of MOE character-chart membership,
 simplified-character detection over an OpenCC round-trip, China's traditional
-orthography, a corpus-verified China lexicon (149 rejecting, 38 marking),
+orthography, a corpus-verified China lexicon (144 rejecting and 43 marking terms
+in twfilter 1.0.1),
 written-Cantonese characters and Hong Kong, Cantonese-sequence and Singapore
 word forms (17 and 19), and literary-Chinese density. The erhua rule inspects
 both windows around 兒 so root uses survive.

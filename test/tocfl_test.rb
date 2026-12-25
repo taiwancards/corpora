@@ -371,14 +371,32 @@ class TocflScriptTest < Minitest::Test
   end
 
   def test_a_hanging_indent_inside_a_speech_is_a_wrap
-    above = row(word("女：有什麼好孤單？我們現在的生活也很好啊！想做什麼就做什麼，多自由啊！", 90, 100, 510, 112))
-    continued = row(word("再說，有了家庭以後，生活上所有的花費也會跟著增加。", 114, 120, 480, 132))
+    above = row(
+      word(
+        "女：有什麼好孤單？我們現在的生活也很好啊！想做什麼就做什麼，多自由啊！",
+        90,
+        100,
+        510,
+        112
+      )
+    )
+    continued = row(
+      word("再說，有了家庭以後，生活上所有的花費也會跟著增加。", 114, 120, 480, 132)
+    )
 
     refute(script.send(:paragraph_start?, above, continued, 90, true))
   end
 
   def test_a_blank_line_starts_a_paragraph
-    assert(script.send(:paragraph_start?, row(word("說明。", 90, 100, 300, 112)), row(word("請聽。", 90, 140, 200, 152)), 90, true))
+    assert(
+      script.send(
+        :paragraph_start?,
+        row(word("說明。", 90, 100, 300, 112)),
+        row(word("請聽。", 90, 140, 200, 152)),
+        90,
+        true
+      )
+    )
   end
 
   def test_a_line_ending_in_a_comma_wraps_into_the_next_line

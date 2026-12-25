@@ -34,7 +34,6 @@ module Cyrillic
   PALATAL = %w[j q x].freeze
   SIBILANT = %w[z c s].freeze
   RETROFLEX = %w[zh ch sh r].freeze
-  LABIAL = %w[b p m f].freeze
 
   Syllable = Data.define(:initial, :final)
 

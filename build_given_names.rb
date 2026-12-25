@@ -27,7 +27,9 @@ MARKS = {"ˊ" => 2, "ˇ" => 3, "ˋ" => 4, "˙" => 5}.freeze
 def tone(zhuyin) = zhuyin && MARKS.fetch(zhuyin[/[ˊˇˋ˙]/], 1)
 
 def people(names)
-  Corpus.write_json(CACHE, Http.json(Http.query(ENDPOINT, query: QUERY), headers: HEADERS, timeout: 180)) unless CACHE.exist?
+  unless CACHE.exist?
+    Corpus.write_json(CACHE, Http.json(Http.query(ENDPOINT, query: QUERY), headers: HEADERS, timeout: 180))
+  end
 
   Corpus.read_json(CACHE).dig("results", "bindings").group_by { |row| row["person"]["value"] }.filter_map do |_, rows|
     names.person(
@@ -62,7 +64,9 @@ data["meta"].merge!(
 )
 PATH.write(JSON.pretty_generate(data)) if ARGV.include?("--write")
 
-bare = found.except(*rows.keys).select { |_, counts| counts["count"] >= LISTED }.sort_by { |_, counts| -counts["count"] }
+bare = found.except(*rows.keys).select { |_, counts| counts["count"] >= LISTED }.sort_by { |_, counts|
+  -counts["count"]
+}
 Corpus.report("given names", people: counted.size, characters: characters.size, pairs: data["pairs"].size)
 Corpus.say("not described yet: #{bare.map { |text, counts| "#{text} #{counts["count"]}" }.join(", ")}")
 Corpus.say("no longer attested: #{(rows.keys - found.keys).join}")

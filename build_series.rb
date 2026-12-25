@@ -1,10 +1,9 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require_relative "lib/corpus"
+require_relative "lib/cns"
 require_relative "lib/spreadsheet"
 
-CNS = Corpus.corpora("cns11643")
 CCR = Corpus.corpora("ccr")
 GUANGYUN = "020"
 
@@ -14,33 +13,6 @@ KEEP_SERIES = 400
 NEIGHBOURS = 8
 MIN_SIMILARITY = 0.34
 TONE_MARKS = "ˊˇˋ˙"
-
-UNICODE_FILES = %w[
-  CNS2UNICODE_Unicode_BMP.txt
-  CNS2UNICODE_Unicode_2.txt
-  CNS2UNICODE_Unicode_3.txt
-  CNS2UNICODE_Unicode_15.txt
-]
-  .freeze
-
-def pairs(name)
-  path = CNS.join(name)
-  return {} unless path.exist?
-
-  path.each_line.with_object({}) do |line, memo|
-    code, *rest = line.split("\t").map(&:strip)
-    memo[code] = rest unless code.nil? || rest.empty?
-  end
-end
-
-def unicode_index
-  UNICODE_FILES.each_with_object({}) do |name, memo|
-    pairs(name).each do |code, values|
-      point = values.first.to_s
-      memo[code] ||= [point.to_i(16)].pack("U") if point.match?(/\A[0-9A-F]{4,6}\z/)
-    end
-  end
-end
 
 def guangyun
   archive = CCR.join("ccr03_yunshu_data_xlsx.zip")
@@ -91,14 +63,14 @@ def decompositions
   end
 end
 
-chars = unicode_index
-components = pairs("CNS_component.txt").transform_values { |values| values.first.to_s.split(",") }
-reference = pairs("CNS_component_ref.txt").each_with_object({}) do |(id, values), memo|
+chars = Cns.characters
+components = Cns.rows("CNS_component.txt").transform_values { |values| values.first.to_s.split(",") }
+reference = Cns.rows("CNS_component_ref.txt").each_with_object({}) do |(id, values), memo|
   memo[id] = values.last if values.last.to_s.length == 1
 end
 
-phonetics = pairs("CNS_phonetic.txt").transform_values { |values| values.last.to_s }
-radicals = pairs("CNS_radical.txt").transform_values { |values| values.first.to_s }
+phonetics = Cns.rows("CNS_phonetic.txt").transform_values { |values| values.last.to_s }
+radicals = Cns.rows("CNS_radical.txt").transform_values { |values| values.first.to_s }
 sounds = guangyun
 Corpus.report("sources", characters: chars.size, guangyun: sounds.size, components: components.size)
 

@@ -1,0 +1,6124 @@
+[
+  {
+    "slug": "l",
+    "stage": "middle",
+    "key": "l",
+    "title": "中 — the post",
+    "lede": "You type 中, 工 and 北, and the ear that sits on 部 and 附.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "中 (L) is a flat box with a post through it. Take the box away and the post alone still belongs to this key."
+      },
+      {
+        "kind": "try",
+        "lead": "The key itself.",
+        "chars": [
+          "中"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "工",
+            "strokes": [
+              2
+            ],
+            "name": "post",
+            "hook": "What is left of 中 without its box: one straight stroke down.",
+            "source": "official",
+            "chars": [
+              "工",
+              "引",
+              "州"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Alone, 工 is spelled out: 一 (M), the post, 一.",
+        "chars": [
+          "工"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "北 has a gap: left first. 正 has none: the taller piece first.",
+        "chars": [
+          "北",
+          "正"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Now the standing knife 刂. It is two strokes, so it is two keys: the short post, then 弓 (N)."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "利",
+          "第"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The ear 阝 is a fixed pair, like the door 門. Left or right, it is always 弓中: a hook and a post."
+      },
+      {
+        "kind": "try",
+        "lead": "The ear takes two keys, never one.",
+        "chars": [
+          "部",
+          "附",
+          "阿",
+          "啊"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "書",
+            "strokes": [
+              1,
+              2,
+              3,
+              5
+            ],
+            "name": "brush with its post",
+            "hook": "中 with its box opened. The post sticks out above and below.",
+            "source": "official",
+            "chars": [
+              "書",
+              "事",
+              "建"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 建 the stretched stroke at the left is a wrapper: 弓, then 大 (K).",
+        "chars": [
+          "建",
+          "律"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The clothes side 衤 is one key, dots included."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "衫",
+            "strokes": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "name": "side clothes",
+            "hook": "A post again, with a dot on top and two dots at its right.",
+            "source": "official",
+            "chars": [
+              "衫",
+              "被",
+              "裡"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "衫"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "被",
+          "strokes": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "options": [
+          {
+            "key": "l",
+            "why": "Two dots at its right: these are clothes, and clothes are 中."
+          },
+          {
+            "key": "i",
+            "why": "戈 would be the dot on top alone. Here a post stands under it, with two dots at its right."
+          },
+          {
+            "key": "d",
+            "why": "There is no crossbar and no tree here."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "Last, 斤: a slanted awning, a bar, a post. Three pieces, always in that order."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "近",
+          "新"
+        ]
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Is it a post or a slant? A post falls straight. A slant starts at the right and lands at the left."
+      }
+    ],
+    "words": [
+      {
+        "text": "中文",
+        "gloss": "Mandarin"
+      },
+      {
+        "text": "新年",
+        "gloss": "New Year"
+      },
+      {
+        "text": "第一次",
+        "gloss": "the first time"
+      },
+      {
+        "text": "附近",
+        "gloss": "nearby"
+      },
+      {
+        "text": "工人",
+        "gloss": "worker"
+      },
+      {
+        "text": "新北",
+        "gloss": "New Taipei"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "部",
+          "options": [
+            {
+              "code": "yrnl",
+              "why": "Lid and mouth, then the ear as a pair."
+            },
+            {
+              "code": "yrn",
+              "why": "The ear needs both its keys."
+            },
+            {
+              "code": "yrln",
+              "why": "In the ear the hook always goes before the post."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "工",
+          "options": [
+            {
+              "code": "mlm",
+              "why": "Alone it is spelled out: bar, post, bar."
+            },
+            {
+              "code": "m",
+              "why": "One 一 is enough only inside another character."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "正",
+          "options": [
+            {
+              "code": "mylm",
+              "why": "The tall ⺊ hangs from the bar. The short post starts lower."
+            },
+            {
+              "code": "mlym",
+              "why": "No gap runs down between the two posts. So the higher piece goes first."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "書",
+            "strokes": [
+              1,
+              2,
+              3,
+              5
+            ]
+          },
+          "options": [
+            {
+              "key": "l",
+              "why": "A post that sticks out above and below is a form of 中."
+            },
+            {
+              "key": "q",
+              "why": "手 has two bars on its post and no bent stroke."
+            },
+            {
+              "key": "n",
+              "why": "弓 bends, but no post runs through it."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "b",
+    "stage": "middle",
+    "key": "b",
+    "title": "月 — the moon",
+    "lede": "You type 有, 能 and 過, and you know a shell when you see one.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "月 (B) is the moon: a frame with two bars, open at the foot."
+      },
+      {
+        "kind": "try",
+        "lead": "In 有 the moon hangs under the corner of 大 (K).",
+        "chars": [
+          "月",
+          "明",
+          "有",
+          "朋"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "且",
+            "strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "standing moon",
+            "hook": "The moon with straight legs.",
+            "source": "official",
+            "chars": [
+              "且",
+              "目",
+              "助"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The moon on a long bar.",
+        "chars": [
+          "且"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "A shell is an outline that holds something. The frame of 月 is one."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "同",
+            "strokes": [
+              1,
+              2
+            ],
+            "name": "shell",
+            "hook": "Only the outline of the moon. Something else may live inside.",
+            "source": "official",
+            "chars": [
+              "同",
+              "用",
+              "向"
+            ]
+          },
+          {
+            "from": "常",
+            "strokes": [
+              4,
+              5
+            ],
+            "name": "low lid",
+            "hook": "The shell pushed down until only a lid is left.",
+            "source": "official",
+            "chars": [
+              "常",
+              "軍",
+              "學"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Outside goes before inside. The shell is typed first, then whatever it holds."
+      },
+      {
+        "kind": "try",
+        "lead": "Shell first.",
+        "chars": [
+          "同",
+          "用",
+          "向"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Unless something sticks out on top. What starts above the shell is higher, so it goes before the shell."
+      },
+      {
+        "kind": "try",
+        "lead": "Look above the shell first.",
+        "chars": [
+          "內",
+          "肉",
+          "市",
+          "兩"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 卜 (Y): two dots, one above the other."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "y",
+            "from": "冬",
+            "strokes": [
+              4,
+              5
+            ],
+            "name": "two long dots",
+            "hook": "The lid again, with its bar shrunk to a second dot.",
+            "source": "official",
+            "chars": [
+              "冬",
+              "雨",
+              "於"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "雨"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A lid, a mouth, a shell, a mouth.",
+        "chars": [
+          "高"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "市",
+        "options": [
+          {
+            "code": "ylb",
+            "why": "The post starts above the shell."
+          },
+          {
+            "code": "ybl",
+            "why": "That order needs a post that stays inside, as in 用."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "過",
+            "strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "doubled shell",
+            "hook": "A shell with its own small shadow inside.",
+            "source": "official",
+            "chars": [
+              "過",
+              "骨",
+              "體"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Doubled shell, shell, mouth: 月, 月, 口 (R).",
+        "chars": [
+          "過"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Now moons as part of bigger characters.",
+        "chars": [
+          "能",
+          "情",
+          "請"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Only the first and the last piece of the busy top count.",
+        "chars": [
+          "學"
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "有人",
+        "gloss": "someone"
+      },
+      {
+        "text": "有用",
+        "gloss": "useful"
+      },
+      {
+        "text": "學生",
+        "gloss": "student"
+      },
+      {
+        "text": "高中",
+        "gloss": "senior high school"
+      },
+      {
+        "text": "請問",
+        "gloss": "excuse me, may I ask"
+      },
+      {
+        "text": "明年",
+        "gloss": "next year"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "用",
+          "options": [
+            {
+              "code": "bq",
+              "why": "The shell encloses the trunk."
+            },
+            {
+              "code": "qb",
+              "why": "The post stays inside, so it waits."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "過",
+          "options": [
+            {
+              "code": "ybbr",
+              "why": "The top box has a corner inside. It is a doubled shell."
+            },
+            {
+              "code": "yrbr",
+              "why": "A mouth is empty. This box is not."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "內",
+          "options": [
+            {
+              "code": "ob",
+              "why": "The person pokes through the shell."
+            },
+            {
+              "code": "bo",
+              "why": "That would be a person who stays indoors."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "常",
+            "strokes": [
+              4,
+              5
+            ]
+          },
+          "options": [
+            {
+              "key": "b",
+              "why": "A low lid without a dot is a flattened shell."
+            },
+            {
+              "key": "y",
+              "why": "The lid 卜 has a dot and no hanging ends."
+            },
+            {
+              "key": "n",
+              "why": "弓 is one bent stroke without a left end that drops."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "g",
+    "stage": "middle",
+    "key": "g",
+    "title": "土 — the earth",
+    "lede": "You type 在, 到 and 時, and the bird 隹 in two keys.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "土 (G) is a cross standing on a long bar."
+      },
+      {
+        "kind": "try",
+        "lead": "Earth on its own, on top, and under a lid.",
+        "chars": [
+          "土",
+          "去",
+          "主"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Dot and bar are one lid. Cross and bar are one earth. The biggest shape that fits wins, if no stroke is cut for it."
+      },
+      {
+        "kind": "try",
+        "lead": "王 inside a character is a bar and earth.",
+        "chars": [
+          "全",
+          "再"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "仕",
+            "strokes": [
+              3,
+              4,
+              5
+            ],
+            "name": "earth with a short foot",
+            "hook": "The lower bar is shorter than the upper one. Inside a character it is still earth.",
+            "source": "official",
+            "chars": [
+              "仕",
+              "吉",
+              "結"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 在 the corner of 大 (K) covers a post and earth.",
+        "chars": [
+          "吉",
+          "走",
+          "在"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "地",
+          "到"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "cut",
+        "char": "到",
+        "options": [
+          {
+            "cut": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8
+              ]
+            ],
+            "why": "The gap runs between 至 and the knife."
+          },
+          {
+            "cut": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ]
+            ],
+            "why": "至 is one block. The gap on its right side is the cut."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "The bird 隹 is a fixed pair: always 人土. Think of a person beside a stack of earth."
+      },
+      {
+        "kind": "try",
+        "lead": "Road, then the bird.",
+        "chars": [
+          "進"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The road again. On it stands a shell with earth and a mouth inside.",
+        "chars": [
+          "週"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Now 寺, a body you will meet again and again. Earth takes one key. 寸 below takes two: a hooked trunk and a dot."
+      },
+      {
+        "kind": "try",
+        "lead": "Same body, different head.",
+        "chars": [
+          "時",
+          "等"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "任",
+          "場"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 月 (B): the moon tipped to one side."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "b",
+            "from": "望",
+            "strokes": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "name": "slanted moon",
+            "hook": "The moon tipped to the left.",
+            "source": "official",
+            "chars": [
+              "望",
+              "然",
+              "祭"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "望"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "進",
+        "options": [
+          {
+            "code": "yog",
+            "why": "Road, then the pair 人土."
+          },
+          {
+            "code": "yom",
+            "why": "A fixed pair does not follow first and last."
+          },
+          {
+            "code": "yoyg",
+            "why": "The bird is never spelled out."
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "words": [
+      {
+        "text": "時間",
+        "gloss": "time"
+      },
+      {
+        "text": "全部",
+        "gloss": "all"
+      },
+      {
+        "text": "去年",
+        "gloss": "last year"
+      },
+      {
+        "text": "進來",
+        "gloss": "to come in"
+      },
+      {
+        "text": "等一下",
+        "gloss": "wait a moment"
+      },
+      {
+        "text": "地上",
+        "gloss": "on the ground"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "時",
+          "options": [
+            {
+              "code": "agdi",
+              "why": "Sun, earth, trunk, dot."
+            },
+            {
+              "code": "agd",
+              "why": "The dot closes the character."
+            },
+            {
+              "code": "agi",
+              "why": "寸 is two pieces, trunk and dot."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "主",
+          "options": [
+            {
+              "code": "yg",
+              "why": "Dot and bar are one lid."
+            },
+            {
+              "code": "img",
+              "why": "Correct pieces, but one key more. The shorter reading wins."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "任",
+          "options": [
+            {
+              "code": "ohg",
+              "why": "The short top stroke counts as a slant."
+            },
+            {
+              "code": "omg",
+              "why": "That is 全, with a level bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "進",
+            "strokes": [
+              3,
+              4,
+              5,
+              6,
+              7,
+              8
+            ]
+          },
+          "options": [
+            {
+              "key": "g",
+              "why": "The stack of bars in the bird is always 土."
+            },
+            {
+              "key": "q",
+              "why": "手 has two bars on one post. The bird has a rule of its own."
+            },
+            {
+              "key": "m",
+              "why": "Bars, but tied together by a post."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "f",
+    "stage": "middle",
+    "key": "f",
+    "title": "火 — the fire",
+    "lede": "You type 不, 你 and 為. Three small strokes become one key.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "火 (F) is the fire. It has small relatives, and they are everywhere."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "火"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "不",
+            "strokes": [
+              2,
+              3,
+              4
+            ],
+            "name": "small fire",
+            "hook": "The upper half of the fire: a stroke in the middle, one at each side.",
+            "source": "official",
+            "chars": [
+              "不",
+              "你",
+              "示"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Three strokes, one key.",
+        "chars": [
+          "不",
+          "杯",
+          "示",
+          "少"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The top hook, 弓 (N), and the small fire.",
+        "chars": [
+          "你"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "然",
+            "strokes": [
+              9,
+              10,
+              11,
+              12
+            ],
+            "name": "four dots",
+            "hook": "A fire lying flat at the foot.",
+            "source": "official",
+            "chars": [
+              "然",
+              "熱",
+              "照"
+            ]
+          },
+          {
+            "from": "社",
+            "strokes": [
+              3,
+              4
+            ],
+            "name": "foot of the altar",
+            "hook": "The small fire with one dot missing. It ends the altar side 礻.",
+            "source": "official",
+            "chars": [
+              "社",
+              "神",
+              "祝"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Dots at the foot, dots at the side.",
+        "chars": [
+          "為",
+          "然",
+          "熱",
+          "社"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Remember the two sides. Clothes have two dots at the right and are 中 (L). The altar has one, and gives 戈 (I) and 火."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "米",
+            "strokes": [
+              1,
+              2
+            ],
+            "name": "small fire turned over",
+            "hook": "Two dots leaning in towards a post.",
+            "source": "official",
+            "chars": [
+              "米",
+              "半",
+              "平"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The two dots belong to the post between them.",
+        "chars": [
+          "米",
+          "半",
+          "氣"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Small fires in longer characters.",
+        "chars": [
+          "原",
+          "常",
+          "影"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "你",
+        "options": [
+          {
+            "code": "onf",
+            "why": "Person, top hook, small fire."
+          },
+          {
+            "code": "oof",
+            "why": "A cap would end level. This stroke bends down."
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "words": [
+      {
+        "text": "不是",
+        "gloss": "is not"
+      },
+      {
+        "text": "你們",
+        "gloss": "you (several people)"
+      },
+      {
+        "text": "天氣",
+        "gloss": "weather"
+      },
+      {
+        "text": "原來",
+        "gloss": "so that is it; originally"
+      },
+      {
+        "text": "常常",
+        "gloss": "often"
+      },
+      {
+        "text": "一半",
+        "gloss": "half"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "不",
+          "options": [
+            {
+              "code": "mf",
+              "why": "A bar and one small fire."
+            },
+            {
+              "code": "mmf",
+              "why": "That is 示, with two bars."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "然",
+          "options": [
+            {
+              "code": "bkf",
+              "why": "Slanted moon, 大, four dots."
+            },
+            {
+              "code": "bif",
+              "why": "The dot at the upper right goes before 大, so 大 is last."
+            },
+            {
+              "code": "bkif",
+              "why": "A head gives two keys."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "原",
+          "options": [
+            {
+              "code": "mhaf",
+              "why": "Flat awning, 白, small fire."
+            },
+            {
+              "code": "maf",
+              "why": "白 is a sun with a slant on top. The slant counts."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "米",
+            "strokes": [
+              1,
+              2
+            ]
+          },
+          "options": [
+            {
+              "key": "f",
+              "why": "They lean towards the post between them."
+            },
+            {
+              "key": "i",
+              "why": "One dot is 戈. Two around a post belong together."
+            },
+            {
+              "key": "y",
+              "why": "The two long dots of 卜 stand one above the other."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "complete",
+    "stage": "middle",
+    "key": null,
+    "title": "Choosing between two readings",
+    "lede": "You can tell the right reading from one that only looks right.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Sometimes a character seems to split in two ways. Three questions settle it. The first is the scissors."
+      },
+      {
+        "kind": "prose",
+        "text": "Imagine cutting the pieces out with scissors. You may cut where pieces touch. You may not cut through a piece."
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "失",
+        "options": [
+          {
+            "code": "hqo",
+            "why": "The slant only touches the upper bar. Nothing is damaged."
+          },
+          {
+            "code": "ok",
+            "why": "Lifting off a cap would cut the slanted post of 大."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "Does the post stop at the lowest bar, or run through it?",
+        "chars": [
+          "告",
+          "書"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "If it stops, bar, post and bar are 土 (G). If it comes out below, it is the trunk of 手 (Q). In 生 it comes out below two bars before it stops: 手, then a bar."
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "告",
+        "options": [
+          {
+            "code": "hgr",
+            "why": "The post stops at the long bar."
+          },
+          {
+            "code": "hqr",
+            "why": "For 手 the post would have to come out below."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "The second question: which reading is shorter? If a bigger shape covers the strokes, do not build it from small ones."
+      },
+      {
+        "kind": "try",
+        "lead": "Fewest keys.",
+        "chars": [
+          "王",
+          "而"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "百",
+        "options": [
+          {
+            "code": "ma",
+            "why": "In 石 and 百 the bar has swallowed the slant."
+          },
+          {
+            "code": "mha",
+            "why": "Three keys where two are enough."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "全",
+        "options": [
+          {
+            "code": "omg",
+            "why": "Bar and earth cover 王."
+          },
+          {
+            "code": "ommlm",
+            "why": "Correct strokes, but far too many keys."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "The third question: does a stroke turn a corner? Then keep the bend in one piece."
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "之",
+        "options": [
+          {
+            "code": "ino",
+            "why": "The turning stroke stays whole: 弓 (N)."
+          },
+          {
+            "code": "yho",
+            "why": "A lid and a slant would snap it at the corner."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "為",
+        "options": [
+          {
+            "code": "iknf",
+            "why": "After the crossing comes a bend, 弓."
+          },
+          {
+            "code": "ikhf",
+            "why": "That takes only the slant and leaves half a bend."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "Slant, two bars on a post, and 寺.",
+        "chars": [
+          "特"
+        ]
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Ask in this order when in doubt. Can I cut here? Is there a bigger shape? Is a corner still whole?"
+      }
+    ],
+    "words": [
+      {
+        "text": "王子",
+        "gloss": "prince"
+      },
+      {
+        "text": "告示",
+        "gloss": "public notice"
+      },
+      {
+        "text": "特地",
+        "gloss": "specially, on purpose"
+      },
+      {
+        "text": "書本",
+        "gloss": "books"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "生",
+          "options": [
+            {
+              "code": "hqm",
+              "why": "Slant, two bars on a post, bar."
+            },
+            {
+              "code": "og",
+              "why": "Lifting off the cap would cut the post that runs up through its bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "主",
+          "options": [
+            {
+              "code": "yg",
+              "why": "Lid and earth."
+            },
+            {
+              "code": "img",
+              "why": "One key too many."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "半",
+          "options": [
+            {
+              "code": "fq",
+              "why": "The dots lean on the post. One shape."
+            },
+            {
+              "code": "iiq",
+              "why": "Two dots around a post are never typed one by one."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "書",
+          "options": [
+            {
+              "code": "lga",
+              "why": "The post stands on the long bar: earth."
+            },
+            {
+              "code": "lqa",
+              "why": "The post does not come out below the bar."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "words-3",
+    "stage": "middle",
+    "key": null,
+    "title": "Words from sixteen keys",
+    "lede": "You type half of everyday text, whole sentences included.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "With sixteen keys you reach almost every second character of ordinary text. First a few newcomers."
+      },
+      {
+        "kind": "try",
+        "lead": "A long body: one key and two, or two and one.",
+        "chars": [
+          "臺",
+          "應"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "師",
+          "住",
+          "持",
+          "班"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "One cut each.",
+        "chars": [
+          "查",
+          "討"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Long ones. What drops out?",
+        "chars": [
+          "整",
+          "檢",
+          "享"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "School and work",
+        "items": [
+          {
+            "text": "學生",
+            "gloss": "student"
+          },
+          {
+            "text": "同學",
+            "gloss": "classmate"
+          },
+          {
+            "text": "大學",
+            "gloss": "university"
+          },
+          {
+            "text": "高中",
+            "gloss": "senior high school"
+          },
+          {
+            "text": "中文",
+            "gloss": "Mandarin"
+          },
+          {
+            "text": "文化",
+            "gloss": "culture"
+          },
+          {
+            "text": "律師",
+            "gloss": "lawyer"
+          },
+          {
+            "text": "上班",
+            "gloss": "to go to work"
+          },
+          {
+            "text": "下班",
+            "gloss": "to get off work"
+          },
+          {
+            "text": "檢查",
+            "gloss": "to check, to inspect"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Time",
+        "items": [
+          {
+            "text": "明天",
+            "gloss": "tomorrow"
+          },
+          {
+            "text": "天天",
+            "gloss": "every day"
+          },
+          {
+            "text": "去年",
+            "gloss": "last year"
+          },
+          {
+            "text": "時間",
+            "gloss": "time"
+          },
+          {
+            "text": "新年",
+            "gloss": "New Year"
+          },
+          {
+            "text": "第一次",
+            "gloss": "the first time"
+          },
+          {
+            "text": "等一下",
+            "gloss": "wait a moment"
+          },
+          {
+            "text": "本來",
+            "gloss": "originally"
+          },
+          {
+            "text": "整天",
+            "gloss": "all day"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Places",
+        "items": [
+          {
+            "text": "臺北",
+            "gloss": "Taipei"
+          },
+          {
+            "text": "臺中",
+            "gloss": "Taichung"
+          },
+          {
+            "text": "北部",
+            "gloss": "the north"
+          },
+          {
+            "text": "市場",
+            "gloss": "market"
+          },
+          {
+            "text": "附近",
+            "gloss": "nearby"
+          },
+          {
+            "text": "住在",
+            "gloss": "to live in"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Small words that hold a sentence",
+        "items": [
+          {
+            "text": "不是",
+            "gloss": "is not"
+          },
+          {
+            "text": "不同",
+            "gloss": "different"
+          },
+          {
+            "text": "不用",
+            "gloss": "no need to"
+          },
+          {
+            "text": "常常",
+            "gloss": "often"
+          },
+          {
+            "text": "全部",
+            "gloss": "all"
+          },
+          {
+            "text": "為了",
+            "gloss": "in order to"
+          },
+          {
+            "text": "有用",
+            "gloss": "useful"
+          },
+          {
+            "text": "保持",
+            "gloss": "to keep, to maintain"
+          },
+          {
+            "text": "生氣",
+            "gloss": "angry"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Sentences",
+        "items": [
+          {
+            "text": "你是不是學生？",
+            "gloss": "Are you a student?"
+          },
+          {
+            "text": "我住在臺北。",
+            "gloss": "I live in Taipei."
+          },
+          {
+            "text": "我去年去過臺中。",
+            "gloss": "I went to Taichung last year."
+          },
+          {
+            "text": "明天再來。",
+            "gloss": "Come again tomorrow."
+          },
+          {
+            "text": "他明天有時間。",
+            "gloss": "He has time tomorrow."
+          },
+          {
+            "text": "請等一下。",
+            "gloss": "Please wait a moment."
+          },
+          {
+            "text": "我不是他的同學。",
+            "gloss": "I am not his classmate."
+          },
+          {
+            "text": "你不用等我。",
+            "gloss": "You do not have to wait for me."
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "你們的",
+        "gloss": "your, yours (several people)"
+      },
+      {
+        "text": "第一名",
+        "gloss": "first place"
+      },
+      {
+        "text": "你是不是在找他？",
+        "gloss": "Are you looking for him?"
+      },
+      {
+        "text": "我們在等你。",
+        "gloss": "We are waiting for you."
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "臺",
+          "options": [
+            {
+              "code": "grbg",
+              "why": "Earth, mouth, lid, earth."
+            },
+            {
+              "code": "grmg",
+              "why": "The low lid is the first piece after the mouth."
+            },
+            {
+              "code": "grbmg",
+              "why": "The rest gives only its first and its last."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "應",
+          "options": [
+            {
+              "code": "iogp",
+              "why": "Awning, person, earth, heart."
+            },
+            {
+              "code": "iop",
+              "why": "The bird gives its last key, 土."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "師",
+          "options": [
+            {
+              "code": "hrmlb",
+              "why": "The post of 巾 starts above its shell."
+            },
+            {
+              "code": "hrmbl",
+              "why": "The shell comes after the post that pierces it."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "住",
+          "options": [
+            {
+              "code": "oyg",
+              "why": "Person, lid, earth."
+            },
+            {
+              "code": "oimg",
+              "why": "Dot and bar make one lid."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "j",
+    "stage": "wide",
+    "key": "j",
+    "title": "十 — the cross",
+    "lede": "You type 都, 事 and 老師, and you tell a cross from a tree.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "十 (J) is a plain straight cross. No hook at the foot, no branches at the side."
+      },
+      {
+        "kind": "try",
+        "lead": "Hook or no hook? Look at the foot.",
+        "chars": [
+          "十",
+          "早",
+          "什"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The same code as 什. Space takes 什, the number 2 takes 午.",
+        "chars": [
+          "午"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Alone it is spelled out: cross, then bar.",
+        "chars": [
+          "士"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "才",
+          "strokes": [
+            1,
+            2
+          ]
+        },
+        "options": [
+          {
+            "key": "d",
+            "why": "The foot hooks to the left. That is the trunk of the tree."
+          },
+          {
+            "key": "j",
+            "why": "A cross stands straight and has no hook."
+          },
+          {
+            "key": "n",
+            "why": "弓 has no bar across it."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "定",
+            "strokes": [
+              1,
+              2,
+              3
+            ],
+            "name": "dotted lid",
+            "hook": "The ends of the cross droop and its middle is pushed up. The dot is what is left of the post.",
+            "source": "official",
+            "chars": [
+              "定",
+              "家",
+              "安"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "With a dot on the lid: 十. Without it: 月 (B).",
+        "chars": [
+          "定",
+          "它",
+          "字"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "老 and 者 start alike. Cross first, then the bar with the long slant through it."
+      },
+      {
+        "kind": "try",
+        "lead": "In 都 the left side keeps only its two ends.",
+        "chars": [
+          "老",
+          "者",
+          "都"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "者",
+        "options": [
+          {
+            "code": "jka",
+            "why": "Bar and long slant cross. They stay together as 大."
+          },
+          {
+            "code": "gha",
+            "why": "Earth would take the bar and leave a slant cut in two."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "Count every bar.",
+        "chars": [
+          "平",
+          "直"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 事 one post makes four shapes on its way down.",
+        "chars": [
+          "事",
+          "做",
+          "話"
+        ]
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "A cross may lean a little or stand squeezed in a corner. As long as its foot is straight, it stays 十."
+      }
+    ],
+    "words": [
+      {
+        "text": "老師",
+        "gloss": "teacher"
+      },
+      {
+        "text": "早上",
+        "gloss": "morning"
+      },
+      {
+        "text": "一定",
+        "gloss": "certainly"
+      },
+      {
+        "text": "一直",
+        "gloss": "all along, straight on"
+      },
+      {
+        "text": "同事",
+        "gloss": "colleague"
+      },
+      {
+        "text": "做事",
+        "gloss": "to get things done"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "定",
+          "options": [
+            {
+              "code": "jmyo",
+              "why": "The lid has a dot, so it is 十."
+            },
+            {
+              "code": "bmyo",
+              "why": "月 is a lid without a dot."
+            },
+            {
+              "code": "ymyo",
+              "why": "The ends of this lid hang down."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "事",
+          "options": [
+            {
+              "code": "jlln",
+              "why": "Cross, box with post, brush with post, hook."
+            },
+            {
+              "code": "jrln",
+              "why": "The post runs through the box. That is 中."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "做",
+          "options": [
+            {
+              "code": "ojrk",
+              "why": "Person, 古, and the crossing at the end."
+            },
+            {
+              "code": "ojro",
+              "why": "The code must end with the last piece."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "定",
+            "strokes": [
+              1,
+              2,
+              3
+            ]
+          },
+          "options": [
+            {
+              "key": "j",
+              "why": "A dot in the middle and two hanging ends."
+            },
+            {
+              "key": "b",
+              "why": "The low lid of 常 has no dot."
+            },
+            {
+              "key": "y",
+              "why": "The lid of 主 is flat, without hanging ends."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "w",
+    "stage": "wide",
+    "key": "w",
+    "title": "田 — the filled box",
+    "lede": "You type 國, 會 and 個, and you can tell the boxes apart.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "田 (W) is a field: a box that holds something. Empty is 口 (R). One bar is 日 (A). A cross or a whole piece inside makes it 田."
+      },
+      {
+        "kind": "prose",
+        "text": "Two bars and nothing else? Then the box begins with the moon, 月 (B), as in 且."
+      },
+      {
+        "kind": "try",
+        "lead": "Frame first, then what is inside.",
+        "chars": [
+          "田",
+          "回",
+          "因",
+          "思"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "國",
+            "strokes": [
+              1,
+              2,
+              11
+            ],
+            "name": "frame",
+            "hook": "Only the outline of the field. The inside is typed afterwards.",
+            "source": "official",
+            "chars": [
+              "國",
+              "回",
+              "因"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "國: the frame, then three pieces inside. 個: the person, the frame, two pieces inside.",
+        "chars": [
+          "國",
+          "個"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "A post that runs into 日 crosses its bar and fills the box: 田. You never cut it open. What sticks out gets its own key."
+      },
+      {
+        "kind": "try",
+        "lead": "Read down along the post.",
+        "chars": [
+          "由",
+          "車",
+          "更"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "由",
+        "options": [
+          {
+            "code": "lw",
+            "why": "The post sticks out on top. Post, then box."
+          },
+          {
+            "code": "wl",
+            "why": "That is 甲, with the post hanging out below."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "The road, a low lid, and the two crosses of 車.",
+        "chars": [
+          "運"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 果 the trunk of the tree reaches up into the box.",
+        "chars": [
+          "果",
+          "里",
+          "理"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "母",
+            "strokes": [
+              1,
+              2
+            ],
+            "name": "bent frame",
+            "hook": "The frame pushed out of shape. It still holds two dots.",
+            "source": "official",
+            "chars": [
+              "母",
+              "每",
+              "海"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "每"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Several boxes in one character. Look into each of them.",
+        "chars": [
+          "會",
+          "當",
+          "點"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "會",
+          "strokes": [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        },
+        "options": [
+          {
+            "key": "w",
+            "why": "A post and two dots inside: a filled box."
+          },
+          {
+            "key": "a",
+            "why": "日 holds exactly one bar."
+          },
+          {
+            "key": "r",
+            "why": "口 is empty."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "果 and 困 share the code 田木. If you see both, Space takes the first and the number 2 the second."
+      }
+    ],
+    "words": [
+      {
+        "text": "因為",
+        "gloss": "because"
+      },
+      {
+        "text": "國中",
+        "gloss": "junior high school"
+      },
+      {
+        "text": "每天",
+        "gloss": "every day"
+      },
+      {
+        "text": "當然",
+        "gloss": "of course"
+      },
+      {
+        "text": "理由",
+        "gloss": "reason"
+      },
+      {
+        "text": "火車",
+        "gloss": "train"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "回",
+          "options": [
+            {
+              "code": "wr",
+              "why": "The outer box holds another one."
+            },
+            {
+              "code": "rr",
+              "why": "Only the inner box is empty."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "會",
+          "options": [
+            {
+              "code": "omwa",
+              "why": "Roof, bar, filled box, sun."
+            },
+            {
+              "code": "omww",
+              "why": "The lowest box holds a single bar."
+            },
+            {
+              "code": "omwr",
+              "why": "The lowest box is not empty."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "果",
+          "options": [
+            {
+              "code": "wd",
+              "why": "The trunk ends inside the box and fills it."
+            },
+            {
+              "code": "ad",
+              "why": "日 has nothing but one bar inside."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "當",
+          "options": [
+            {
+              "code": "fbrw",
+              "why": "The post on top is part of the fire. The lid has no dot of its own."
+            },
+            {
+              "code": "fjrw",
+              "why": "For 十 the dot would have to sit on the lid itself."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "v",
+    "stage": "wide",
+    "key": "v",
+    "title": "女 — the woman",
+    "lede": "You type 好, 要 and 很, and you tell two bends apart.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "女 (V) is the woman. What she lends to other characters is her bent stroke, the zigzag."
+      },
+      {
+        "kind": "try",
+        "lead": "She stands on the left, one key.",
+        "chars": [
+          "女",
+          "好",
+          "如",
+          "她"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "And below.",
+        "chars": [
+          "安",
+          "要"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "巡",
+            "strokes": [
+              1
+            ],
+            "name": "zigzag",
+            "hook": "One stroke that goes out and comes back, like the left side of 女.",
+            "source": "official",
+            "chars": [
+              "巡",
+              "經",
+              "給"
+            ]
+          },
+          {
+            "from": "民",
+            "strokes": [
+              3
+            ],
+            "name": "bend without a hook",
+            "hook": "The zigzag turned: down, then off to the right. The end is a flick, never a hook.",
+            "source": "official",
+            "chars": [
+              "民",
+              "以",
+              "亡"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Keep the bend in one piece.",
+        "chars": [
+          "民",
+          "以"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The thread 糸 at the left gives its two ends: zigzag and dots, 女火."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "經",
+          "給"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The top of 幾 is a fixed pair, like the door and the ear: two threads caught on a halberd, 女戈 (I)."
+      },
+      {
+        "kind": "try",
+        "lead": "In 機 the pair leaves room for one key only.",
+        "chars": [
+          "幾",
+          "機"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "表",
+            "strokes": [
+              6,
+              7,
+              8
+            ],
+            "name": "bent foot",
+            "hook": "The bend has grown an arm to the right. All of it is one shape.",
+            "source": "official",
+            "chars": [
+              "表",
+              "很",
+              "長"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The foot at the lower right closes the code.",
+        "chars": [
+          "很",
+          "表",
+          "跟"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "還"
+        ],
+        "lead": "A flat frame with a post inside. In 要 the posts pierce the top edge and belong to the frame. Here they stay inside, and one is typed."
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "很",
+        "options": [
+          {
+            "code": "hoav",
+            "why": "Sun, then the foot with its arm."
+          },
+          {
+            "code": "hoavo",
+            "why": "The arm belongs to the foot. No 人 (O) here."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "民",
+          "strokes": [
+            3
+          ]
+        },
+        "options": [
+          {
+            "key": "v",
+            "why": "The bend goes off to the right without a hook."
+          },
+          {
+            "key": "n",
+            "why": "弓 starts with a bar on top."
+          },
+          {
+            "key": "l",
+            "why": "A post would stay straight."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Watch the end of a bend. Only a bend without a hook is 女."
+      }
+    ],
+    "words": [
+      {
+        "text": "好吃",
+        "gloss": "delicious"
+      },
+      {
+        "text": "不要",
+        "gloss": "do not want; do not"
+      },
+      {
+        "text": "可以",
+        "gloss": "may, can"
+      },
+      {
+        "text": "還有",
+        "gloss": "there is still; also"
+      },
+      {
+        "text": "跟我來",
+        "gloss": "come with me"
+      },
+      {
+        "text": "機車",
+        "gloss": "scooter"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "要",
+          "options": [
+            {
+              "code": "mwv",
+              "why": "Bar, filled frame, woman."
+            },
+            {
+              "code": "mrv",
+              "why": "Two posts stand in the frame. It is not empty."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "以",
+          "options": [
+            {
+              "code": "vio",
+              "why": "The bend stays whole."
+            },
+            {
+              "code": "lmio",
+              "why": "That breaks the bend into post and bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "給",
+          "options": [
+            {
+              "code": "vfomr",
+              "why": "Thread, then roof, bar, mouth."
+            },
+            {
+              "code": "vfor",
+              "why": "The bar under the roof is a piece and has room."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "表",
+          "options": [
+            {
+              "code": "qmv",
+              "why": "Bar and slant are fused, as in 石."
+            },
+            {
+              "code": "qmhv",
+              "why": "The slant hangs from the bar and needs no key."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "s",
+    "stage": "wide",
+    "key": "s",
+    "title": "尸 — the side",
+    "lede": "You type 作, 那 and 家, and the corner that makes 力 and 刀.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "尸 (S) is a side wall with a corner on top. Its relatives are all corners: open to the left, open to the right, with or without bars."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "尸",
+          "呢"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "刀",
+            "strokes": [
+              1
+            ],
+            "name": "bare corner",
+            "hook": "The corner of 尸 cut short: across, then down.",
+            "source": "official",
+            "chars": [
+              "刀",
+              "方",
+              "那"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Corner or lying hook? The corner of 尸 runs far down. The lying hook of 弓 (N) turns back at once, as in 了."
+      },
+      {
+        "kind": "try",
+        "lead": "Keep the corner whole, whatever crosses it.",
+        "chars": [
+          "刀",
+          "力",
+          "加",
+          "司"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "力",
+        "options": [
+          {
+            "code": "ks",
+            "why": "The crossing first, then the whole corner."
+          },
+          {
+            "code": "kn",
+            "why": "弓 would start in the middle of the corner."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "方",
+          "那",
+          "哪",
+          "成"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "區",
+            "strokes": [
+              1,
+              11
+            ],
+            "name": "corner open to the right",
+            "hook": "The same wall seen from the other side.",
+            "source": "official",
+            "chars": [
+              "區",
+              "臣"
+            ]
+          },
+          {
+            "from": "長",
+            "strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "wall with bars",
+            "hook": "The wall open to the right, with short bars inside.",
+            "source": "official",
+            "chars": [
+              "長",
+              "髮"
+            ]
+          },
+          {
+            "from": "非",
+            "strokes": [
+              5,
+              6,
+              7
+            ],
+            "name": "post with two bars",
+            "hook": "The wall again, its post drawn long. This is the right half of 非.",
+            "source": "official",
+            "chars": [
+              "作",
+              "非",
+              "面"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Three mouths in an open frame, and a wall with bars.",
+        "chars": [
+          "區",
+          "長"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "乍 is a cap and a post with two bars.",
+        "chars": [
+          "作",
+          "怎"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The same horse beside a mouth and beside a woman.",
+        "chars": [
+          "嗎",
+          "媽"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Bar and slant are one shape, then the bent back.",
+        "chars": [
+          "家"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Left side: first and last. Right side: all of it.",
+        "chars": [
+          "動",
+          "所"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "作",
+          "strokes": [
+            5,
+            6,
+            7
+          ]
+        },
+        "options": [
+          {
+            "key": "s",
+            "why": "A post with bars at its right is 尸."
+          },
+          {
+            "key": "l",
+            "why": "中 is a bare post. This one carries bars."
+          },
+          {
+            "key": "y",
+            "why": "卜 has only one twig."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "The corner of 尸 or the wrap of 心 (P)? The wrap begins with a slant. The corner begins with a bar."
+      }
+    ],
+    "words": [
+      {
+        "text": "大家",
+        "gloss": "everybody"
+      },
+      {
+        "text": "工作",
+        "gloss": "work; to work"
+      },
+      {
+        "text": "地方",
+        "gloss": "place"
+      },
+      {
+        "text": "所以",
+        "gloss": "so"
+      },
+      {
+        "text": "那個",
+        "gloss": "that one"
+      },
+      {
+        "text": "你好嗎？",
+        "gloss": "How are you?"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "刀",
+          "options": [
+            {
+              "code": "sh",
+              "why": "The slant hangs from the bar. Corner first."
+            },
+            {
+              "code": "ks",
+              "why": "That is 力, whose slant cuts through the bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "作",
+          "options": [
+            {
+              "code": "oos",
+              "why": "Person, cap, post with bars."
+            },
+            {
+              "code": "olmm",
+              "why": "The cap is missing, and post and bars are one key."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "成",
+          "options": [
+            {
+              "code": "ihs",
+              "why": "The halberd reaches over everything."
+            },
+            {
+              "code": "hsi",
+              "why": "Handwriting starts elsewhere. Typing starts outside."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "家",
+          "options": [
+            {
+              "code": "jmso",
+              "why": "First, second and last of the pig."
+            },
+            {
+              "code": "jmho",
+              "why": "The bent back is the second piece."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "u",
+    "stage": "wide",
+    "key": "u",
+    "title": "山 — the mountain",
+    "lede": "You type 就, 看 and 自己, and you know why 目 is not 且.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "山 (U) is a cup with a post in the middle. Often only the cup is left, or only one bent stroke with a hook that points up."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "山",
+          "出"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "凶",
+            "strokes": [
+              3,
+              4
+            ],
+            "name": "cup",
+            "hook": "The mountain without its peak. It holds whatever lies in it.",
+            "source": "official",
+            "chars": [
+              "凶",
+              "目",
+              "自"
+            ]
+          },
+          {
+            "from": "元",
+            "strokes": [
+              4
+            ],
+            "name": "bend with a hook",
+            "hook": "The cup cut short: down, to the right, and up at the end.",
+            "source": "official",
+            "chars": [
+              "元",
+              "見",
+              "先"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The floor of 目 hides between its posts, so it is a cup.",
+        "chars": [
+          "目",
+          "自",
+          "看"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "目",
+        "options": [
+          {
+            "code": "bu",
+            "why": "The lowest bar stays inside. Moon and cup."
+          },
+          {
+            "code": "bm",
+            "why": "That is 且, whose lowest bar runs out on both sides."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "Two legs, the right one with a hook: 竹 (H), 山.",
+        "chars": [
+          "見",
+          "先"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "見 inside bigger characters: its left leg drops out.",
+        "chars": [
+          "視",
+          "覺"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 尸 (S): the corner open to the left."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "s",
+            "from": "己",
+            "strokes": [
+              1,
+              2
+            ],
+            "name": "corner open to the left",
+            "hook": "The upper half of 尸.",
+            "source": "official",
+            "chars": [
+              "己",
+              "改",
+              "記"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Spelled out: two shapes each.",
+        "chars": [
+          "七",
+          "已",
+          "己"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "已 and 己 have the same code. Space takes the first candidate, the number 2 the second."
+      },
+      {
+        "kind": "try",
+        "lead": "The bend under a closed box, the bend under a sun.",
+        "chars": [
+          "起",
+          "包",
+          "把"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A lying sun again, with two legs under it.",
+        "chars": [
+          "晚"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 就 the dot at the upper right goes before the crossing.",
+        "chars": [
+          "就",
+          "想"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "見",
+          "strokes": [
+            7
+          ]
+        },
+        "options": [
+          {
+            "key": "u",
+            "why": "The end hooks up: 山."
+          },
+          {
+            "key": "v",
+            "why": "女 ends without a hook."
+          },
+          {
+            "key": "n",
+            "why": "弓 would begin with a bar."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "巳 has a closed box on top and is typed 口山. 已 and 己 are open at the left and start with 尸 (S)."
+      }
+    ],
+    "words": [
+      {
+        "text": "自己",
+        "gloss": "oneself"
+      },
+      {
+        "text": "起來",
+        "gloss": "to get up"
+      },
+      {
+        "text": "出門",
+        "gloss": "to go out"
+      },
+      {
+        "text": "看書",
+        "gloss": "to read"
+      },
+      {
+        "text": "想家",
+        "gloss": "to be homesick"
+      },
+      {
+        "text": "先生",
+        "gloss": "Mr.; husband"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "看",
+          "options": [
+            {
+              "code": "hqbu",
+              "why": "Slant, two bars on a post, moon, cup."
+            },
+            {
+              "code": "hkbu",
+              "why": "Two bars on the post make 手, not 大."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "就",
+          "options": [
+            {
+              "code": "yfiku",
+              "why": "The dot at the upper right first."
+            },
+            {
+              "code": "yfkui",
+              "why": "At the end it would be a low dot."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "起",
+          "options": [
+            {
+              "code": "goru",
+              "why": "The box on top is closed, so it is a mouth."
+            },
+            {
+              "code": "gyru",
+              "why": "The last piece of 走 is the person."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "key",
+          "shape": {
+            "from": "元",
+            "strokes": [
+              4
+            ]
+          },
+          "options": [
+            {
+              "key": "u",
+              "why": "Down, right, and a hook that points up."
+            },
+            {
+              "key": "v",
+              "why": "The bend of 民 has no such hook."
+            },
+            {
+              "key": "p",
+              "why": "The spoon has a tick across it."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "contain",
+    "stage": "wide",
+    "key": null,
+    "title": "What a shell holds",
+    "lede": "You know when the last key is the shell and not the piece inside it.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "So far the last piece always got its key. There is one exception, for parts that drop pieces. If the last piece sits inside a shell, you type the shell instead."
+      },
+      {
+        "kind": "prose",
+        "text": "A shell is closed on three sides or more. You know them: the frame 田 (W), the outline of 月 (B), the cup of 山 (U). A wall 尸 (S) with floor and ceiling is one too."
+      },
+      {
+        "kind": "prose",
+        "text": "The door 門 is a fixed pair, not a shell. What stands in it is typed as usual."
+      },
+      {
+        "kind": "try",
+        "lead": "The trunk of 用 is held. The code ends with the shell.",
+        "chars": [
+          "通"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "通",
+        "options": [
+          {
+            "code": "ynib",
+            "why": "The trunk stays inside, so the shell is last."
+          },
+          {
+            "code": "yniq",
+            "why": "What a shell holds is never the last key."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "Rain works the same way. On top of a character it is a bar and a shell. The drops stay in the shell."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "電"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The hook of 久 counts as a shell too when it closes around a dot. A wrap or a bare corner has only two sides and does not count."
+      },
+      {
+        "kind": "try",
+        "lead": "Hook around a dot, frame around a crossing.",
+        "chars": [
+          "夠",
+          "腦"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The shell can also close the first half of a body.",
+        "chars": [
+          "換",
+          "解"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "One limit. If skipping would leave a part with too few keys, nothing is skipped."
+      },
+      {
+        "kind": "try",
+        "lead": "Without its mouth the head would have a single key.",
+        "chars": [
+          "歐"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "歐",
+        "options": [
+          {
+            "code": "srno",
+            "why": "The wall and the last mouth. The head keeps two keys."
+          },
+          {
+            "code": "sno",
+            "why": "The mouths may not vanish here: only one key would be left."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "Rain keeps its shell. 而 keeps its post, or the body would be one key short.",
+        "chars": [
+          "需"
+        ]
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "The rule touches only the last key of a part that drops pieces. In 國 or 同 nothing is dropped, so the content is typed as usual."
+      }
+    ],
+    "words": [
+      {
+        "text": "電腦",
+        "gloss": "computer"
+      },
+      {
+        "text": "電話",
+        "gloss": "telephone"
+      },
+      {
+        "text": "需要",
+        "gloss": "to need"
+      },
+      {
+        "text": "不夠",
+        "gloss": "not enough"
+      },
+      {
+        "text": "換車",
+        "gloss": "to change trains or buses"
+      },
+      {
+        "text": "了解",
+        "gloss": "to understand"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "電",
+          "options": [
+            {
+              "code": "mbwu",
+              "why": "The drops hang in the shell, so the shell closes the head."
+            },
+            {
+              "code": "mywu",
+              "why": "The last drops are inside. They are skipped."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "夠",
+          "options": [
+            {
+              "code": "nnpr",
+              "why": "The hook holds the dot."
+            },
+            {
+              "code": "nipr",
+              "why": "A held dot is not the last key."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "腦",
+          "options": [
+            {
+              "code": "bvvw",
+              "why": "The crossing is locked in the frame."
+            },
+            {
+              "code": "bvvk",
+              "why": "It never leaves the frame."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "同",
+          "options": [
+            {
+              "code": "bmr",
+              "why": "Nothing is skipped. All three pieces have room."
+            },
+            {
+              "code": "bm",
+              "why": "The rule replaces a key. It never shortens a full spelling."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "words-4",
+    "stage": "wide",
+    "key": null,
+    "title": "Words from twenty-one keys",
+    "lede": "You type whole conversations: work, home, feelings.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Three big keys and one rare one are still missing. Warm up with characters you have earned."
+      },
+      {
+        "kind": "try",
+        "lead": "Corners and walls.",
+        "chars": [
+          "於",
+          "面",
+          "非"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "別",
+          "聽",
+          "完",
+          "現"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Hook or no hook, inside or out.",
+        "chars": [
+          "光",
+          "相",
+          "吧",
+          "且"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "裡",
+          "重",
+          "使",
+          "種"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "教",
+          "放"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "The day",
+        "items": [
+          {
+            "text": "現在",
+            "gloss": "now"
+          },
+          {
+            "text": "早上",
+            "gloss": "morning"
+          },
+          {
+            "text": "中午",
+            "gloss": "noon"
+          },
+          {
+            "text": "晚上",
+            "gloss": "evening"
+          },
+          {
+            "text": "每天",
+            "gloss": "every day"
+          },
+          {
+            "text": "已經",
+            "gloss": "already"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Doing things",
+        "items": [
+          {
+            "text": "上班",
+            "gloss": "to go to work"
+          },
+          {
+            "text": "下班",
+            "gloss": "to get off work"
+          },
+          {
+            "text": "電腦",
+            "gloss": "computer"
+          },
+          {
+            "text": "手機",
+            "gloss": "cell phone"
+          },
+          {
+            "text": "見面",
+            "gloss": "to meet"
+          },
+          {
+            "text": "完成",
+            "gloss": "to finish"
+          },
+          {
+            "text": "使用",
+            "gloss": "to use"
+          },
+          {
+            "text": "運動",
+            "gloss": "to exercise; sport"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Home and heart",
+        "items": [
+          {
+            "text": "回家",
+            "gloss": "to go home"
+          },
+          {
+            "text": "媽媽",
+            "gloss": "mom"
+          },
+          {
+            "text": "家人",
+            "gloss": "family"
+          },
+          {
+            "text": "覺得",
+            "gloss": "to think, to feel"
+          },
+          {
+            "text": "放心",
+            "gloss": "to stop worrying"
+          },
+          {
+            "text": "相信",
+            "gloss": "to believe"
+          },
+          {
+            "text": "好聽",
+            "gloss": "nice to listen to"
+          },
+          {
+            "text": "自己",
+            "gloss": "oneself"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Glue",
+        "items": [
+          {
+            "text": "非常",
+            "gloss": "very"
+          },
+          {
+            "text": "而且",
+            "gloss": "moreover"
+          },
+          {
+            "text": "如果",
+            "gloss": "if"
+          },
+          {
+            "text": "所以",
+            "gloss": "so"
+          },
+          {
+            "text": "還是",
+            "gloss": "still; or"
+          },
+          {
+            "text": "重要",
+            "gloss": "important"
+          },
+          {
+            "text": "外面",
+            "gloss": "outside"
+          },
+          {
+            "text": "這裡",
+            "gloss": "here"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Sentences",
+        "items": [
+          {
+            "text": "我想回家。",
+            "gloss": "I want to go home."
+          },
+          {
+            "text": "你覺得呢？",
+            "gloss": "What do you think?"
+          },
+          {
+            "text": "現在出去，好嗎？",
+            "gloss": "Shall we go out now?"
+          },
+          {
+            "text": "這個很重要。",
+            "gloss": "This is important."
+          },
+          {
+            "text": "你幾點下班？",
+            "gloss": "What time do you get off work?"
+          },
+          {
+            "text": "今天非常熱。",
+            "gloss": "It is really hot today."
+          },
+          {
+            "text": "我們見面吧！",
+            "gloss": "Let us meet up!"
+          },
+          {
+            "text": "媽媽已經回家了。",
+            "gloss": "Mom is already home."
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "別人",
+        "gloss": "other people"
+      },
+      {
+        "text": "電視",
+        "gloss": "television"
+      },
+      {
+        "text": "他還在上班。",
+        "gloss": "He is still at work."
+      },
+      {
+        "text": "如果你想來，就來吧！",
+        "gloss": "If you want to come, then come!"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "面",
+          "options": [
+            {
+              "code": "mwsl",
+              "why": "Bar, frame, post with bars, bare post."
+            },
+            {
+              "code": "mwlm",
+              "why": "The first post carries bars. That is 尸."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "別",
+          "options": [
+            {
+              "code": "rsln",
+              "why": "Mouth, corner, then the knife."
+            },
+            {
+              "code": "rkln",
+              "why": "The slant does not cross the bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "使",
+          "options": [
+            {
+              "code": "ojlk",
+              "why": "The long stroke pierces the box: 中."
+            },
+            {
+              "code": "ojrk",
+              "why": "That is 做, with an empty mouth."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "光",
+          "options": [
+            {
+              "code": "fmu",
+              "why": "Bar and slant are one shape."
+            },
+            {
+              "code": "fmhu",
+              "why": "The slant hangs from the bar."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "t",
+    "stage": "full",
+    "key": "t",
+    "title": "廿 — the pair",
+    "lede": "You type 開, 對 and 花. Whatever stands in twos goes on one key.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "廿 (T) is two posts on a shared bar. Its shapes are twins: grass, horns, legs of a table."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "花",
+            "strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "grass",
+            "hook": "Two small crosses side by side, the plant on top of a character.",
+            "source": "official",
+            "chars": [
+              "花",
+              "草",
+              "茶"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Grass is always one key.",
+        "chars": [
+          "花",
+          "草",
+          "著"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "借",
+            "strokes": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "name": "two posts through a bar",
+            "hook": "The key itself, with its bar stretched.",
+            "source": "official",
+            "chars": [
+              "借",
+              "共",
+              "其"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "借"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "前",
+            "strokes": [
+              1,
+              2,
+              3
+            ],
+            "name": "horns on a bar",
+            "hook": "Two dots standing on a bar.",
+            "source": "official",
+            "chars": [
+              "前",
+              "美",
+              "道"
+            ]
+          },
+          {
+            "from": "立",
+            "strokes": [
+              3,
+              4,
+              5
+            ],
+            "name": "two dots on a bar",
+            "hook": "The same thing under a lid.",
+            "source": "official",
+            "chars": [
+              "立",
+              "意",
+              "位"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Dots and bar are one shape. Never type them apart.",
+        "chars": [
+          "立",
+          "位",
+          "意"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Two horns, one key.",
+        "chars": [
+          "前",
+          "美"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "前",
+        "options": [
+          {
+            "code": "tbln",
+            "why": "Two dots on a bar: 廿."
+          },
+          {
+            "code": "ybln",
+            "why": "A lid has only one dot."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "道",
+          "對"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "開",
+            "strokes": [
+              10,
+              11,
+              12
+            ],
+            "name": "paired posts",
+            "hook": "Two posts with a bar across.",
+            "source": "official",
+            "chars": [
+              "開",
+              "無",
+              "世"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 無 the whole fence is one key.",
+        "chars": [
+          "開",
+          "無",
+          "世"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The other half of 世界, the world.",
+        "chars": [
+          "界"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A long one: two keys, then three.",
+        "chars": [
+          "體"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "立",
+          "strokes": [
+            3,
+            4,
+            5
+          ]
+        },
+        "options": [
+          {
+            "key": "t",
+            "why": "Two dots and the bar they stand on."
+          },
+          {
+            "key": "m",
+            "why": "The bar alone would be 一. Here it carries two dots."
+          },
+          {
+            "key": "f",
+            "why": "The small fire has a post in the middle."
+          }
+        ],
+        "answer": 0
+      }
+    ],
+    "words": [
+      {
+        "text": "知道",
+        "gloss": "to know"
+      },
+      {
+        "text": "以前",
+        "gloss": "before, in the past"
+      },
+      {
+        "text": "開心",
+        "gloss": "happy"
+      },
+      {
+        "text": "意思",
+        "gloss": "meaning"
+      },
+      {
+        "text": "世界",
+        "gloss": "world"
+      },
+      {
+        "text": "借書",
+        "gloss": "to borrow a book"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "意",
+          "options": [
+            {
+              "code": "ytap",
+              "why": "Lid, dots on a bar, sun, heart."
+            },
+            {
+              "code": "yap",
+              "why": "立 is the head and keeps both its keys."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "著",
+          "options": [
+            {
+              "code": "tjka",
+              "why": "Grass, then 者 as you know it."
+            },
+            {
+              "code": "tgha",
+              "why": "Earth would cut the bar from the slant that crosses it."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "世",
+          "options": [
+            {
+              "code": "pt",
+              "why": "The bar with the bent stroke, then the two posts."
+            },
+            {
+              "code": "tv",
+              "why": "That tears the bend from its bar."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "美",
+          "options": [
+            {
+              "code": "tgk",
+              "why": "Horns, earth, 大."
+            },
+            {
+              "code": "tqk",
+              "why": "The post stops at the lowest bar."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "c",
+    "stage": "full",
+    "key": "c",
+    "title": "金 — the metal",
+    "lede": "You type 小, 說 and 真的, and you tell two dots from a fire.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "金 (C) is the metal. It lends out one thing: the pair of dots near its foot."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "金"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "弟",
+            "strokes": [
+              1,
+              2
+            ],
+            "name": "two dots",
+            "hook": "The two dots at the foot of 金, leaning together.",
+            "source": "official",
+            "chars": [
+              "弟",
+              "業",
+              "商"
+            ]
+          },
+          {
+            "from": "只",
+            "strokes": [
+              4,
+              5
+            ],
+            "name": "two spreading strokes",
+            "hook": "The same dots turned over. They open downward.",
+            "source": "official",
+            "chars": [
+              "只",
+              "分",
+              "公"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Two strokes, one key.",
+        "chars": [
+          "只",
+          "公",
+          "分"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Two dots with nothing between them are 金. With a single post between them, all three strokes are 火 (F)."
+      },
+      {
+        "kind": "prose",
+        "text": "With two posts between them, the posts are 廿 (T) and the dots are 金 again."
+      },
+      {
+        "kind": "try",
+        "lead": "The surprise: alone it is a hook with two dots, 弓 (N), 金.",
+        "chars": [
+          "小"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "四",
+            "strokes": [
+              3,
+              4
+            ],
+            "name": "two legs",
+            "hook": "The pair again, inside a frame or on its way into one.",
+            "source": "official",
+            "chars": [
+              "四",
+              "西",
+              "空"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Do the legs stay inside, or do they stick out on top?",
+        "chars": [
+          "四",
+          "西",
+          "空"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "西",
+        "options": [
+          {
+            "code": "mcw",
+            "why": "The legs rise above the frame, so they go first."
+          },
+          {
+            "code": "mwc",
+            "why": "In 四 the frame comes first, because the legs stay inside."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "The two strokes at the foot close the code.",
+        "chars": [
+          "真",
+          "其",
+          "期"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 業 two posts stand between the dots. The posts are 廿, the dots 金.",
+        "chars": [
+          "業",
+          "實",
+          "慣"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 心 (P): the heart squeezed in at the foot."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "p",
+            "from": "恭",
+            "strokes": [
+              7,
+              8,
+              9,
+              10
+            ],
+            "name": "heart at the foot",
+            "hook": "心 squeezed in under other strokes: a hooked post with dots around it.",
+            "source": "official",
+            "chars": [
+              "恭",
+              "慕"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "恭",
+          "喜"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Two strokes, mouth, legs. The hooked leg is last.",
+        "chars": [
+          "說"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "只",
+          "strokes": [
+            4,
+            5
+          ]
+        },
+        "options": [
+          {
+            "key": "c",
+            "why": "Two strokes, nothing between them."
+          },
+          {
+            "key": "f",
+            "why": "Fire needs a stroke in the middle."
+          },
+          {
+            "key": "o",
+            "why": "The strokes of 人 touch. These two do not."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Two legs at the foot are 金 only when both are plain. If the right one hooks up, as in 見, they are 竹山."
+      }
+    ],
+    "words": [
+      {
+        "text": "小心",
+        "gloss": "careful"
+      },
+      {
+        "text": "公司",
+        "gloss": "company"
+      },
+      {
+        "text": "真的",
+        "gloss": "really"
+      },
+      {
+        "text": "星期四",
+        "gloss": "Thursday"
+      },
+      {
+        "text": "小說",
+        "gloss": "novel"
+      },
+      {
+        "text": "恭喜",
+        "gloss": "congratulations"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "小",
+          "options": [
+            {
+              "code": "nc",
+              "why": "Alone it is spelled out: hook, two dots."
+            },
+            {
+              "code": "f",
+              "why": "One key only inside another character."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "四",
+          "options": [
+            {
+              "code": "wc",
+              "why": "The legs never leave the frame."
+            },
+            {
+              "code": "cw",
+              "why": "Only legs that stick out go first."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "空",
+          "options": [
+            {
+              "code": "jcm",
+              "why": "Dotted lid, legs, and the stack as one key."
+            },
+            {
+              "code": "jcmlm",
+              "why": "The stack is spelled out only when 工 stands alone."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "說",
+          "options": [
+            {
+              "code": "yrcru",
+              "why": "Two strokes, mouth, hooked leg."
+            },
+            {
+              "code": "yrcrc",
+              "why": "The right leg hooks up. That is 山."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "e",
+    "stage": "full",
+    "key": "e",
+    "title": "水 — the water",
+    "lede": "You type 沒, 後 and 臺灣. Only one key is left after this.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "水 (E) is the water. At the left it becomes three drops."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "法",
+            "strokes": [
+              1,
+              2,
+              3
+            ],
+            "name": "three drops",
+            "hook": "水 squeezed into a side.",
+            "source": "official",
+            "chars": [
+              "法",
+              "沒",
+              "海"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Three drops are 水. Two drops are 戈 (I), 一 (M).",
+        "chars": [
+          "水",
+          "法",
+          "活"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "友",
+            "strokes": [
+              3,
+              4
+            ],
+            "name": "crossing hand",
+            "hook": "The two sides of 水 laid over each other. It looks like 又, a hand.",
+            "source": "official",
+            "chars": [
+              "友",
+              "沒",
+              "受"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Alone 又 is 弓大. Inside a character it is one key.",
+        "chars": [
+          "友",
+          "沒"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 月 (B): the claw."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "b",
+            "from": "受",
+            "strokes": [
+              1,
+              2,
+              3,
+              4
+            ],
+            "name": "claw",
+            "hook": "The slanted moon tidied up: a slant and three dots.",
+            "source": "official",
+            "chars": [
+              "受",
+              "愛",
+              "採"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A claw or an awning on top, the hand at the foot.",
+        "chars": [
+          "受",
+          "度"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "受",
+          "strokes": [
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "options": [
+          {
+            "key": "b",
+            "why": "The claw is a moon that lost its frame."
+          },
+          {
+            "key": "h",
+            "why": "A single slant would be 竹. Here three dots belong to it."
+          },
+          {
+            "key": "i",
+            "why": "Three dots and a slant form one shape."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "A bent stroke crossed by a long right one: still 水.",
+        "chars": [
+          "及",
+          "後",
+          "路"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "友",
+        "options": [
+          {
+            "code": "ke",
+            "why": "The corner of 大, then the hand."
+          },
+          {
+            "code": "knk",
+            "why": "又 is spelled out only when it stands alone."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "求",
+            "strokes": [
+              3,
+              4,
+              5,
+              6
+            ],
+            "name": "water at the foot",
+            "hook": "The drops at both sides of a post.",
+            "source": "official",
+            "chars": [
+              "求",
+              "康",
+              "錄"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A loose dot at the upper right goes first.",
+        "chars": [
+          "求"
+        ]
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "from": "遲",
+            "strokes": [
+              4,
+              5,
+              6,
+              7,
+              8
+            ],
+            "name": "flattened water",
+            "hook": "The same drops in a very low space. Rare.",
+            "source": "official",
+            "chars": [
+              "遲",
+              "屬"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "遲"
+        ]
+      },
+      {
+        "kind": "line",
+        "items": [
+          {
+            "text": "要求",
+            "gloss": "to demand; a request"
+          },
+          {
+            "text": "遲到",
+            "gloss": "to be late"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "The hand comes last.",
+        "chars": [
+          "最",
+          "愛",
+          "發"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "酒 ends inside a closed frame. The frame is typed for what it holds."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "酒"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Water, the two ends of the crowded top, the bow.",
+        "chars": [
+          "灣"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "key",
+        "shape": {
+          "from": "法",
+          "strokes": [
+            1,
+            2,
+            3
+          ]
+        },
+        "options": [
+          {
+            "key": "e",
+            "why": "Three drops at the left side."
+          },
+          {
+            "key": "i",
+            "why": "A single dot is 戈. Three at the side are water."
+          },
+          {
+            "key": "c",
+            "why": "金 has two dots. The water side has three."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Is it a crossing with a bend, or a bare X? With a bend, as in 友, it is 水. A bare X, as in 文, is 大 (K)."
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "Two characters you know keep 弓 and 大. In 建 the stretched stroke is a wrapper. In 夜 a dot stands between the bend and the stroke that crosses it."
+      }
+    ],
+    "words": [
+      {
+        "text": "臺灣",
+        "gloss": "Taiwan"
+      },
+      {
+        "text": "沒有",
+        "gloss": "not have; there is not"
+      },
+      {
+        "text": "朋友",
+        "gloss": "friend"
+      },
+      {
+        "text": "最後",
+        "gloss": "in the end, last"
+      },
+      {
+        "text": "生活",
+        "gloss": "life, daily life"
+      },
+      {
+        "text": "可愛",
+        "gloss": "cute"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "灣",
+          "options": [
+            {
+              "code": "evfn",
+              "why": "The top gives zigzag and dots, the bow one key."
+            },
+            {
+              "code": "eyrn",
+              "why": "The top is read from the left. The thread stands there."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "酒",
+          "options": [
+            {
+              "code": "emcw",
+              "why": "The inner bar is held by the frame."
+            },
+            {
+              "code": "emcm",
+              "why": "A held bar is never the last key."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "後",
+          "options": [
+            {
+              "code": "hovie",
+              "why": "Thread, two keys. Foot, its last piece."
+            },
+            {
+              "code": "hovih",
+              "why": "The crossing comes after the slant."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "最",
+          "options": [
+            {
+              "code": "asje",
+              "why": "Sun, 耳 with two keys, the hand."
+            },
+            {
+              "code": "ase",
+              "why": "耳 has a second piece, a cross."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "compound",
+    "stage": "full",
+    "key": null,
+    "title": "Fixed pairs",
+    "lede": "You know the closed list of pairs, and which of them work only as heads.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "You already type four fixed pairs: the door 門, the ear 阝, the bird 隹 and the top of 幾. A fixed pair is never spelled out. Where a part gives only its last piece, the pair gives its second key."
+      },
+      {
+        "kind": "try",
+        "lead": "The ear on the left, the bird on the right.",
+        "chars": [
+          "除",
+          "誰"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "In 難 the bird is the body and gives both keys. In 歡 it ends the head and gives only 土 (G).",
+        "chars": [
+          "難",
+          "歡"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Another face of 廿 (T): the posts have grown feet."
+      },
+      {
+        "kind": "shapes",
+        "rows": [
+          {
+            "key": "t",
+            "from": "關",
+            "strokes": [
+              15,
+              16,
+              17,
+              18,
+              19
+            ],
+            "name": "posts with feet",
+            "hook": "The pair with little feet turned outward.",
+            "source": "official",
+            "chars": [
+              "關",
+              "聯"
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "A door with threads in it.",
+        "chars": [
+          "關"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "There are three more. The tiger's stripes on top of 虎 are 卜心."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "虎",
+          "處"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The other two are rare. 鬥, the fight, is 中弓, as in 鬧. The top of 贏 is 卜弓."
+      },
+      {
+        "kind": "prose",
+        "text": "The second group are pairs only when they are heads. 合 is 人口, 麻 is 戈金, 厭 is 一大, 羽 is 尸一."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "拿",
+          "麼",
+          "壓",
+          "習"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "拿",
+        "options": [
+          {
+            "code": "orq",
+            "why": "As a head 合 is a pair."
+          },
+          {
+            "code": "omrq",
+            "why": "Three keys in a head are too many."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "給",
+        "options": [
+          {
+            "code": "vfomr",
+            "why": "As a body 合 is spelled in full."
+          },
+          {
+            "code": "vfor",
+            "why": "The pair counts only for heads."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "Two more belong to this group: 气 is 人弓, as in 氣, and 辰 is 一女, as in 辱. As a body 辰 is spelled out."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "農"
+        ]
+      },
+      {
+        "kind": "details",
+        "title": "Two rare heads",
+        "blocks": [
+          {
+            "kind": "prose",
+            "text": "薛 as a head is 廿十, as in 孽. 厥 as a head is 一人. You may never need either."
+          }
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "喜歡",
+        "gloss": "to like"
+      },
+      {
+        "text": "什麼",
+        "gloss": "what"
+      },
+      {
+        "text": "機會",
+        "gloss": "chance"
+      },
+      {
+        "text": "好處",
+        "gloss": "benefit"
+      },
+      {
+        "text": "習慣",
+        "gloss": "habit; to be used to"
+      },
+      {
+        "text": "除了",
+        "gloss": "except for"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "處",
+          "options": [
+            {
+              "code": "yphen",
+              "why": "Stripes, slant, crossing, table."
+            },
+            {
+              "code": "ybhen",
+              "why": "The lid belongs to the pair 卜心."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "農",
+          "options": [
+            {
+              "code": "twmmv",
+              "why": "As a body 辰 is spelled."
+            },
+            {
+              "code": "twmv",
+              "why": "一女 is only for heads."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "麼",
+          "options": [
+            {
+              "code": "icvi",
+              "why": "麻 as a head is 戈金."
+            },
+            {
+              "code": "ijcvi",
+              "why": "That is 麻 as it is typed alone."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "機",
+          "options": [
+            {
+              "code": "dvii",
+              "why": "The pair, then the last piece."
+            },
+            {
+              "code": "dvhi",
+              "why": "The halberd is the second half of the pair."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "special-chars",
+    "stage": "full",
+    "key": null,
+    "title": "Threaded shapes",
+    "lede": "You type 東 and 陳, and you know which bar belongs to the tree.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "Think of a skewer. Sometimes a piece is pushed onto the middle of another one. Then the skewer goes first and the piece second."
+      },
+      {
+        "kind": "try",
+        "lead": "Tree, then the box on its trunk.",
+        "chars": [
+          "東"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The box of 東 has a bar inside. With the trunk through it, it is 田 (W), never 日 (A)."
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "東",
+        "options": [
+          {
+            "code": "dw",
+            "why": "The tree first, then the filled box."
+          },
+          {
+            "code": "da",
+            "why": "The trunk passes through the box and fills it."
+          },
+          {
+            "code": "wd",
+            "why": "That is 果. There the trunk does not come out on top."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "try",
+        "lead": "You know this one: a tree with two people.",
+        "chars": [
+          "來"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Which bar belongs to the tree? The longest. The other one makes a cross with the trunk. Below the tree's bar it follows the tree. Above it, it is higher and goes first."
+      },
+      {
+        "kind": "try",
+        "lead": "Compare the two bars.",
+        "chars": [
+          "末",
+          "未"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "末",
+        "options": [
+          {
+            "code": "dj",
+            "why": "The long bar is on top. The tree has it."
+          },
+          {
+            "code": "jd",
+            "why": "That is 未, with the short bar on top."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "The box of 束 has no bar inside. With the trunk through it, it is 中 (L)."
+      },
+      {
+        "kind": "try",
+        "lead": "東, 柬 and 束 inside longer characters.",
+        "chars": [
+          "陳",
+          "練",
+          "速"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Five shapes can be skewers: 木, 火, 戈, 大 and the 七 in 屯."
+      },
+      {
+        "kind": "try",
+        "lead": "A fire with two bars pushed onto it: 火手.",
+        "chars": [
+          "勝",
+          "拳"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "夾",
+          "純"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "The shape must really run through the piece. In 央 the shell only sits on the bar of 大. So nothing special happens."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "央"
+        ]
+      }
+    ],
+    "words": [
+      {
+        "text": "東西",
+        "gloss": "thing"
+      },
+      {
+        "text": "練習",
+        "gloss": "to practice"
+      },
+      {
+        "text": "速度",
+        "gloss": "speed"
+      },
+      {
+        "text": "未來",
+        "gloss": "future"
+      },
+      {
+        "text": "週末",
+        "gloss": "weekend"
+      },
+      {
+        "text": "陳先生",
+        "gloss": "Mr. Chen"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "未",
+          "options": [
+            {
+              "code": "jd",
+              "why": "The lower bar is longer and belongs to the tree."
+            },
+            {
+              "code": "dj",
+              "why": "That needs the long bar on top."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "速",
+          "options": [
+            {
+              "code": "ydl",
+              "why": "The trunk runs through the box: 中."
+            },
+            {
+              "code": "ydr",
+              "why": "A pierced box is not empty."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "夾",
+          "options": [
+            {
+              "code": "koo",
+              "why": "大 first, then the people under its arms."
+            },
+            {
+              "code": "ook",
+              "why": "The people are tucked into 大."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "陳",
+          "options": [
+            {
+              "code": "nldw",
+              "why": "Ear, tree, box."
+            },
+            {
+              "code": "nlwd",
+              "why": "The trunk comes out on top, so this is not 果."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "x",
+    "stage": "full",
+    "key": "x",
+    "title": "難 — the tangled shapes",
+    "lede": "You type 與, 身 and 謝, the last shapes on the board.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "A few shapes are so tangled that nobody wants to spell them. For the tangled part you press 難 (X)."
+      },
+      {
+        "kind": "prose",
+        "text": "First the broken box 臼. It is a slant and a tangle: 竹難."
+      },
+      {
+        "kind": "try",
+        "lead": "The broken box, and what stands around it.",
+        "chars": [
+          "兒",
+          "寫",
+          "舊"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Two hands that lift something together look much the same and are typed the same: 竹難."
+      },
+      {
+        "kind": "try",
+        "lead": "What do the hands hold?",
+        "chars": [
+          "與",
+          "興"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "興",
+        "options": [
+          {
+            "code": "hxbc",
+            "why": "The hands hold a shell."
+          },
+          {
+            "code": "hxyc",
+            "why": "That is 與, where they hold a ⺊."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "prose",
+        "text": "身 is a slant, a tangle and a long slant."
+      },
+      {
+        "kind": "try",
+        "lead": "In 謝 the middle of 身 drops out, and 難 with it.",
+        "chars": [
+          "身",
+          "謝"
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "齊 is a lid and a tangle. That is all."
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "齊",
+          "濟"
+        ]
+      },
+      {
+        "kind": "choose",
+        "ask": "reading",
+        "char": "謝",
+        "options": [
+          {
+            "code": "yrhhi",
+            "why": "First and last of 身, then the dot."
+          },
+          {
+            "code": "yrhxi",
+            "why": "The tangle is the middle piece."
+          }
+        ],
+        "answer": 0
+      },
+      {
+        "kind": "details",
+        "title": "More tangled shapes",
+        "blocks": [
+          {
+            "kind": "prose",
+            "text": "鹿 is 戈難心 and 慶 is 戈難水. 兼 is 廿難金, as in 賺. 龜 is 弓難山. 肅 is 中難."
+          },
+          {
+            "kind": "prose",
+            "text": "The right side of 姊 is 中難竹, that of 淵 is 中難中, and that of 繩 is 口難山."
+          },
+          {
+            "kind": "prose",
+            "text": "The list is short and closed. Any other character is spelled as usual."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "難 has a second use. When two characters share a code, the rarer one can also be typed with 難 in front. Choosing it from the candidates is quicker."
+      }
+    ],
+    "words": [
+      {
+        "text": "謝謝",
+        "gloss": "thank you"
+      },
+      {
+        "text": "高興",
+        "gloss": "glad"
+      },
+      {
+        "text": "身體",
+        "gloss": "body, health"
+      },
+      {
+        "text": "兒子",
+        "gloss": "son"
+      },
+      {
+        "text": "寫字",
+        "gloss": "to write"
+      },
+      {
+        "text": "經濟",
+        "gloss": "economy"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "兒",
+          "options": [
+            {
+              "code": "hxhu",
+              "why": "The broken box takes two keys, the legs two."
+            },
+            {
+              "code": "xhu",
+              "why": "The slant comes before the tangle."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "舊",
+          "options": [
+            {
+              "code": "togx",
+              "why": "The bird uses two of the three keys."
+            },
+            {
+              "code": "toghx",
+              "why": "Three keys are the most for a body."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "寫",
+          "options": [
+            {
+              "code": "jhxf",
+              "why": "Lid, slant, tangle, dots."
+            },
+            {
+              "code": "jxf",
+              "why": "The broken box is always 竹難."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "身",
+          "options": [
+            {
+              "code": "hxh",
+              "why": "Slant, tangle, long slant."
+            },
+            {
+              "code": "hbh",
+              "why": "The middle is no clean moon. Its floor runs out."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "taiwan",
+    "stage": "full",
+    "key": null,
+    "title": "Taiwan, typed",
+    "lede": "You type where you live, how you get there and what you eat.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "All keys are yours. Time to type the things you see every day in Taiwan."
+      },
+      {
+        "kind": "try",
+        "lead": "For the map.",
+        "chars": [
+          "南",
+          "雄",
+          "蓮",
+          "海"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "宜",
+          "蘭",
+          "潭"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Places",
+        "items": [
+          {
+            "text": "臺灣",
+            "gloss": "Taiwan"
+          },
+          {
+            "text": "臺北",
+            "gloss": "Taipei"
+          },
+          {
+            "text": "臺中",
+            "gloss": "Taichung"
+          },
+          {
+            "text": "臺南",
+            "gloss": "Tainan"
+          },
+          {
+            "text": "高雄",
+            "gloss": "Kaohsiung"
+          },
+          {
+            "text": "花蓮",
+            "gloss": "Hualien"
+          },
+          {
+            "text": "臺東",
+            "gloss": "Taitung"
+          },
+          {
+            "text": "新竹",
+            "gloss": "Hsinchu"
+          },
+          {
+            "text": "宜蘭",
+            "gloss": "Yilan"
+          },
+          {
+            "text": "日月潭",
+            "gloss": "Sun Moon Lake"
+          },
+          {
+            "text": "阿里山",
+            "gloss": "Alishan"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "For getting around.",
+        "chars": [
+          "捷",
+          "站",
+          "鐵",
+          "便"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "悠",
+          "遊",
+          "邊"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "On the way",
+        "items": [
+          {
+            "text": "捷運",
+            "gloss": "metro"
+          },
+          {
+            "text": "車站",
+            "gloss": "station"
+          },
+          {
+            "text": "高鐵",
+            "gloss": "high-speed rail"
+          },
+          {
+            "text": "公車",
+            "gloss": "bus"
+          },
+          {
+            "text": "機車",
+            "gloss": "scooter"
+          },
+          {
+            "text": "悠遊卡",
+            "gloss": "EasyCard"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "商",
+          "珍",
+          "珠"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "奶",
+          "茶",
+          "麵"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "For the table.",
+        "chars": [
+          "餐",
+          "碗",
+          "豆"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "籠",
+          "臭",
+          "腐"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Shops and food",
+        "items": [
+          {
+            "text": "便利商店",
+            "gloss": "convenience store"
+          },
+          {
+            "text": "夜市",
+            "gloss": "night market"
+          },
+          {
+            "text": "牛肉麵",
+            "gloss": "beef noodle soup"
+          },
+          {
+            "text": "小籠包",
+            "gloss": "soup dumplings"
+          },
+          {
+            "text": "臭豆腐",
+            "gloss": "stinky tofu"
+          },
+          {
+            "text": "珍珠奶茶",
+            "gloss": "bubble tea, milk tea with tapioca pearls"
+          },
+          {
+            "text": "豆花",
+            "gloss": "tofu pudding"
+          },
+          {
+            "text": "便當",
+            "gloss": "boxed lunch"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Sentences",
+        "items": [
+          {
+            "text": "我住在臺北。",
+            "gloss": "I live in Taipei."
+          },
+          {
+            "text": "捷運站在哪裡？",
+            "gloss": "Where is the metro station?"
+          },
+          {
+            "text": "一杯珍珠奶茶，謝謝。",
+            "gloss": "One bubble tea, please."
+          },
+          {
+            "text": "晚上去夜市吧！",
+            "gloss": "Let us go to the night market tonight!"
+          },
+          {
+            "text": "你去過花蓮嗎？",
+            "gloss": "Have you been to Hualien?"
+          },
+          {
+            "text": "便利商店就在對面。",
+            "gloss": "The convenience store is right across the street."
+          },
+          {
+            "text": "我想吃牛肉麵。",
+            "gloss": "I feel like beef noodle soup."
+          },
+          {
+            "text": "週末要不要去海邊？",
+            "gloss": "Do you want to go to the seaside this weekend?"
+          }
+        ]
+      },
+      {
+        "kind": "note",
+        "tone": "info",
+        "text": "台 is a different character from 臺, with a code of its own: 戈口 (IR)."
+      }
+    ],
+    "words": [
+      {
+        "text": "臺灣人",
+        "gloss": "Taiwanese person"
+      },
+      {
+        "text": "早餐店",
+        "gloss": "breakfast shop"
+      },
+      {
+        "text": "這一站是臺南。",
+        "gloss": "This stop is Tainan."
+      },
+      {
+        "text": "我要一碗麵。",
+        "gloss": "I would like a bowl of noodles."
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "海",
+          "options": [
+            {
+              "code": "eowy",
+              "why": "The lower dot is held by the frame. The lid sticks out."
+            },
+            {
+              "code": "eowi",
+              "why": "A held dot is never the last key."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "南",
+          "options": [
+            {
+              "code": "jbtj",
+              "why": "Cross, shell, dots on a bar, cross."
+            },
+            {
+              "code": "jbj",
+              "why": "The dots with their bar are a piece."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "捷",
+          "options": [
+            {
+              "code": "qjlo",
+              "why": "Hand, cross, brush, foot."
+            },
+            {
+              "code": "qlyo",
+              "why": "The post crosses a bar before it reaches the brush."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "便",
+          "options": [
+            {
+              "code": "omlk",
+              "why": "Bar, post, crossing."
+            },
+            {
+              "code": "omwk",
+              "why": "The bit of post comes before the box."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "any",
+    "stage": "full",
+    "key": null,
+    "title": "Any character",
+    "lede": "You type characters that nobody has explained to you.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "You have every key and every rule. Here they are once more, in the order in which you ask."
+      },
+      {
+        "kind": "prose",
+        "text": "One: does a wrapper run under the rest or reach around it? It is the head and goes first."
+      },
+      {
+        "kind": "prose",
+        "text": "Two: where is the cut? A gap from top to bottom comes first, then the highest level line. No cut? Type the first, second, third and last piece."
+      },
+      {
+        "kind": "prose",
+        "text": "Three: name the pieces. Higher goes first, outside before inside, and a loose dot at the upper right first of all."
+      },
+      {
+        "kind": "prose",
+        "text": "A fixed pair, a tangle or a tree with something pushed onto it is taken as it is. Otherwise the biggest shape wins, but cut only where pieces touch and keep a bend whole. A helper shape that stands alone is spelled out, like 八."
+      },
+      {
+        "kind": "prose",
+        "text": "Four: does the head have several pieces? It gives its first and its last."
+      },
+      {
+        "kind": "prose",
+        "text": "Five: can the body be split again? It gives one key and two, or two and one. If not, it gives its first, second and last piece."
+      },
+      {
+        "kind": "prose",
+        "text": "Six: did you drop pieces, and does the last one sit inside a shell? Then type the shell. Not if the part would be a key short."
+      },
+      {
+        "kind": "prose",
+        "text": "Now you. Decide on the code before you touch a key."
+      },
+      {
+        "kind": "try",
+        "lead": "One clear cut each.",
+        "chars": [
+          "紅",
+          "菜",
+          "箱",
+          "凍"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Wrappers and pairs.",
+        "chars": [
+          "遠",
+          "園",
+          "聞",
+          "院"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Something drops out.",
+        "chars": [
+          "慢",
+          "買",
+          "輛",
+          "嶼"
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "With the new characters",
+        "items": [
+          {
+            "text": "紅茶",
+            "gloss": "black tea"
+          },
+          {
+            "text": "冷凍",
+            "gloss": "frozen"
+          },
+          {
+            "text": "信箱",
+            "gloss": "mailbox"
+          },
+          {
+            "text": "新聞",
+            "gloss": "news"
+          },
+          {
+            "text": "法院",
+            "gloss": "court of law"
+          },
+          {
+            "text": "公園不遠，慢慢走。",
+            "gloss": "The park is not far, take your time."
+          },
+          {
+            "text": "我去買菜。",
+            "gloss": "I am going to buy groceries."
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Do the same with any sign, menu or label you see. If a code does not work, ask the questions again from the top."
+      }
+    ],
+    "words": [
+      {
+        "text": "蘭嶼",
+        "gloss": "Orchid Island"
+      },
+      {
+        "text": "一輛車",
+        "gloss": "one car"
+      },
+      {
+        "text": "太遠了",
+        "gloss": "too far"
+      },
+      {
+        "text": "慢慢來",
+        "gloss": "take your time"
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "遠",
+          "options": [
+            {
+              "code": "ygrv",
+              "why": "The road, then first, second and last: earth, mouth, foot."
+            },
+            {
+              "code": "grvy",
+              "why": "The road is a wrapper and goes first."
+            },
+            {
+              "code": "ygv",
+              "why": "The mouth is the second piece of the body and has room."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "買",
+          "options": [
+            {
+              "code": "wbuc",
+              "why": "The post in the flat frame is the last piece of the head."
+            },
+            {
+              "code": "wlbuc",
+              "why": "Frame and post for the head, then moon, cup and two strokes."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "ask": "reading",
+          "char": "輛",
+          "options": [
+            {
+              "code": "jjmlo",
+              "why": "The last person stands inside the shell."
+            },
+            {
+              "code": "jjmlb",
+              "why": "車 gives its two crosses. The shell is typed for the person it holds."
+            },
+            {
+              "code": "jwmlb",
+              "why": "The box is the middle of 車. A head shows its first piece and its last."
+            }
+          ],
+          "answer": 1
+        },
+        {
+          "ask": "reading",
+          "char": "嶼",
+          "options": [
+            {
+              "code": "uhxc",
+              "why": "The mountain, then the first, second and last piece of 與."
+            },
+            {
+              "code": "uhxyc",
+              "why": "A body has three keys. What the hands hold drops out."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  },
+  {
+    "slug": "novice",
+    "stage": "full",
+    "key": null,
+    "title": "The 300 commonest characters",
+    "lede": "You type the characters that make up two thirds of everyday text.",
+    "blocks": [
+      {
+        "kind": "prose",
+        "text": "These 300 characters cover about two thirds of what you will ever type. Most of them you know. Here are the last ones, a handful at a time."
+      },
+      {
+        "kind": "try",
+        "lead": "Pairs, strokes and hands.",
+        "chars": [
+          "並",
+          "頭",
+          "被"
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Read downward.",
+        "chars": [
+          "各",
+          "客",
+          "程",
+          "至"
+        ]
+      },
+      {
+        "kind": "line",
+        "items": [
+          {
+            "text": "程度",
+            "gloss": "level, degree"
+          },
+          {
+            "text": "各位",
+            "gloss": "everyone (formal)"
+          },
+          {
+            "text": "客人",
+            "gloss": "guest, customer"
+          },
+          {
+            "text": "石頭",
+            "gloss": "stone"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "言 is always the same head: 卜口.",
+        "chars": [
+          "認",
+          "識",
+          "許",
+          "計"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "設",
+          "讓",
+          "該"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "題",
+          "選",
+          "畫",
+          "擇"
+        ]
+      },
+      {
+        "kind": "line",
+        "items": [
+          {
+            "text": "認真",
+            "gloss": "serious, diligent"
+          },
+          {
+            "text": "也許",
+            "gloss": "maybe"
+          },
+          {
+            "text": "計畫",
+            "gloss": "plan"
+          },
+          {
+            "text": "問題",
+            "gloss": "question, problem"
+          },
+          {
+            "text": "應該",
+            "gloss": "should"
+          },
+          {
+            "text": "選擇",
+            "gloss": "choice; to choose"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Busy heads keep their two ends.",
+        "chars": [
+          "將",
+          "數",
+          "變"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "結",
+          "接",
+          "希",
+          "斯"
+        ]
+      },
+      {
+        "kind": "line",
+        "items": [
+          {
+            "text": "將來",
+            "gloss": "in the future"
+          },
+          {
+            "text": "變成",
+            "gloss": "to become"
+          },
+          {
+            "text": "結果",
+            "gloss": "result"
+          },
+          {
+            "text": "接受",
+            "gloss": "to accept"
+          },
+          {
+            "text": "希望",
+            "gloss": "to hope"
+          }
+        ]
+      },
+      {
+        "kind": "try",
+        "lead": "Money and numbers.",
+        "chars": [
+          "員",
+          "資",
+          "錢",
+          "萬"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "料",
+          "祝",
+          "樂",
+          "妳"
+        ]
+      },
+      {
+        "kind": "try",
+        "chars": [
+          "交",
+          "超",
+          "量",
+          "樣"
+        ]
+      },
+      {
+        "kind": "line",
+        "items": [
+          {
+            "text": "店員",
+            "gloss": "shop clerk"
+          },
+          {
+            "text": "資料",
+            "gloss": "data, documents"
+          },
+          {
+            "text": "一萬",
+            "gloss": "ten thousand"
+          },
+          {
+            "text": "快樂",
+            "gloss": "happy"
+          },
+          {
+            "text": "超人",
+            "gloss": "superhero"
+          },
+          {
+            "text": "交通",
+            "gloss": "traffic, transportation"
+          }
+        ]
+      },
+      {
+        "kind": "line",
+        "title": "Sentences",
+        "items": [
+          {
+            "text": "有問題嗎？",
+            "gloss": "Any questions?"
+          },
+          {
+            "text": "祝你生日快樂！",
+            "gloss": "Happy birthday!"
+          },
+          {
+            "text": "我應該早點回家。",
+            "gloss": "I should go home earlier."
+          },
+          {
+            "text": "你知道這個怎麼說嗎？",
+            "gloss": "Do you know how to say this?"
+          }
+        ]
+      },
+      {
+        "kind": "prose",
+        "text": "Now go for speed. Look at the character, not at the keys, and press Space without waiting. What still makes you stop is what you should type again."
+      }
+    ],
+    "words": [
+      {
+        "text": "認識",
+        "gloss": "to know (a person)"
+      },
+      {
+        "text": "數學",
+        "gloss": "mathematics"
+      },
+      {
+        "text": "變化",
+        "gloss": "change"
+      },
+      {
+        "text": "我希望你喜歡。",
+        "gloss": "I hope you like it."
+      }
+    ],
+    "quiz": {
+      "choose": [
+        {
+          "ask": "reading",
+          "char": "變",
+          "options": [
+            {
+              "code": "vfok",
+              "why": "Zigzag and dots, cap and crossing."
+            },
+            {
+              "code": "vfhe",
+              "why": "The foot starts with a cap."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "題",
+          "options": [
+            {
+              "code": "aombc",
+              "why": "Sun and person, bar, moon, strokes."
+            },
+            {
+              "code": "aymbc",
+              "why": "The last piece of 是 is the striding person."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "該",
+          "options": [
+            {
+              "code": "yryvo",
+              "why": "Lid, zigzag, last two strokes."
+            },
+            {
+              "code": "yryvh",
+              "why": "Two more strokes follow the slant."
+            }
+          ],
+          "answer": 0
+        },
+        {
+          "ask": "reading",
+          "char": "結",
+          "options": [
+            {
+              "code": "vfgr",
+              "why": "士 inside a character is earth."
+            },
+            {
+              "code": "vfjmr",
+              "why": "Only 士 standing alone is spelled 十一."
+            }
+          ],
+          "answer": 0
+        }
+      ]
+    }
+  }
+]

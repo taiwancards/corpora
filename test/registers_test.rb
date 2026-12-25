@@ -2,7 +2,6 @@
 
 require_relative "test_helper"
 require_relative "../lib/registers"
-require_relative "../lib/origin_filter"
 
 class RegistersTest < Minitest::Test
   TAIWANESE = "你有沒有搭過捷運去看那部影片啦？"

@@ -33,7 +33,7 @@ grab() {
 echo "==> Target: $ROOT"
 
 need LAW_CORPUS_URL
-if [ ! -f "$ROOT/law/FaLv.xml" ]; then
+if [ ! -f "$ROOT/law/FalV.xml" ]; then
   grab "$LAW_CORPUS_URL" "$ROOT/law/FaLv.zip"
   unzip -o -q "$ROOT/law/FaLv.zip" -d "$ROOT/law"
 fi
@@ -109,9 +109,6 @@ for part in "3/場所標示壓縮檔.zip" "3/業務標示壓縮檔.zip" "3/漢�
   grab "$NAER_TERMS_BASE_URL/$part" "$ROOT/naer/$(basename "$part")"
 done
 
-need MOI_NAMES_URL
-grab "$MOI_NAMES_URL" "$ROOT/moi/names.csv"
-
 need PTT_GOSSIP_CORPUS_URL
 grab "$PTT_GOSSIP_CORPUS_URL" "$ROOT/ptt/Gossiping-QA-Dataset-2_0.csv"
 
@@ -142,6 +139,6 @@ else
 fi
 
 echo "==> Done. Next, for the sources that need an API key or a crawl:"
-echo "    bundle exec ruby scripts/fetch_youtube.rb"
-echo "    bundle exec ruby scripts/fetch_vocus.rb"
-echo "    bundle exec ruby scripts/fetch_wikisource.rb"
+echo "    bundle exec ruby corpora/fetch_youtube.rb"
+echo "    bundle exec ruby corpora/fetch_vocus.rb"
+echo "    bundle exec ruby corpora/fetch_wikisource.rb"

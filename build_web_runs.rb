@@ -3,14 +3,13 @@
 
 require "zlib"
 
-require_relative "lib/corpus"
+require_relative "lib/segmenter"
 
 SOURCE = Pathname(Corpus.source(:WEB_CORPUS))
 HOST_CAP = Integer(Corpus.env.fetch("WEB_HOST_CAP", "4000"))
 MIN_RUN = Integer(Corpus.env.fetch("WEB_MIN_RUN", "2"))
 HOST = /"host":"([^"]*)"/
 TEXT = /"text":"((?:[^"\\]|\\.)*)"/
-HAN_RUN = /[\u{4E00}-\u{9FFF}\u{3400}-\u{4DBF}]+/
 
 abort("WEB_CORPUS does not point at a readable file") unless SOURCE.file?
 
@@ -39,7 +38,7 @@ target.open("w") do |out|
     next if text.nil?
 
     kept += 1
-    text.scan(HAN_RUN) do |run|
+    text.scan(Segmenter::HAN_RUN) do |run|
       next if run.length < MIN_RUN
 
       runs += 1

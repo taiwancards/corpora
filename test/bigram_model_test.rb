@@ -21,11 +21,11 @@ class BigramModelTest < Minitest::Test
     assert_in_delta(0.857, BigramModel.score(gold, guessed), 0.001)
   end
 
-  def test_completely_wrong_split_still_shares_the_final_boundary
-    assert_operator(BigramModel.score(%w[今天 天氣], %w[今 天天 氣]), :<, 1.0)
+  def test_a_wrong_split_still_shares_the_final_boundary
+    assert_in_delta(0.4, BigramModel.score(%w[今天 天氣], %w[今 天天 氣]))
   end
 
-  def test_viterbi_reconstructs_the_input
+  def test_viterbi_prefers_known_words
     words = Set.new(%w[今天 天氣 很好])
     model = BigramModel::Model.new(
       table: {},
@@ -34,8 +34,6 @@ class BigramModelTest < Minitest::Test
       unigram: Hash.new(0.01)
     )
 
-    pieces = BigramModel.viterbi("今天天氣很好", words, model, 4, 0.0)
-
-    assert_equal("今天天氣很好", pieces.join)
+    assert_equal(%w[今天 天氣 很好], BigramModel.viterbi("今天天氣很好", words, model, 4, 0.0))
   end
 end
