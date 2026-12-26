@@ -11,14 +11,17 @@ rows = Lexeme
   .where(lexeme_content_sources: {content_source_id: source.id})
   .joins("JOIN sentence_profiles ON sentence_profiles.lexeme_id = lexemes.id")
   .select(
-    "lexemes.text, lexemes.meanings, lexemes.tbcl_half, lexemes.tocfl_half, " \
-      "sentence_profiles.difficulty, sentence_profiles.han_length"
+    "lexemes.text",
+    "lexemes.meanings",
+    "#{SentenceProfile::LEVEL_SQL} AS level",
+    "sentence_profiles.difficulty",
+    "sentence_profiles.han_length"
   )
   .order("sentence_profiles.difficulty ASC")
 
 selection = []
 rows.each do |row|
-  level = [row.tbcl_half.to_i, row.tocfl_half.to_i].reject { |v| v.zero? || v >= 99 }.min
+  level = row.level
   next if level.nil?
   next unless row.han_length.to_i.between?(4, 24)
 
