@@ -19,7 +19,7 @@ module Tocfl
 
     def run(subjects)
       ordered = subjects.sort_by { |subject| [subject.placed.document.path, subject.placed.page] }
-      @neighbours = ordered.group_by { |subject| [subject.placed.document.path, subject.placed.page] }
+      @neighbors = ordered.group_by { |subject| [subject.placed.document.path, subject.placed.page] }
       ordered.flat_map { |subject| inspect(subject) + near(subject) } + coverage(ordered)
     end
 
@@ -29,7 +29,7 @@ module Tocfl
       placed = subject.placed
       ink = placed.document.fine(placed.page)
       x, y, w, h = placed.pixels
-      others = Array(@neighbours&.dig([placed.document.path, placed.page]))
+      others = Array(@neighbors&.dig([placed.document.path, placed.page]))
         .reject { |other| other.equal?(subject) }
         .map { |other| other.placed.pixels }
       words = placed.document.words(placed.page).map do |token|
@@ -78,9 +78,13 @@ module Tocfl
 
     def uncovered(document, page, rects, text: false)
       tokens = Rows.tokens(document.words(page))
-      masks = text ? [] : tokens.map { |token|
-        token.box.pad(token.text.match?(Text::LABEL_ONLY) || token.text.match?(Text::ANCHOR) ? 4 : 1.5)
-      }
+      masks = if text
+        []
+      else
+        tokens.map { |token|
+          token.box.pad(token.text.match?(Text::LABEL_ONLY) || token.text.match?(Text::ANCHOR) ? 4 : 1.5)
+        }
+      end
       box = document.page_box(page)
       hidden = masks + rects.map { |rect| rect.pad(1) }
       notices = tokens.select { |token| token.text.match?(NOTICE) }
@@ -100,7 +104,7 @@ module Tocfl
       edges = touching_edges(subject.placed)
       found << Finding.new(image: subject.image, reason: "ink on the #{edges.join(", ")} border") if edges.any?
       foreign(subject).each do |token|
-        found << Finding.new(image: subject.image, reason: "holds the neighbouring mark #{token.text}")
+        found << Finding.new(image: subject.image, reason: "holds the neighboring mark #{token.text}")
       end
 
       cut(subject).each do |token|
@@ -118,7 +122,7 @@ module Tocfl
       x, y, w, h = pixels
       level = Document::FAINT_LEVEL
       dark = -> (column, row) { ink.bytes.getbyte((row * ink.width) + column) < level }
-      crossing = lambda do |column, row, outer_column, outer_row|
+      crossing = -> (column, row, outer_column, outer_row) do
         dark.call(column, row) &&
           (-1..1).any? do |shift|
             if outer_row == row
@@ -194,7 +198,7 @@ module Tocfl
       right = placed.pixels[0] + w
       @markers.fetch(placed.document.path, []).select do |token|
         next false unless token.page == placed.page && token.text.match?(Text::ANCHOR)
-        next false if token == anchor || (token.y0 - anchor.y0).abs < 8 || subject.own.any? { |own| own == token }
+        next false if token == anchor || (token.y0 - anchor.y0).abs < 8 || subject.own.any?(token)
         next false if token.text.to_i == anchor.text.to_i
 
         middle = token.box.center_y * Cropper::SCALE

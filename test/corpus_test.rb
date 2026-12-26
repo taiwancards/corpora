@@ -47,7 +47,7 @@ class CorpusTest < Minitest::Test
 
   def test_data_and_corpora_roots_honour_the_environment
     Dir.mktmpdir do |dir|
-      previous = ENV["DATA_DIR"]
+      previous = ENV.fetch("DATA_DIR", nil)
       ENV["DATA_DIR"] = dir
 
       assert_equal(File.join(dir, "huayu", "x.json"), Corpus.data("huayu", "x.json").to_s)

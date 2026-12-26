@@ -11,8 +11,8 @@ require_relative "lib/corpus"
 REPO = Corpus.source(:COMMON_VOICE_DATASET_ID)
 LOCALE = "zh-TW"
 HOST = Corpus.source(:COMMON_VOICE_BASE_URL).chomp("/")
-BASE = "#{HOST}/datasets/#{REPO}/resolve/main"
-LISTING = "#{HOST}/api/datasets/#{REPO}/tree/main/audio/#{LOCALE}"
+BASE = "#{HOST}/datasets/#{REPO}/resolve/main".freeze
+LISTING = "#{HOST}/api/datasets/#{REPO}/tree/main/audio/#{LOCALE}".freeze
 BUCKETS = %w[train dev test other].freeze
 MAX_LEVEL = Integer(Corpus.env.fetch("MAX_LEVEL", "9"))
 

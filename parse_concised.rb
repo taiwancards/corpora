@@ -19,7 +19,7 @@ def clean(text) = Corpus.strip(text.to_s.gsub("_x000D_", "\n").tr("\r", "\n"))
 
 def tidy(text) = Corpus.strip(Corpus.strip(text).sub(LEAD_JUNK, "").gsub(ORPHAN_QUOTE, ""))
 
-def han_length(text) = text.unpack("U*").count { |code| code >= 0x4E00 && code <= 0x9FFF }
+def han_length(text) = text.unpack("U*").count { |code| code.between?(0x4E00, 0x9FFF) }
 
 def split_senses(gloss)
   clean(gloss).then { |text| text.empty? ? [] : text.split(SENSE_SPLIT) }.filter_map { |part|
@@ -95,7 +95,8 @@ sentences_total = collocations_total = dropped = 0
     definition, items = split_examples(raw, word.to_s)
     next if items.empty? && definition.end_with?("：", ":")
 
-    sentences, collocations = [], []
+    sentences = []
+    collocations = []
 
     items.map { |item| tidy(item) }.each do |item|
       next unless usable?(item)

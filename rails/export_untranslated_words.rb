@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "fileutils"
 
 lang = Language.find_by!(code: "zh-TW")

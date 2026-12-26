@@ -11,7 +11,7 @@ NUM_RUN = /[#{NUMERALS}]+/
 LIANGCI = /量詞|計算[^。]{0,30}的單位/
 POS_TAG = /\[(名|動|形|副|代|助|介|連|歎|嘆|擬|量|綴)\]/
 EXAMPLE = /\[例\]([^⏎\n]*)/
-COUNTER_PREFIX = (NUMERALS + "大小多幾整").chars.to_set
+COUNTER_PREFIX = "#{NUMERALS}大小多幾整".chars.to_set
 BOUNDARY = "的了是在和與或就都也而但卻很沒不會要能可又還請將被把給對從跟為以之"
   .chars
   .to_set
@@ -302,7 +302,7 @@ def tocfl_forms(row)
     end
   end
 
-  row["Traditional"].to_s.split(/[\/／]/).filter_map { |form| Corpus.strip(form).presence }
+  row["Traditional"].to_s.split(%r{[/／]}).filter_map { |form| Corpus.strip(form).presence }
 end
 
 def parts_of_speech
@@ -390,7 +390,7 @@ def corpus_pairs(classifiers, words, noun_test)
   usage = Hash.new(0)
   sentences = 0
 
-  longest = lambda do |chars, start|
+  longest = -> (chars, start) do
     [MAX_WORD, chars.length - start].min.downto(1) do |length|
       token = chars[start, length].join
       return token if words.include?(token)
@@ -426,9 +426,7 @@ def corpus_pairs(classifiers, words, noun_test)
             loose[[classifier, noun]] += 1
             stop = after + size + noun.length
             tail = stop < chars.length ? chars[stop] : ""
-            if tail.empty? || !HAN_RANGE.cover?(tail) || BOUNDARY.include?(tail)
-              counts[[classifier, noun]] += 1
-            end
+            counts[[classifier, noun]] += 1 if tail.empty? || !HAN_RANGE.cover?(tail) || BOUNDARY.include?(tail)
           end
 
           break
@@ -444,11 +442,11 @@ tocfl, moe_pos = parts_of_speech
 tocfl_nouns = tocfl.filter_map { |word, pos| word if pos.to_s.split("/").include?("N") }.to_set
 moe_nouns = moe_pos.filter_map { |word, tags| word if tags.include?("名") }.to_set
 
-curated_nouns = CURATED.map(&:last).to_set
+curated_nouns = CURATED.to_set(&:last)
 
-noun_test = lambda do |word|
+noun_test = -> (word) do
   return true if curated_nouns.include?(word)
-  return false if NOT_A_NOUN.include?(word) || word.match?(/\A#{NUM_RUN}\z/)
+  return false if NOT_A_NOUN.include?(word) || word.match?(/\A#{NUM_RUN}\z/o)
   return tocfl_nouns.include?(word) if word.length == 1
 
   tocfl_nouns.include?(word) || moe_nouns.include?(word)
@@ -509,7 +507,7 @@ kept = ours.sort.to_h do |classifier, category|
   allowed = NOUN_CATEGORIES.include?(category)
   chosen = pairs.fetch(classifier, []).select { |row|
     !EXCLUDE.include?([classifier, row["noun"]]) &&
-      ((%w[moe cedict curated] & row["sources"]).any? || (allowed && row["count"] >= MIN_CORPUS))
+      (%w[moe cedict curated].intersect?(row["sources"]) || (allowed && row["count"] >= MIN_CORPUS))
   }
   [classifier, {"usage" => usage.fetch(classifier, 0), "nouns" => chosen}]
 end

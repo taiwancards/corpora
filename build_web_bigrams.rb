@@ -132,10 +132,10 @@ def bigram_shard(runs, groups)
   bigrams
 end
 
-def count_bigrams(runs, groups, &splitter)
+def count_bigrams(runs, groups, &)
   merged = Hash.new { |memo, key| memo[key] = Hash.new(0) }
   partials = Forked.map(groups.length) do |shard|
-    bigram_shard(runs, groups.values_at(*shard), &splitter)
+    bigram_shard(runs, groups.values_at(*shard), &)
   end
 
   partials.each do |partial|

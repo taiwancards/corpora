@@ -341,7 +341,7 @@ module CangjieCourse
       @lessons.each_with_index do |lesson, position|
         drawn(lesson, tasks[position]).each do |row|
           total = @outlines[row["from"]]&.size.to_i
-          bad = row["strokes"].to_a.reject { |stroke| stroke.between?(1, total) }
+          bad = row["strokes"].to_a.grep_v(1..total)
           if bad.any? || row["strokes"].to_a.empty?
             @problems << "#{lesson["slug"]}: #{row["from"]} strokes #{row["strokes"].inspect} of #{total}"
           end
@@ -446,9 +446,7 @@ stale = build.texts.stale.transform_values(&:size)
 puts(
   "#{payload["lessons"].size} lessons, #{payload["chars"].count { |_, row| row["parts"] }} explained characters, #{build.texts.used.size} texts, missing #{missing}, stale #{stale}"
 )
-if ENV["CANGJIE_TEXTS"]
-  File.write(ENV["CANGJIE_TEXTS"], "#{JSON.pretty_generate(build.texts.used.keys)}\n")
-end
+File.write(ENV["CANGJIE_TEXTS"], "#{JSON.pretty_generate(build.texts.used.keys)}\n") if ENV["CANGJIE_TEXTS"]
 
 build.problems << "texts missing: #{missing}" if missing.values.any?(&:positive?) && !PARTIAL
 if build.problems.any?

@@ -33,7 +33,7 @@ class PythonRandomTest < Minitest::Test
     rng = Corpus::PythonRandom.new(99)
     drawn = Array.new(200) { rng.randrange(7) }
 
-    assert_equal([], drawn.reject { |value| (0...7).cover?(value) })
+    assert_equal([], drawn.grep_v(0...7))
   end
 
   def test_the_same_seed_replays_the_same_stream

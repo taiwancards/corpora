@@ -16,7 +16,7 @@ def source_meta
 
     meta[row["slug"]] = {
       "register" => register,
-      "free" => !!row["license_commercial"] && !!row["license_derivatives"]
+      "free" => row.values_at("license_commercial", "license_derivatives").all?
     }
   end
 
@@ -42,13 +42,13 @@ def count_source(path, words, model)
   {"sentences" => rows.length, "chars" => chars, "tokens" => tokens, "types" => types}
 end
 
-def group(rows, &predicate)
+def group(rows, &)
   out = Hash.new { |memo, key|
     memo[key] = {"sentences" => 0, "chars" => 0, "tokens" => 0, "types" => Set.new, "sources" => 0}
   }
 
   rows.each do |slug, data|
-    next unless predicate.call(slug)
+    next unless yield(slug)
 
     bucket = out[data["meta"]["register"]]
     bucket["sentences"] += data["counts"]["sentences"]
@@ -65,7 +65,7 @@ def render(title, grouped)
   puts("")
   puts("### #{title}")
   puts("")
-  puts(format("%-17s %9s %12s %12s %12s %12s", "register", "corpora", "sentences", "characters", "tokens", "distinct"))
+  puts("register            corpora    sentences   characters       tokens     distinct")
 
   totals = {"sentences" => 0, "chars" => 0, "tokens" => 0, "sources" => 0}
   all_types = Set.new

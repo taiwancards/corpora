@@ -1,0 +1,115 @@
+plugins:
+- rubocop-performance
+- rubocop-rake
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 4.0
+  SuggestExtensions: false
+Layout/LineLength:
+  Max: 120
+  AllowHeredoc: true
+  AllowURI: true
+  AllowedPatterns:
+  - '^\s*(?:reason: |"\w+" => |\[)?"'
+  - "^\\s*[A-Z_]+ = /"
+Layout/SpaceInsideHashLiteralBraces:
+  EnforcedStyle: no_space
+Layout/SpaceAroundOperators:
+  EnforcedStyleForExponentOperator: space
+Layout/SpaceInLambdaLiteral:
+  EnforcedStyle: require_space
+Layout/MultilineMethodCallIndentation:
+  EnforcedStyle: indented
+Layout/MultilineOperationIndentation:
+  EnforcedStyle: indented
+Layout/LineEndStringConcatenationIndentation:
+  EnforcedStyle: indented
+Layout/EndAlignment:
+  EnforcedStyleAlignWith: variable
+Layout/CaseIndentation:
+  EnforcedStyle: end
+Layout/FirstHashElementIndentation:
+  EnforcedStyle: consistent
+Layout/FirstArrayElementIndentation:
+  EnforcedStyle: consistent
+Lint/HeredocMethodCallPosition:
+  Enabled: false
+Style/StringLiterals:
+  EnforcedStyle: double_quotes
+Style/QuotedSymbols:
+  EnforcedStyle: double_quotes
+Style/StringLiteralsInInterpolation:
+  EnforcedStyle: double_quotes
+Style/Documentation:
+  Enabled: false
+Style/MethodCallWithArgsParentheses:
+  Enabled: false
+Style/Lambda:
+  EnforcedStyle: literal
+Style/BlockDelimiters:
+  Enabled: false
+Style/FormatStringToken:
+  Enabled: false
+Style/AsciiComments:
+  Enabled: false
+Style/ClassAndModuleChildren:
+  Enabled: true
+Style/DisableCopsWithinSourceCodeDirective:
+  Enabled: true
+Style/ExplicitBlockArgument:
+  Enabled: false
+Style/Send:
+  Enabled: false
+Style/DateTime:
+  Enabled: true
+Style/UnlessLogicalOperators:
+  Enabled: true
+Metrics:
+  Enabled: false
+Metrics/ParameterLists:
+  Enabled: true
+  Max: 6
+  CountKeywordArgs: false
+  Exclude:
+  - lib/tocfl/cropper.rb
+Metrics/BlockNesting:
+  Enabled: true
+  Max: 4
+Performance/RedundantStringChars:
+  Enabled: false
+Naming/MethodParameterName:
+  Enabled: false
+Naming/PredicateMethod:
+  Enabled: false
+Rake/MethodDefinitionInTask:
+  Enabled: false
+Lint/DuplicateBranch:
+  IgnoreLiteralBranches: true
+Style/MultilineBlockChain:
+  Enabled: false
+Style/SafeNavigationChainLength:
+  Max: 3
+Performance/CollectionLiteralInLoop:
+  Enabled: false
+Style/MixinUsage:
+  Enabled: false
+Style/OneClassPerFile:
+  Exclude:
+  - lib/corpus.rb
+  - test/**/*
+Security/MarshalLoad:
+  Exclude:
+  - lib/corpus.rb
+Naming/VariableNumber:
+  CheckSymbols: false
+Naming/MemoizedInstanceVariableName:
+  Exclude:
+  - lib/bigram_model.rb
+  - retranscribe_names.rb
+Style/HashSlice:
+  Enabled: false
+Style/CombinableLoops:
+  Exclude:
+  - retranscribe_names.rb
+Style/DoubleNegation:
+  Enabled: false

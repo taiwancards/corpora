@@ -32,14 +32,14 @@ def kneser_ney(bigrams, history, preceders, minimum)
   [discount, table, weights, continuation]
 end
 
-def bigram_shard(runs, &splitter)
+def bigram_shard(runs, &)
   bigrams = Hash.new(0)
   history = Hash.new(0)
   preceders = {}
   total = 0
 
   runs.each do |run|
-    pieces = splitter.call(run)
+    pieces = yield(run)
     next if pieces.empty?
 
     previous = BigramModel::START
@@ -57,14 +57,14 @@ def bigram_shard(runs, &splitter)
   [bigrams, history, preceders, total]
 end
 
-def count_bigrams(runs, &splitter)
+def count_bigrams(runs, &)
   bigrams = Hash.new(0)
   history = Hash.new(0)
   preceders = Hash.new { |memo, key| memo[key] = Set.new }
   total = 0
 
   partials = Forked.map(runs.length) do |shard|
-    bigram_shard(runs.values_at(*shard), &splitter)
+    bigram_shard(runs.values_at(*shard), &)
   end
 
   partials.each do |shard_bigrams, shard_history, shard_preceders, shard_total|

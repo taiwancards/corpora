@@ -33,7 +33,7 @@ module Http
     raise "429 still failing after #{retries} attempts"
   end
 
-  def json(url, headers: {}, **options) = JSON.parse(get(url, headers: headers, **options))
+  def json(url, headers: {}, **) = JSON.parse(get(url, headers: headers, **))
 
   def query(base, params)
     uri = URI(base)

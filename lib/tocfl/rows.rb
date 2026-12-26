@@ -5,7 +5,7 @@ require_relative "text"
 
 module Tocfl
   module Rows
-    PAGE_NUMBER = /\A[-–—\s]*(?:第\s*)?\d{1,3}\s*(?:頁)?[-–—\s]*\z|\A\d{1,3}\s*\/\s*\d{1,3}\z/
+    PAGE_NUMBER = %r{\A[-–—\s]*(?:第\s*)?\d{1,3}\s*(?:頁)?[-–—\s]*\z|\A\d{1,3}\s*/\s*\d{1,3}\z}
 
     module_function
 
@@ -62,7 +62,7 @@ module Tocfl
             tokens[index].text.match?(/\A\d{1,3}\z/) &&
             tokens[index + 1]&.text&.match?(/\A[.．]/) &&
             tokens[index + 1].x0 -
-            tokens[index].x1 < 3
+                tokens[index].x1 < 3
           following = tokens[index + 1]
           joined = [
             Word.new(

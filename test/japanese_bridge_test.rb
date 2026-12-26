@@ -67,12 +67,12 @@ class JapaneseBridgeTest < Minitest::Test
   end
 
   def test_forms_resolve_each_relation
-    assert_equal(["学", "same"], forms.counterpart("学"))
-    assert_equal(["裡", "same"], forms.counterpart("裡"))
-    assert_equal(["学", "differs"], forms.counterpart("學"))
-    assert_equal(["戦", "differs"], forms.counterpart("戰"))
-    assert_equal(["説", "differs"], forms.counterpart("說"))
-    assert_equal(["衆", "differs"], forms.counterpart("眾"))
+    assert_equal(%w[学 same], forms.counterpart("学"))
+    assert_equal(%w[裡 same], forms.counterpart("裡"))
+    assert_equal(%w[学 differs], forms.counterpart("學"))
+    assert_equal(%w[戦 differs], forms.counterpart("戰"))
+    assert_equal(%w[説 differs], forms.counterpart("說"))
+    assert_equal(%w[衆 differs], forms.counterpart("眾"))
     assert_equal([nil, "unused"], forms.counterpart("她"))
     assert_equal([nil, "unused"], forms.counterpart("們"))
   end

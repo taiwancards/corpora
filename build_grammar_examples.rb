@@ -6,9 +6,9 @@ root = File.expand_path("..", __dir__)
 attestation = JSON.parse(File.read(File.join(root, "data/huayu/tocfl_grammar_attestation.json")))
 points = attestation["points"].select { |p| p["markers"].is_a?(Array) || p["markers"] == "A-not-A" }
 
-matcher = lambda do |text, markers|
+matcher = -> (text, markers) do
   if markers == "A-not-A"
-    !!text.match(/([一-鿿])不\1/)
+    text.match?(/([一-鿿])不\1/)
   else
     pos = 0
     markers.all? do |part|

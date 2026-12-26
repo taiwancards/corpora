@@ -8,7 +8,7 @@ require_relative "text"
 
 module Tocfl
   class Marks
-    PATH = /<path([^>]*?)\/>/m
+    PATH = %r{<path([^>]*?)/>}m
     NUMBER = /-?\d+(?:\.\d+)?(?:e-?\d+)?/
 
     def initialize(document)
@@ -69,6 +69,7 @@ module Tocfl
     end
 
     CONTEXT = 4
+    private_constant :CONTEXT
 
     def characters(token)
       chars = token.text.chars
@@ -97,14 +98,14 @@ module Tocfl
     end
 
     GLYPH_SHARE = 0.5
+    private_constant :GLYPH_SHARE
     MARK_SHARE = 0.1
+    private_constant :MARK_SHARE
 
     def shapes(page)
       @pages[page] ||= begin
         file = File.join(@document.cache_dir, "p#{page}-marks.json")
-        unless File.exist?(file)
-          File.write(file, JSON.generate(parse(svg(page))))
-        end
+        File.write(file, JSON.generate(parse(svg(page)))) unless File.exist?(file)
 
         JSON.parse(File.read(file), symbolize_names: true)
       end

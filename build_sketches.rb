@@ -39,7 +39,11 @@ def measure_words
   return Set.new unless path.exist?
 
   payload = Corpus.read_json(path)
-  entries = payload.is_a?(Hash) ? payload.keys : payload.map { |row| row.is_a?(Hash) ? row["text"] : row }
+  entries = if payload.is_a?(Hash)
+    payload.keys
+  else
+    payload.map { |row| row.is_a?(Hash) ? row["text"] : row }
+  end
   entries.compact.to_set
 end
 

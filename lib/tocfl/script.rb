@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "set"
-
 require_relative "document"
 require_relative "rows"
 require_relative "text"
@@ -46,9 +44,7 @@ module Tocfl
 
         started = true
         match = line.match(NUMBER) || line.match(BARE_NUMBER)
-        if match && !line.match(NUMBER) && !(seen.empty? ? match[1].to_i == 1 : match[1].to_i == seen.max + 1)
-          match = nil
-        end
+        match = nil if match && !line.match(NUMBER) && match[1].to_i != (seen.empty? ? 1 : seen.max + 1)
 
         if match && match[1].to_i.positive? && !seen.include?(match[1].to_i)
           number = match[1].to_i
@@ -59,7 +55,7 @@ module Tocfl
           if last &&
               last.first == :cluster &&
               last[1].last[:number] == number -
-              1 &&
+                  1 &&
               !last[1].last[:bare] &&
               !entry[:bare]
             last[1] << entry
@@ -97,7 +93,7 @@ module Tocfl
       previous = nil
       pending = []
       part = 0
-      flush = lambda do
+      flush = -> do
         previous[:lines].concat(pending) if previous && previous[:preview]
         pending = []
       end
@@ -116,12 +112,12 @@ module Tocfl
             boundary = texts.index { |text| intro_line?(text) && !text.match?(/\A現在請聽/) }
             if boundary
               boundary -= 1 while boundary.positive? &&
-                !speaker_line?(texts[boundary - 1]) &&
-                !texts[boundary - 1].match?(NUMBER) &&
-                !texts[boundary - 1].match?(/[。！？」』：…]\z/)
+                  !speaker_line?(texts[boundary - 1]) &&
+                  !texts[boundary - 1].match?(NUMBER) &&
+                  !texts[boundary - 1].match?(/[。！？」』：…]\z/)
               boundary -= 1 while boundary > 1 &&
-                narrative?(texts[boundary - 1]) &&
-                (speaker_line?(texts[boundary - 2]) || texts[boundary - 2].match?(NUMBER))
+                  narrative?(texts[boundary - 1]) &&
+                  (speaker_line?(texts[boundary - 2]) || texts[boundary - 2].match?(NUMBER))
               previous[:lines].concat(pending[0...boundary])
               pending = pending[boundary..]
             else
@@ -135,7 +131,7 @@ module Tocfl
           texts = lead.map(&:first)
           introduced = texts.any? { |text| intro_line?(text) }
           entries = payload
-          slices = entries.size > 1 && !introduced ? entries.map { |entry| [entry] } : [entries]
+          slices = entries.size > 1 && !introduced ? entries.zip : [entries]
           slices.each_with_index do |slice, index|
             group = {
               part: [part, 1].max,
@@ -199,13 +195,13 @@ module Tocfl
         placed.each_with_index.map do |row, index|
           text = row_text(row)
           above = index.positive? ? placed[index - 1] : nil
-          labelled = labelled?(text)
-          if above && !labelled && paragraph_start?(above, row, left, in_turn)
+          labeled = labeled?(text)
+          if above && !labeled && paragraph_start?(above, row, left, in_turn)
             starts << text
             in_turn = false
           end
 
-          in_turn = true if labelled
+          in_turn = true if labeled
           ended << text if row.x1 < widest - SHORT
           [text, ocr]
         end
@@ -220,10 +216,10 @@ module Tocfl
       row.x0 > left + INDENT && !in_turn
     end
 
-    def labelled?(text) = speaker_line?(text) || text.match?(NUMBER) || text.match?(/\A\d{1,3}\s+[男女提問Q]/)
+    def labeled?(text) = speaker_line?(text) || text.match?(NUMBER) || text.match?(/\A\d{1,3}\s+[男女提問Q]/)
 
     def place_labels(rows)
-      rows.each_with_index.each_with_object([]) do |(row, index), out|
+      rows.each_with_index.with_object([]) do |(row, index), out|
         upper = out.last
         lower = rows[index + 1]
         lone = row.compact_text.match?(/\A[男女]\d?\z/)
@@ -252,9 +248,7 @@ module Tocfl
     def wrapped?(previous, line)
       return true if previous.match?(/[，、]\z/) && !speaker_line?(line) && !line.match?(NUMBER) && !line.match?(PART)
 
-      if previous.match?(/[。！？?!」』：:；…）)]\z/) || previous.match?(PART) || previous.match?(TITLE)
-        return false
-      end
+      return false if previous.match?(/[。！？?!」』：:；…）)]\z/) || previous.match?(PART) || previous.match?(TITLE)
 
       return false if previous.match?(/\A\d{1,3}\s*[.．、]?\z/) || previous.match?(/\A\([A-F]\)/)
       return false if line.match?(PART) || line.match?(NUMBER) || line.match?(/\A\([A-F]\)/)
@@ -298,8 +292,8 @@ module Tocfl
 
     def continuation?(line, previous)
       if line.match?(
-          /\A(\d{1,3}\s*[.．]|[ⅠⅡⅢⅣⅤ]|\([A-F]\)|[（(]?[男女]\s?\d?[)）]?[：　]|Q[：　]|提問[：　]|問[：　]|[A-Z]：)/
-        )
+        /\A(\d{1,3}\s*[.．]|[ⅠⅡⅢⅣⅤ]|\([A-F]\)|[（(]?[男女]\s?\d?[)）]?[：　]|Q[：　]|提問[：　]|問[：　]|[A-Z]：)/
+      )
         return false
       end
 

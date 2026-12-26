@@ -115,10 +115,10 @@ def call(path, params)
 
   4.times do |attempt|
     return Http.json(url, retries: 1)
-  rescue Net::HTTPClientException => error
-    body = error.response.body.to_s
-    raise "YouTube quota exhausted" if error.response.code == "403" && body.downcase.include?("quota")
-    return nil if %w[403 404].include?(error.response.code)
+  rescue Net::HTTPClientException => e
+    body = e.response.body.to_s
+    raise "YouTube quota exhausted" if e.response.code == "403" && body.downcase.include?("quota")
+    return nil if %w[403 404].include?(e.response.code)
 
     sleep(3 * (attempt + 1))
   rescue StandardError
@@ -187,7 +187,7 @@ cap = Integer(ENV.fetch("YOUTUBE_CAP", "200000"))
 path = Sentences.out_dir.join("youtube_comments.json")
 previous = path.exist? ? Corpus.read_json(path) : []
 
-queries = {"taiwan" => QUERIES_TAIWAN, "heritage" => QUERIES_HERITAGE}.fetch(ENV["YOUTUBE_TOPIC"], QUERIES)
+queries = {"taiwan" => QUERIES_TAIWAN, "heritage" => QUERIES_HERITAGE}.fetch(ENV.fetch("YOUTUBE_TOPIC", nil), QUERIES)
 ids = video_ids(queries)
 Corpus.say("videos total: #{ids.length}")
 

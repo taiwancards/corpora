@@ -17,7 +17,7 @@ limit = Segmenter.max_word(words)
 unigram = BigramModel.unigram_model(limit)
 model = BigramModel.load
 
-random = Corpus::PythonRandom.new(20260725)
+random = Corpus::PythonRandom.new(20_260_725)
 picked = []
 seen = Set.new
 stats = Hash.new { |memo, key| memo[key] = [0, 0, 0] }

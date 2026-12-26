@@ -9,7 +9,7 @@ lessons = JSON.parse(File.read(path))
 han = /\p{Han}/
 run = /\p{Han}(?:[\p{Han}，、：；]*\p{Han})?/
 
-runs_in = lambda do |lesson|
+runs_in = -> (lesson) do
   sources = [lesson["pattern"], lesson["head"]] +
     %w[en ru vi de ind].flat_map { |locale| lesson[locale]&.values_at("title", "body", "tip") || [] }
   sources.compact.flat_map { |text| text.scan(run) }.map { |text| text.gsub(/\P{Han}/, "") }.reject(&:empty?).uniq
@@ -19,7 +19,7 @@ wanted = lessons.flat_map { |lesson| runs_in.call(lesson) }.uniq
 
 chunks = wanted
   .flat_map do |piece|
-    (1..piece.length).flat_map { |length| (0..piece.length - length).map { |start| piece[start, length] } }
+    (1..piece.length).flat_map { |length| (0..(piece.length - length)).map { |start| piece[start, length] } }
   end
   .uniq
 
@@ -38,19 +38,19 @@ preferred = {
   "的" => ["˙ㄉㄜ", "de"],
   "了" => ["˙ㄌㄜ", "le"],
   "個" => ["˙ㄍㄜ", "ge"],
-  "誰" => ["ㄕㄟˊ", "shéi"],
-  "和" => ["ㄏㄢˋ", "hàn"],
+  "誰" => %w[ㄕㄟˊ shéi],
+  "和" => %w[ㄏㄢˋ hàn],
   "著" => ["˙ㄓㄜ", "zhe"],
   "啦" => ["˙ㄌㄚ", "la"],
   "喔" => ["˙ㄛ", "o"],
   "咧" => ["˙ㄌㄧㄝ", "lie"],
-  "累" => ["ㄌㄟˋ", "lèi"],
-  "給" => ["ㄍㄟˇ", "gěi"],
-  "與" => ["ㄩˇ", "yǔ"],
-  "幾" => ["ㄐㄧˇ", "jǐ"],
-  "喝" => ["ㄏㄜ", "hē"],
-  "更" => ["ㄍㄥˋ", "gèng"],
-  "差" => ["ㄔㄚ", "chā"],
+  "累" => %w[ㄌㄟˋ lèi],
+  "給" => %w[ㄍㄟˇ gěi],
+  "與" => %w[ㄩˇ yǔ],
+  "幾" => %w[ㄐㄧˇ jǐ],
+  "喝" => %w[ㄏㄜ hē],
+  "更" => %w[ㄍㄥˋ gèng],
+  "差" => %w[ㄔㄚ chā],
   "幹嘛" => ["ㄍㄢˋ ㄇㄚˊ", "gàn má"]
 }
 
@@ -59,12 +59,12 @@ spoken = lessons
   .select { |example| example["zhuyin"] }
   .to_h { |example| [example["zh"].gsub(/\P{Han}/, ""), example.slice("zhuyin", "pinyin")] }
 
-reading_of = lambda do |lexeme, key|
+reading_of = -> (lexeme, key) do
   set = lexeme.reading_set.first || {}
   set[key].to_s.split(/[[:space:]]+/).reject(&:empty?)
 end
 
-segment = lambda do |piece|
+segment = -> (piece) do
   parts = []
   index = 0
   while index < piece.length
@@ -77,7 +77,7 @@ segment = lambda do |piece|
   parts
 end
 
-reading = lambda do |text|
+reading = -> (text) do
   zhuyin = []
   pinyin = []
   text.scan(/\p{Han}+/).each do |piece|

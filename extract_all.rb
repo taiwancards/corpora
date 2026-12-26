@@ -30,7 +30,7 @@ TAIWAN = /臺灣|台灣|臺北|台北|高雄|臺中|台中|臺南|台南|新北|
 CHINA = /北京|上海|廣州|深圳|重慶|成都|武漢|西安|杭州|南京|天津|香港|澳門|廣東|福建|浙江|江蘇|山東|河南|四川|湖南|湖北|遼寧/
 CHINA_QUOTES = /[“”]/
 
-def han_length(text) = text.unpack("U*").count { |code| code >= 0x4E00 && code <= 0x9FFF }
+def han_length(text) = text.unpack("U*").count { |code| code.between?(0x4E00, 0x9FFF) }
 
 def usable?(text, min_han: 6, max_han: 60, min_ratio: 0.65)
   han = han_length(text)
@@ -58,8 +58,8 @@ def clean_wikitext(text)
   text.gsub(LINK, "\\1").gsub(EXTLINK, "\\1").gsub(TAG, "").gsub(MARKUP, "")
 end
 
-def scan_parallel(lines, &block)
-  Corpus.each_slice_parallel(lines) { |slice| slice.flat_map(&block) }.flatten(1)
+def scan_parallel(lines, &)
+  Corpus.each_slice_parallel(lines) { |slice| slice.flat_map(&) }.flatten(1)
 end
 
 def extract_law
@@ -67,7 +67,7 @@ def extract_law
   return Corpus.say("law: no file, skipped") unless path.exist?
 
   document = REXML::Document.new(path.read)
-  texts = REXML::XPath.match(document, "//條文內容").filter_map { |node| node.text }
+  texts = REXML::XPath.match(document, "//條文內容").filter_map(&:text)
 
   write(
     "moj_law",

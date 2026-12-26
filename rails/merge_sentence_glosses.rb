@@ -4,7 +4,7 @@
 require "json"
 
 language = Language.find_by!(code: "zh-TW")
-paths = Dir[Rails.root.join("tmp/translate/sent-out-*.jsonl")].sort
+paths = Dir[Rails.root.join("tmp/translate/sent-out-*.jsonl")]
 rows = paths.flat_map { |path| File.readlines(path).filter_map { |line| JSON.parse(line) if line.strip.present? } }
 
 known = language.lexemes.where(kind: :sentence, text: rows.map { |row| row["text"] }).pluck(:text).to_set

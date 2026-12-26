@@ -3,7 +3,6 @@
 require "fileutils"
 require "json"
 require "open3"
-require "set"
 
 require_relative "lib/tocfl/audio"
 require_relative "lib/tocfl/bundle"
@@ -30,7 +29,7 @@ end
 explanations_file = File.join(root, "data/tocfl_official/explanations.json")
 explanations = File.exist?(explanations_file) ? JSON.parse(File.read(explanations_file)) : {}
 
-text_of = lambda do |file|
+text_of = -> (file) do
   path = File.join(papers_dir, file)
   return nil unless File.exist?(path)
 
@@ -38,12 +37,12 @@ text_of = lambda do |file|
   status.success? ? stdout : nil
 end
 
-pairs_in = lambda do |text|
+pairs_in = -> (text) do
   text.to_s.scan(/(?<!\d)(\d{1,3})\s+([A-F])(?![A-Za-z])/).map { |number, letter| [number.to_i, letter] }
 end
 
 repaired = []
-sequence = lambda do |pairs, label|
+sequence = -> (pairs, label) do
   answers = {}
   pairs.each_with_index do |(number, letter), index|
     expected = index + 1
@@ -64,7 +63,7 @@ PASSAGE_MARK = /\A\s*[(（]\s*[一二三四五六七八九十]\s*[)）]\s*\z/
 BOILERPLATE = /第\s*[一二三四五六七八九]\s*部分|Part\s+\d|例題|作答|測驗|Page|TOCFL|華語文能力測驗/
 GAP_MARK = /[　\s]{4,}|＿|_{2,}/
 
-parse_items = lambda do |file|
+parse_items = -> (file) do
   path = File.join(papers_dir, file)
   return [] unless File.exist?(path)
 
@@ -114,7 +113,7 @@ parse_items = lambda do |file|
   items
 end
 
-mangled = lambda do |item|
+mangled = -> (item) do
   stem = item["stem"].to_s.strip
   half = stem.length / 2
   return true if half >= 8 && stem[0, half].strip == stem[-half..].to_s.strip
@@ -123,7 +122,7 @@ mangled = lambda do |item|
 end
 
 dropped_papers = []
-certain_items = lambda do |slug, file, answers|
+certain_items = -> (slug, file, answers) do
   parsed = parse_items.call(file)
   wanted = parsed.select do |item|
     letter = answers[item["number"].to_s]
@@ -149,7 +148,7 @@ certain_items = lambda do |slug, file, answers|
   wanted
 end
 
-clips_for = lambda do |folder|
+clips_for = -> (folder) do
   return [] if folder.nil?
 
   path = File.join(media_dir, folder)
@@ -215,12 +214,12 @@ Tocfl::Catalog.sets.each do |entry|
       begin
         reports <<
           Tocfl::Bundle.new(spec, papers_dir: papers_dir, media_dir: media_dir, out_dir: bundles_dir).build.report
-      rescue StandardError => error
+      rescue StandardError => e
         FileUtils.rm_rf(File.join(bundles_dir, ".#{slug}.building"))
         reports <<
           {
             slug: slug,
-            problems: ["build failed: #{error.class}: #{error.message} at #{error.backtrace.first}"],
+            problems: ["build failed: #{e.class}: #{e.message} at #{e.backtrace.first}"],
             notes: [],
             text_items: 0,
             image_items: 0,

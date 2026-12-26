@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import pathlib
 import re
 import subprocess
 import tempfile
@@ -77,8 +78,7 @@ def band_text(tmp, patterns):
             if not os.path.exists(txt):
                 subprocess.run(["pdftotext", "-q", pdf, txt], check=False)
             if os.path.exists(txt):
-                with open(txt, encoding="utf-8", errors="ignore") as handle:
-                    chunks.append(handle.read())
+                chunks.append(pathlib.Path(txt).read_text(encoding="utf-8", errors="ignore"))
     return "\n".join(chunks)
 
 
@@ -99,7 +99,7 @@ def branch_markers(branch, literal):
     return runs
 
 
-def part_alternatives(part, literal=False):
+def part_alternatives(part, *, literal=False):
     alternatives = []
     for expanded in expand_parens(part):
         for piece in expanded.split("/"):
@@ -148,13 +148,8 @@ def sentence_matches(sentence, compiled):
 def main():
     with tempfile.TemporaryDirectory() as tmp:
         bands = {band: band_text(tmp, patterns) for band, patterns in BANDS.items()}
-    sentences = {
-        band: [s for s in re.split(r"[。？！\n]", text) if s.strip()]
-        for band, text in bands.items()
-    }
-    han_totals = {
-        band: len(re.findall(r"[一-鿿]", text)) for band, text in bands.items()
-    }
+    sentences = {band: [s for s in re.split(r"[。？！\n]", text) if s.strip()] for band, text in bands.items()}
+    han_totals = {band: len(re.findall(r"[一-鿿]", text)) for band, text in bands.items()}
 
     with open(POINTS, encoding="utf-8") as handle:
         points = json.load(handle)
@@ -166,11 +161,7 @@ def main():
             for band, sents in sentences.items():
                 counts[band] = sum(1 for s in sents if sentence_matches(s, compiled))
         first = next((b for b in BANDS if counts.get(b, 0) > 0), None)
-        per_10k = (
-            {b: round(c * 10000.0 / han_totals[b], 2) for b, c in counts.items()}
-            if counts
-            else {}
-        )
+        per_10k = {b: round(c * 10000.0 / han_totals[b], 2) for b, c in counts.items()} if counts else {}
         out.append(
             {
                 "id": point["id"],

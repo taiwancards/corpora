@@ -37,7 +37,7 @@ end
 analyzer = Huayu::TextAnalyzer.new(locale: :en)
 builder = Huayu::CourseTasks.new(lessons, segment: -> (text) { analyzer.segment(text) })
 
-lessons.each { |lesson| lesson["exercises"] = builder.exercises(lesson, Random.new(lesson["number"] * 7919 + 13)) }
+lessons.each { |lesson| lesson["exercises"] = builder.exercises(lesson, Random.new((lesson["number"] * 7919) + 13)) }
 
 stages.each do |stage|
   own = lessons.select { |lesson| lesson["stage"] == stage["slug"] }
@@ -47,8 +47,7 @@ end
 missing = builder.missing_extras.uniq
 unless missing.empty?
   abort(
-    "order sentences with no authored extras in data/huayu/course_order_extras.json:\n" +
-      missing.map { |sentence| "  #{sentence}" }.join("\n")
+    ["order sentences with no authored extras in data/huayu/course_order_extras.json:", *missing.map { |sentence| "  #{sentence}" }].join("\n")
   )
 end
 

@@ -60,8 +60,8 @@ AUTHORS.each do |author|
     unless path.exist?
       body = begin
         wikitext(title)
-      rescue StandardError => error
-        Corpus.say("  #{title}: FAIL #{error.class}: #{error.message}")
+      rescue StandardError => e
+        Corpus.say("  #{title}: FAIL #{e.class}: #{e.message}")
         next
       end
 

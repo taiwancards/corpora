@@ -10,9 +10,7 @@ import numpy as np
 import openpyxl
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CORPORA = os.environ.get(
-    "CORPORA_DIR", os.path.join(ROOT, "dict_and_corpora", "corpora")
-)
+CORPORA = os.environ.get("CORPORA_DIR", os.path.join(ROOT, "dict_and_corpora", "corpora"))
 DATA = os.environ.get("DATA_DIR", os.path.join(ROOT, "data"))
 OUT = os.path.join(DATA, "huayu", "thesaurus.json")
 CACHE = os.path.join(ROOT, "dict_and_corpora", "thesaurus_tokens.npz")
@@ -46,8 +44,7 @@ COLLOCATES = 8
 
 FUNCTION_POS = {"Ptc", "Det", "Prep", "Conj"}
 FUNCTION_WORDS = set(
-    "的了是在有和與或而但就也都又並把被將給對從跟為以之其此該每各另"
-    "我你妳他她它牠祂們這那哪誰甚麼麼呢嗎吧啊喔耶欸"
+    "的了是在有和與或而但就也都又並把被將給對從跟為以之其此該每各另我你妳他她它牠祂們這那哪誰甚麼麼呢嗎吧啊喔耶欸"
 ) | {
     "什麼",
     "為什麼",
@@ -95,9 +92,9 @@ def parse_list(cell):
         return []
     text = MARK.sub("", str(cell))
     out = []
-    for part in SPLIT.split(text):
-        part = SENSE_NUMBER.sub("", part).strip("「」『』（）()。 ")
-        part = SENSE_NUMBER.sub("", part)
+    for piece in SPLIT.split(text):
+        trimmed = SENSE_NUMBER.sub("", piece).strip("「」『』（）()。 ")
+        part = SENSE_NUMBER.sub("", trimmed)
         if part and HAN.match(part):
             out.append(part)
     return out
@@ -121,16 +118,8 @@ def dictionary_relations():
                 store[partner].add(word)
 
     return (
-        {
-            word: sorted(partners - {word})
-            for word, partners in synonyms.items()
-            if partners - {word}
-        },
-        {
-            word: sorted(partners - {word})
-            for word, partners in antonyms.items()
-            if partners - {word}
-        },
+        {word: sorted(partners - {word}) for word, partners in synonyms.items() if partners - {word}},
+        {word: sorted(partners - {word}) for word, partners in antonyms.items() if partners - {word}},
     )
 
 
@@ -138,9 +127,7 @@ def dictionary_words():
     words = set()
     with open(os.path.join(CORPORA, "concised.json"), encoding="utf-8") as handle:
         words.update(entry["word"] for entry in json.load(handle))
-    with open(
-        os.path.join(DATA, "huayu", "school_levels.json"), encoding="utf-8"
-    ) as handle:
+    with open(os.path.join(DATA, "huayu", "school_levels.json"), encoding="utf-8") as handle:
         words.update(row["traditional"] for row in json.load(handle))
     with open(os.path.join(DATA, "huayu", "tocfl.csv"), encoding="utf-8") as handle:
         for row in csv.DictReader(handle):
@@ -151,18 +138,14 @@ def dictionary_words():
                     forms = [entry["Traditional"].strip() for entry in json.loads(raw)]
                 except json.JSONDecodeError:
                     forms = []
-            words.update(
-                forms
-                or [form.strip() for form in re.split(r"[/／]", row["Traditional"])]
-            )
+            words.update(forms or [form.strip() for form in re.split(r"[/／]", row["Traditional"])])
     return {word for word in words if word and HAN.match(word)}
 
 
 def segment(words):
     prefixes = set()
     for word in words:
-        for size in range(2, len(word)):
-            prefixes.add(word[:size])
+        prefixes.update(word[:size] for size in range(2, len(word)))
 
     tokens = []
     add = tokens.append
@@ -179,10 +162,7 @@ def segment(words):
                         continue
                     step = 1
                     token = char
-                    if (
-                        sentence[position : position + 2] in words
-                        or sentence[position : position + 2] in prefixes
-                    ):
+                    if sentence[position : position + 2] in words or sentence[position : position + 2] in prefixes:
                         for size in range(min(MAX_WORD, length - position), 1, -1):
                             if sentence[position : position + size] in words:
                                 token = sentence[position : position + size]
@@ -202,9 +182,7 @@ def cached_stream(words):
     tokens = segment(words)
     alphabet = sorted({token for token in tokens if token})
     index = {token: number for number, token in enumerate(alphabet)}
-    stream = np.fromiter(
-        (index.get(token, -1) for token in tokens), dtype=np.int32, count=len(tokens)
-    )
+    stream = np.fromiter((index.get(token, -1) for token in tokens), dtype=np.int32, count=len(tokens))
     np.savez_compressed(CACHE, stream=stream, tokens=np.array(alphabet))
     return stream, alphabet
 
@@ -219,7 +197,7 @@ def restrict(stream, alphabet, keep):
     return mapping[shifted]
 
 
-def pair_counts(stream, size, window, symmetric=True):
+def pair_counts(stream, size, window, *, symmetric=True):
     keys = []
     counts = []
     for distance in range(1, window + 1):
@@ -230,11 +208,7 @@ def pair_counts(stream, size, window, symmetric=True):
             continue
         first = left[keep].astype(np.int64)
         second = right[keep].astype(np.int64)
-        both = (
-            np.concatenate([first * size + second, second * size + first])
-            if symmetric
-            else first * size + second
-        )
+        both = np.concatenate([first * size + second, second * size + first]) if symmetric else first * size + second
         unique, count = np.unique(both, return_counts=True)
         keys.append(unique)
         counts.append(count)
@@ -262,9 +236,7 @@ def sppmi_rows(keys, counts, size, alpha, shift, min_count):
     smoothed_total = smoothed.sum()
 
     with np.errstate(divide="ignore", invalid="ignore"):
-        value = np.log(
-            counts * smoothed_total / (row_totals[targets] * smoothed[contexts])
-        )
+        value = np.log(counts * smoothed_total / (row_totals[targets] * smoothed[contexts]))
     value -= math.log(shift) if shift > 1 else 0.0
 
     positive = value > 0
@@ -279,10 +251,10 @@ def build_space(targets, contexts, values, size, top_contexts):
     values = values[order]
 
     boundaries = np.flatnonzero(np.diff(targets)) + 1
-    for start, stop in zip(
-        np.concatenate([[0], boundaries]), np.concatenate([boundaries, [len(targets)]])
-    ):
-        stop = min(stop, start + top_contexts)
+    starts = np.concatenate([[0], boundaries])
+    ends = np.concatenate([boundaries, [len(targets)]])
+    for start, end in zip(starts, ends, strict=True):
+        stop = min(end, start + top_contexts)
         matrix[targets[start], contexts[start:stop]] = values[start:stop]
 
     norms = np.linalg.norm(matrix, axis=1, keepdims=True)
@@ -290,13 +262,9 @@ def build_space(targets, contexts, values, size, top_contexts):
     return matrix
 
 
-def randomized_svd(
-    matrix, dimensions, oversampling=SVD_OVERSAMPLING, iterations=SVD_ITERATIONS
-):
+def randomized_svd(matrix, dimensions, oversampling=SVD_OVERSAMPLING, iterations=SVD_ITERATIONS):
     generator = np.random.default_rng(SVD_SEED)
-    probe = generator.standard_normal(
-        size=(matrix.shape[1], dimensions + oversampling), dtype=np.float32
-    )
+    probe = generator.standard_normal(size=(matrix.shape[1], dimensions + oversampling), dtype=np.float32)
     sample = matrix @ probe
     basis, _ = np.linalg.qr(sample)
     for _ in range(iterations):
@@ -328,9 +296,7 @@ def cosine_neighbors(matrix, limit, block=512):
             row[target] = -1.0
             top = np.argpartition(-row, limit)[:limit]
             top = top[np.argsort(-row[top])]
-            found[target] = [
-                (int(other), float(row[other])) for other in top if row[other] > 0
-            ]
+            found[target] = [(int(other), float(row[other])) for other in top if row[other] > 0]
     return found
 
 
@@ -389,9 +355,7 @@ def log_dice(observed, left, right):
 
 
 def log_likelihood(keys, counts, size, min_count):
-    marginals = np.bincount(
-        keys // size, weights=counts.astype(np.float64), minlength=size
-    )
+    marginals = np.bincount(keys // size, weights=counts.astype(np.float64), minlength=size)
     total_pairs = float(counts.sum())
 
     keep = counts >= min_count
@@ -454,21 +418,15 @@ def evaluate(found, index, synonyms, at):
 
 def main():
     synonyms, antonyms = dictionary_relations()
-    print(
-        f"dictionary synonyms : {len(synonyms)} words, {sum(len(v) for v in synonyms.values())} pairs"
-    )
-    print(
-        f"dictionary antonyms : {len(antonyms)} words, {sum(len(v) for v in antonyms.values())} pairs"
-    )
+    print(f"dictionary synonyms : {len(synonyms)} words, {sum(len(v) for v in synonyms.values())} pairs")
+    print(f"dictionary antonyms : {len(antonyms)} words, {sum(len(v) for v in antonyms.values())} pairs")
 
     words = dictionary_words()
     raw_stream, alphabet = cached_stream(words)
     frequency = np.bincount(raw_stream[raw_stream >= 0], minlength=len(alphabet))
     print(f"corpus tokens      : {int(frequency.sum())}, distinct {len(alphabet)}")
 
-    vocabulary = [
-        alphabet[number] for number in np.flatnonzero(frequency >= MIN_TARGET_FREQ)
-    ]
+    vocabulary = [alphabet[number] for number in np.flatnonzero(frequency >= MIN_TARGET_FREQ)]
     frequency_of = frequency[frequency >= MIN_TARGET_FREQ]
     index = {word: number for number, word in enumerate(vocabulary)}
     size = len(vocabulary)
@@ -482,13 +440,9 @@ def main():
     if os.environ.get("SWEEP"):
         for window in (2, 3):
             window_keys, window_totals = pair_counts(stream, size, window)
-            targets, contexts, values = sppmi_rows(
-                window_keys, window_totals, size, ALPHA, SHIFT, MIN_PAIR_COUNT
-            )
+            targets, contexts, values = sppmi_rows(window_keys, window_totals, size, ALPHA, SHIFT, MIN_PAIR_COUNT)
             matrix = build_space(targets, contexts, values, size, TOP_CONTEXTS)
-            score = evaluate(
-                cosine_neighbors(matrix, NEIGHBORS), index, synonyms, NEIGHBORS
-            )
+            score = evaluate(cosine_neighbors(matrix, NEIGHBORS), index, synonyms, NEIGHBORS)
             print(f"  window +-{window} no SVD: {score}", flush=True)
             for dimensions in (200, 300, 500):
                 for power in (0.0, 0.5, 1.0):
@@ -507,42 +461,27 @@ def main():
             del matrix, window_keys, window_totals
         return
 
-    targets, contexts, values = sppmi_rows(
-        keys, pair_totals, size, ALPHA, SHIFT, MIN_PAIR_COUNT
-    )
+    targets, contexts, values = sppmi_rows(keys, pair_totals, size, ALPHA, SHIFT, MIN_PAIR_COUNT)
     matrix = build_space(targets, contexts, values, size, TOP_CONTEXTS)
     found = cosine_neighbors(matrix, MUTUAL_RANK)
     del matrix
-    print(
-        f"quality (a={ALPHA}, k={SHIFT}): {evaluate(found, index, synonyms, NEIGHBORS)}"
-    )
+    print(f"quality (a={ALPHA}, k={SHIFT}): {evaluate(found, index, synonyms, NEIGHBORS)}")
 
-    rank_of = {
-        target: {other: position for position, (other, _) in enumerate(rows)}
-        for target, rows in found.items()
-    }
+    rank_of = {target: {other: position for position, (other, _) in enumerate(rows)} for target, rows in found.items()}
 
     collocate_keys, collocate_counts = pair_counts(stream, size, COLLOCATE_WINDOW)
-    left, right, dice = log_likelihood(
-        collocate_keys, collocate_counts, size, COLLOCATE_MIN_COUNT
-    )
+    left, right, dice = log_likelihood(collocate_keys, collocate_counts, size, COLLOCATE_MIN_COUNT)
     table = parts_of_speech_table()
     closed = function_words(vocabulary, table)
     classes = coarse_classes(vocabulary, table)
-    rare = {
-        number
-        for number in range(size)
-        if frequency_of[number] < COLLOCATE_MIN_PARTNER_FREQ
-    }
+    rare = {number for number in range(size) if frequency_of[number] < COLLOCATE_MIN_PARTNER_FREQ}
     strong = collections.defaultdict(list)
-    for first, second, value in zip(left.tolist(), right.tolist(), dice.tolist()):
+    for first, second, value in zip(left.tolist(), right.tolist(), dice.tolist(), strict=True):
         if second not in closed and second not in rare:
             strong[first].append((second, value))
     for rows in strong.values():
         rows.sort(key=lambda item: -item[1])
-    print(
-        f"collocations G2>={COLLOCATE_MIN_G2}, function words excluded: {sum(len(rows) for rows in strong.values())}"
-    )
+    print(f"collocations G2>={COLLOCATE_MIN_G2}, function words excluded: {sum(len(rows) for rows in strong.values())}")
 
     payload = {}
     for word in set(list(synonyms) + list(antonyms) + vocabulary):
@@ -593,12 +532,8 @@ def main():
         json.dump(dict(sorted(payload.items())), handle, ensure_ascii=False)
 
     print(f"words in thesaurus : {len(payload)}")
-    print(
-        f"  with related     : {sum(1 for e in payload.values() if e.get('related'))}"
-    )
-    print(
-        f"  with collocates  : {sum(1 for e in payload.values() if e.get('collocates'))}"
-    )
+    print(f"  with related     : {sum(1 for e in payload.values() if e.get('related'))}")
+    print(f"  with collocates  : {sum(1 for e in payload.values() if e.get('collocates'))}")
     print(f"-> {OUT}")
 
 

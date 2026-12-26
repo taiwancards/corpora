@@ -16,7 +16,7 @@ sentences = Lexeme.where(kind: :sentence, text: texts).index_by(&:text)
 
 vocab = {}
 chunks = segments_needed
-  .flat_map { |run| (1..run.length).flat_map { |len| (0..run.length - len).map { |i| run[i, len] } } }
+  .flat_map { |run| (1..run.length).flat_map { |len| (0..(run.length - len)).map { |i| run[i, len] } } }
   .uniq
 chunks.each_slice(5000) do |slice|
   Lexeme.where(kind: %i[word character], text: slice).where.not(readings: {}).each do |lexeme|
@@ -31,18 +31,18 @@ preferred = {
   "啊" => ["˙ㄚ", "a"],
   "的" => ["˙ㄉㄜ", "de"],
   "了" => ["˙ㄌㄜ", "le"],
-  "喝" => ["ㄏㄜ", "hē"],
-  "誰" => ["ㄕㄟˊ", "shéi"],
-  "和" => ["ㄏㄢˋ", "hàn"],
+  "喝" => %w[ㄏㄜ hē],
+  "誰" => %w[ㄕㄟˊ shéi],
+  "和" => %w[ㄏㄢˋ hàn],
   "個" => ["˙ㄍㄜ", "ge"]
 }
 
-reading_of = lambda do |lexeme, key|
+reading_of = -> (lexeme, key) do
   set = lexeme.reading_set.first || {}
   set[key].to_s.split(/[[:space:]]+/).reject(&:empty?)
 end
 
-annotate = lambda do |text, segments|
+annotate = -> (text, segments) do
   zhuyin = []
   pinyin = []
   segments.each do |segment|
@@ -73,7 +73,7 @@ annotate = lambda do |text, segments|
   [zhuyin.join(" "), pinyin.join(" ")]
 end
 
-syllables_of = lambda do |token|
+syllables_of = -> (token) do
   return [token] if token.empty?
 
   split = Huayu::Zhuyin.syllabify(token)&.map { |entry| entry["pinyin"] }
@@ -87,11 +87,11 @@ syllables_of = lambda do |token|
   end
 end
 
-overridden = lambda do |text, zhuyin, pinyin|
+overridden = -> (text, zhuyin, pinyin) do
   fixes = overrides[text]
   return [zhuyin, pinyin] unless fixes
 
-  zy = zhuyin.split(" ")
+  zy = zhuyin.split
   py = pinyin.split(" ", -1).map { |token| syllables_of.call(token) }
   slots = py.each_with_index.flat_map { |token, t| token.each_index.map { |s| [t, s] } }
   raise "#{text}: #{slots.size} pinyin syllables for #{zy.size} characters" unless slots.size == zy.size
@@ -108,7 +108,7 @@ overridden = lambda do |text, zhuyin, pinyin|
   [zy.join(" "), py.map(&:join).join(" ")]
 end
 
-greedy = lambda do |text|
+greedy = -> (text) do
   runs = []
   text.scan(/\p{Han}+|[^\p{Han}]+/) do |chunk|
     if chunk.match?(han)

@@ -65,7 +65,7 @@ module Cyrillic
       .downcase
       .gsub("ü", "ü")
       .gsub(/\p{Mn}/, "")
-      .gsub("v", "ü")
+      .tr("v", "ü")
       .gsub("u:", "ü")
       .strip
   end
@@ -298,7 +298,7 @@ module Cyrillic
       end
 
       return ZERO_FINALS.fetch(parsed.final) if parsed.initial.empty?
-      return INITIALS.fetch(parsed.initial) + "уэй" if parsed.initial == "h" && parsed.final == "uei"
+      return "#{INITIALS.fetch(parsed.initial)}уэй" if parsed.initial == "h" && parsed.final == "uei"
 
       INITIALS.fetch(parsed.initial) + FINALS.fetch(parsed.final)
     end

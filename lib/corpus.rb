@@ -1,9 +1,7 @@
 # frozen_string_literal: true
 
 require "json"
-require "set"
 require "etc"
-require "pathname"
 
 class String
   def presence = empty? ? nil : self
@@ -74,7 +72,7 @@ module Corpus
     return value.to_json unless value.finite?
 
     text = value.to_s
-    text.sub(/\.0e/, "e")
+    text.sub(".0e", "e")
   end
 
   def indented(payload) = JSON.generate(payload, INDENTED)
@@ -145,8 +143,8 @@ module Corpus
         writer.write(Marshal.dump(yield(shard)))
         writer.close
         exit!(0)
-      rescue StandardError => error
-        warn(error.full_message)
+      rescue StandardError => e
+        warn(e.full_message)
         exit!(1)
       end
 

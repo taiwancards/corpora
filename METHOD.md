@@ -70,7 +70,7 @@ a = 0.75 damps the PMI bias toward rare contexts. The shift −log k cuts weak
 associations, as in SGNS with k negative samples. Window ±2 beats ±4 and ±6:
 narrow windows give paradigmatic relations, wide ones drift to topical.
 
-Truncated SVD (M = U·S·Vᵀ, vector = U·Sᵖ, randomised Halko–Martinsson–Tropp) is
+Truncated SVD (M = U·S·Vᵀ, vector = U·Sᵖ, randomized Halko–Martinsson–Tropp) is
 implemented and stays in the sweep, but is not in the pipeline — it loses at
 every dimensionality:
 

@@ -119,7 +119,7 @@ module Tocfl
         trailing = ended &&
           same_page &&
           row.y0 -
-          current.last.y1 < 70 &&
+            current.last.y1 < 70 &&
           !row.words.first.text.match?(Text::ANCHOR) &&
           !header?(row) &&
           !text.match?(PASSAGE_MARK) &&
@@ -169,7 +169,7 @@ module Tocfl
     end
 
     def spaced(words)
-      words.each_with_index.each_with_object(+"") do |(word, index), out|
+      words.each_with_index.with_object(+"") do |(word, index), out|
         out << " " if index.positive? && word.x0 - words[index - 1].x1 > WORD_GAP
         out << word.text
       end
@@ -207,9 +207,9 @@ module Tocfl
           accepted << candidate
         elsif (index = accepted.index { |anchor| anchor.number == number }) &&
             candidate.page -
-            accepted[index].page <= 1 &&
+                accepted[index].page <= 1 &&
             last -
-            number <= 5
+                number <= 5
           accepted[index..].each { |anchor| @previews[anchor.number] = anchor }
           accepted = accepted[0...index] + [candidate]
         end
@@ -232,7 +232,7 @@ module Tocfl
         parts.unshift({instruction: nil, entries: []})
       end
 
-      part_for = lambda do |row|
+      part_for = -> (row) do
         index = boundaries.count { |start| position[start] <= position[row] }
         parts[parts.first[:instruction].nil? ? index : [index - 1, 0].max]
       end
@@ -327,7 +327,7 @@ module Tocfl
     def tokens_in(page, box)
       @page_tokens.fetch(page).select { |token|
         box.contains_center?(token.box) &&
-          !@instruction_rows.any? { |row| row.page == page && row.words.include?(token) }
+          @instruction_rows.none? { |row| row.page == page && row.words.include?(token) }
       }
     end
 
@@ -386,7 +386,7 @@ module Tocfl
     def sliver?(page, band, box, masks)
       return false if band.height >= SLIVER
 
-      (band.y0 <= box.y0 + 2 && band.y0 >= 1 && inked_row?(page, band, band.y0 - 1, masks)) ||
+      (band.y0.between?(1, box.y0 + 2) && inked_row?(page, band, band.y0 - 1, masks)) ||
         (band.y1 >= box.y1 - 2 && inked_row?(page, band, band.y1, masks))
     end
 
@@ -465,7 +465,7 @@ module Tocfl
           labels.size.between?(3, 6) &&
           labels.each_cons(2).all? { |(row_a, a), (row_b, b)| ([row_a.y0, a.x0] <=> [row_b.y0, b.x0]) <= 0 } &&
           labels.map { |_, token| token.text }.uniq.size == labels.size -
-          1
+              1
         ordered = labels
         misprinted = true
         @log <<
@@ -481,7 +481,7 @@ module Tocfl
           other.x0 >= token.x1 -
             1 &&
             other.x1 <= limit +
-            1 &&
+              1 &&
             !other.equal?(token) &&
             !other.text.match?(Text::LABEL_ONLY)
         }
@@ -530,9 +530,7 @@ module Tocfl
         pictures.each { |picture|
           (picture.y0 < block_end + 6 || options.empty? ? stem_pictures : tail_pictures) << picture
         }
-        if options.empty? && stem_pictures.size > 1
-          stem_pictures = [Box.around(stem_pictures)]
-        end
+        stem_pictures = [Box.around(stem_pictures)] if options.empty? && stem_pictures.size > 1
       else
         free = pictures.dup
         label_rows = ordered.map(&:first).uniq
@@ -579,9 +577,9 @@ module Tocfl
           index = options.index { |option|
             option.picture &&
               option.picture.overlap_x(piece) >= 0.5 *
-              [piece.width, option.picture.width].min &&
+                [piece.width, option.picture.width].min &&
               piece.y0 > option.label.y1 -
-              2
+                2
           }
           next false unless index
 
@@ -625,12 +623,12 @@ module Tocfl
           narrow = [upper.width, lower.width].min
           gap <= 12 &&
             upper.overlap_x(lower) >= 0.6 *
-            narrow &&
+              narrow &&
             labels.none? { |label|
               label.y0 >= upper.y1 -
                 2 &&
                 label.y1 <= lower.y0 +
-                2 &&
+                  2 &&
                 label.box.overlap_x(Box.around([upper, lower])).positive?
             }
         end

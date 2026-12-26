@@ -22,9 +22,9 @@ entropy = scored.to_h { |delta, context, token, _| [[context, token], delta] }
 
 Corpus.say(format("bigrams %d, discount D %.6f, cases %d", bigrams.size, discount, cases.length))
 Corpus.say("")
-Corpus.say(format("%16s %10s %10s %6s %9s %7s", "pruning", "λ mass", "kept", "penalty", "exact", "F1"))
+Corpus.say("         pruning     λ mass       kept penalty     exact      F1")
 
-build = lambda do |keep|
+build = -> (keep) do
   table = Hash.new { |memo, key| memo[key] = {} }
   spent = Hash.new(0.0)
   kept = 0

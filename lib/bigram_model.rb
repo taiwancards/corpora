@@ -35,9 +35,7 @@ module BigramModel
     end
 
     continuation = payload.fetch("continuation")
-    if continuation.each_value.max.to_f > 1
-      continuation = continuation.transform_values { |value| value / 1_000_000.0 }
-    end
+    continuation = continuation.transform_values { |value| value / 1_000_000.0 } if continuation.each_value.max.to_f > 1
 
     Model.new(
       table: table,
@@ -116,13 +114,13 @@ module BigramModel
 
   def gold_cases = Corpus.read_json(Corpus.data("huayu/segmentation_gold.json"))
 
-  def report(name, cases, &guess)
+  def report(name, cases, &)
     exact = Hash.new(0)
     counted = Hash.new(0)
     f1 = Hash.new(0.0)
 
     cases.each do |kase|
-      pieces = guess.call(kase["text"])
+      pieces = yield(kase["text"])
       group = kase["set"]
       counted[group] += 1
       counted["total"] += 1

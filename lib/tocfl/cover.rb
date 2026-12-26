@@ -6,7 +6,7 @@ require_relative "document"
 
 module Tocfl
   module Cover
-    PASSES = [["cover", "150", nil], ["cover-psm6", "150", "6"], ["cover-300-psm6", "300", "6"]].freeze
+    PASSES = [["cover", "150", nil], %w[cover-psm6 150 6], %w[cover-300-psm6 300 6]].freeze
 
     module_function
 
@@ -21,7 +21,7 @@ module Tocfl
 
     def scan(text)
       found = text.scan(/(\d{2,3})\s*minutes/i).flatten + text.scan(/(\d{2,3})\s*分\s*鐘/).flatten
-      found.map(&:to_i).find { |value| value.between?(10, 180) }
+      found.map(&:to_i).grep(10..180).first
     end
 
     def read(document, name, resolution, mode)

@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 language = Language.find_by!(code: "zh-TW")
 limit = (ENV["LIMIT"] || 2000).to_i
 batch_size = (ENV["BATCH"] || 50).to_i

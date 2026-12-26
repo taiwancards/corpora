@@ -1,0 +1,28 @@
+target-version = "py314"
+line-length = 120
+
+[lint]
+preview = true
+select = ["ALL"]
+ignore = [
+  "PTH",
+  "complex-structure",
+  "too-many-return-statements",
+  "too-many-branches",
+  "too-many-parameters",
+  "too-many-locals",
+  "too-many-statements",
+  "too-many-positional-parameters",
+  "too-many-nested-blocks",
+  "ANN",
+  "missing-trailing-comma",
+  "missing-copyright-notice",
+  "D",
+  "implicit-namespace-package",
+  "magic-value-comparison",
+  "ambiguous-unicode-character-string",
+  "suspicious-subprocess-import",
+  "subprocess-without-shell-equals-true",
+  "start-process-with-partial-path",
+  "print",
+]

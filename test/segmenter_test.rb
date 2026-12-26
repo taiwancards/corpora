@@ -46,9 +46,9 @@ class SegmenterTest < Minitest::Test
     assert_equal("我們去公園散步", pieces.join)
   end
 
-  def test_expectation_maximisation_converges_and_keeps_the_text
+  def test_expectation_maximization_converges_and_keeps_the_text
     runs = %w[今天天氣很好 今天天氣很好 我們去公園散步 台灣學生去學校]
-    words, chars = Segmenter.expectation_maximisation(runs, WORDS, 4, rounds: 2)
+    words, chars = Segmenter.expectation_maximization(runs, WORDS, 4, rounds: 2)
 
     assert_operator(words["今天"], :>=, 1)
     assert_operator(chars.values.sum, :>, 0)

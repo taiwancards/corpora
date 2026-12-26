@@ -36,11 +36,12 @@ def segments(text)
     ended
   end
 
-  pieces.map { |chars| Corpus.strip(chars.join) }.reject { |piece| piece.match?(BLANK) }
+  pieces.map { |chars| Corpus.strip(chars.join) }.grep_v(BLANK)
 end
 
 def sense(line, pos, reading)
-  definition, examples = [], []
+  definition = []
+  examples = []
   quoted = false
 
   segments(line).each do |segment|
@@ -49,9 +50,8 @@ def sense(line, pos, reading)
       examples << segment
     elsif quoted && segment.start_with?("、")
       examples.last&.concat(segment)
-    elsif definition.empty? && segment.match?(ORIGIN)
-      definition << segment
-    elsif segment.match?(CITATION) || (quoted && segment.include?("：「"))
+    elsif !(definition.empty? && segment.match?(ORIGIN)) &&
+        (segment.match?(CITATION) || (quoted && segment.include?("：「")))
       quoted = true
     else
       definition << segment

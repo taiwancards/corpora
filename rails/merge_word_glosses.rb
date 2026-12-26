@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require "json"
 
 source = Rails.root.join(ENV["IN"] || "tmp/words")
@@ -73,7 +75,7 @@ files.each do |file|
 end
 
 sorted = overrides.sort_by { |k, _| k }.to_h
-path.write(JSON.pretty_generate(sorted) + "\n")
+path.write("#{JSON.pretty_generate(sorted)}\n")
 
 puts("files: #{files.length}, added: #{added}, extended: #{updated}")
 puts("total in gloss_overrides.json: #{sorted.length}")

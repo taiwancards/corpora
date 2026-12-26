@@ -10,7 +10,7 @@ GUANGYUN = "020"
 MIN_MEMBERS = 4
 MIN_REGULARITY = 0.5
 KEEP_SERIES = 400
-NEIGHBOURS = 8
+NEIGHBORS = 8
 MIN_SIMILARITY = 0.34
 TONE_MARKS = "ˊˇˋ˙"
 
@@ -56,7 +56,7 @@ def decompositions
   path.each_line.with_object({}) do |line, memo|
     row = JSON.parse(line)
     glyph = row["character"].to_s
-    parts = row["decomposition"].to_s.chars.select { |char| char.match?(/\p{Han}/) } - [glyph]
+    parts = row["decomposition"].to_s.chars.grep(/\p{Han}/) - [glyph]
     memo[glyph] = parts.uniq if parts.any?
   rescue JSON::ParserError
     next
@@ -110,7 +110,7 @@ series = members.filter_map do |component, group|
   group_name, regularity = modal(sounded.map { |char| sounds[char]["group"] })
   next if group_name.nil? || regularity < MIN_REGULARITY
 
-  rhyme, _ = modal(sounded.map { |char| sounds[char]["rhyme"] })
+  rhyme, = modal(sounded.map { |char| sounds[char]["rhyme"] })
 
   rimes = group.filter_map { |char| reading_of[char]&.delete(TONE_MARKS)&.slice(1..) }
   rime, payoff = modal(rimes)
@@ -169,7 +169,7 @@ buckets.each_value do |group|
 
     next if scored.empty?
 
-    confusable[char] = scored.sort_by { |(_, score)| -score }.first(NEIGHBOURS)
+    confusable[char] = scored.sort_by { |(_, score)| -score }.first(NEIGHBORS)
   end
 end
 

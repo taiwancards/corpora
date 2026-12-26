@@ -77,7 +77,8 @@ counts = Corpus
   }
   .reduce(:merge)
 
-accepted, rejected = {}, []
+accepted = {}
+rejected = []
 
 CANDIDATES.each do |china, taiwan|
   cn = counts.fetch(china)

@@ -69,10 +69,10 @@ module Tocfl
       core = pixels(box, width, height)
       masks = foreign.map { |token| pixels(token.box.pad(MARK_PAD), width, height) }
       limit = [
-        [core[0] - REACH * SCALE, 0].max.floor,
-        [core[1] - REACH * SCALE, 0].max.floor,
-        [core[2] + REACH * SCALE, width].min.ceil,
-        [core[3] + REACH * SCALE, height].min.ceil
+        [core[0] - (REACH * SCALE), 0].max.floor,
+        [core[1] - (REACH * SCALE), 0].max.floor,
+        [core[2] + (REACH * SCALE), width].min.ceil,
+        [core[3] + (REACH * SCALE), height].min.ceil
       ]
       frame = Frame.new(ink, masks, limit)
       words = @document.words(page).map { |token| pixels(token.box.pad(1), width, height) }
@@ -178,7 +178,7 @@ module Tocfl
       rect
     end
 
-    def retreat(rect, core)
+    def retreat(rect, _core)
       RETREATS.times do
         blob = edge_blob(rect)
         break unless blob
@@ -391,13 +391,13 @@ module Tocfl
               nx = x + dx
               next if nx < lx0 || nx >= lx1
 
-              neighbour = (ny * @width) + nx
-              next if seen[neighbour]
+              neighbor = (ny * @width) + nx
+              next if seen[neighbor]
               next unless dark?(nx, ny) && !masked?(nx, ny)
 
-              seen[neighbour] = true
-              pixels << neighbour
-              stack << neighbour
+              seen[neighbor] = true
+              pixels << neighbor
+              stack << neighbor
             end
           end
         end

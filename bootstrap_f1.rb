@@ -21,9 +21,9 @@ def vocabulary(extra)
   [words, chars]
 end
 
-def scores(cases, &guess) = cases.map { |kase| BigramModel.score(kase["gold"], guess.call(kase["text"])) }
+def scores(cases, &) = cases.map { |kase| BigramModel.score(kase["gold"], yield(kase["text"])) }
 
-def bootstrap(first, second, rounds, seed: 20260725)
+def bootstrap(first, second, rounds, seed: 20_260_725)
   random = Corpus::PythonRandom.new(seed)
   size = first.length
   observed = (first.sum / size.to_f) - (second.sum / size.to_f)

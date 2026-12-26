@@ -431,6 +431,7 @@ module Retranscribe
 
     def pair(zh, ru)
       return ru unless ru.is_a?(String) && zh.is_a?(String) && zh.match?(HAN) && ru.match?(/[А-ЯЁ]/)
+
       if zh.match?(HISTORICAL)
         modern = MODERN.select { |name| zh.include?(name) }
         return modern.reduce(ru) { |text, name| rename_full(name, text, 0, name[0]) }
@@ -444,7 +445,7 @@ module Retranscribe
     def rename_people(zh, ru)
       result = ru.dup
       famous = famous_spans(zh, FAMOUS)
-      spans = surname_spans(zh).reject do |index, surname|
+      spans = surname_spans(zh).reject do |index, _surname|
         famous.any? { |span| span.cover?(index) }
       end
 
@@ -540,12 +541,12 @@ module Retranscribe
 
     def blocked_words = lexicon_texts.dup.merge(@places)
 
-    def lexicon_texts = @lexemes ||= lexicon.map(&:first).to_set
+    def lexicon_texts = @lexemes ||= lexicon.to_set(&:first)
 
     def blocked?(zh, index, length)
       return true if zh[index + length].to_s.match?(/[縣州]/)
 
-      (length + 1..length + 3).any? { |size| index + size <= zh.length && @blocked.include?(zh[index, size]) }
+      ((length + 1)..(length + 3)).any? { |size| index + size <= zh.length && @blocked.include?(zh[index, size]) }
     end
 
     def surname_spans(zh)
@@ -561,9 +562,11 @@ module Retranscribe
       spans
     end
 
-    def famous_people(zh) = FAMOUS.select { |name|
-      name.length == 3 && @surnames.key?(name[0]) && famous_spans(zh, [name]).any?
-    }
+    def famous_people(zh)
+      FAMOUS.select { |name|
+        name.length == 3 && @surnames.key?(name[0]) && famous_spans(zh, [name]).any?
+      }
+    end
 
     def shield(zh, ru)
       kept = []
@@ -575,7 +578,7 @@ module Retranscribe
         end
       end
 
-      yield(ru).gsub(/\u{E000}(\d+)\u{E001}/) { kept[$1.to_i] }
+      yield(ru).gsub(/\u{E000}(\d+)\u{E001}/) { kept[::Regexp.last_match(1).to_i] }
     end
 
     def famous_spans(zh, names)
@@ -583,7 +586,7 @@ module Retranscribe
         next [] unless zh.include?(name[1..]) && zh.include?(name[0])
 
         pattern = /#{name[0]}(?:#{TITLES.join("|")})?#{name[1..]}/
-        zh.enum_for(:scan, pattern).map { $~.begin(0)...$~.end(0) }
+        zh.enum_for(:scan, pattern).map { Regexp.last_match.begin(0)...Regexp.last_match.end(0) }
       end
     end
 
@@ -674,7 +677,7 @@ module Retranscribe
 
     def given_options(zh, start)
       title = TITLES.find { |candidate| zh[start, candidate.length] == candidate }
-      starts = [start, title && start + title.length].compact
+      starts = [start, title && (start + title.length)].compact
       starts.flat_map { |position| names_at(zh, position) }
     end
 
@@ -795,9 +798,11 @@ module Retranscribe
           next unless last.end_with?(ending)
 
           base = last.delete_suffix(ending)
-          stem = %w[а у ом е].include?(ending) && base.match?(/[бвгджзклмнпрстфхцчшщ]\z/) ? segment(
-            base
-          ) : nil
+          stem = if %w[а у ом е].include?(ending) && base.match?(/[бвгджзклмнпрстфхцчшщ]\z/)
+            segment(
+              base
+            )
+          end
           stem ||= segment("#{base}й") if %w[я ю ем е].include?(ending)
           stem ||= segment("#{base}ь") if %w[я ю ем е].include?(ending)
           [stem, ending] if stem
@@ -829,7 +834,7 @@ module Retranscribe
 
     def evidence(syllables, zh)
       zh.scan(/\p{Han}+/).each do |run|
-        (0..run.length - syllables.size).each do |start|
+        (0..(run.length - syllables.size)).each do |start|
           window = run[start, syllables.size]
           return window if window.chars.zip(syllables).all? { |char, syllable| @spelled[char].include?(syllable) }
         end
@@ -851,9 +856,9 @@ module Retranscribe
 
     def apply(text, contexts)
       changes = []
-      revised = text.gsub(/(#{PREPOSITION})?(#{NAME})/) do |match|
-        preposition = $1.to_s
-        token = $2
+      revised = text.gsub(/(#{PREPOSITION})?(#{NAME})/o) do |match|
+        preposition = ::Regexp.last_match(1).to_s
+        token = ::Regexp.last_match(2)
         renamed = respell(token)
         next match if renamed.nil? || renamed == token
 
@@ -930,9 +935,13 @@ module Retranscribe
     def initialize(file)
       @file = file
       @raw = ROOT.join(file).read
-      @roots = file.end_with?(".jsonl") ? @raw.each_line.reject { |line| line.strip.empty? }.map { |line|
-        JSON.parse(line)
-      } : [JSON.parse(@raw)]
+      @roots = if file.end_with?(".jsonl")
+        @raw.each_line.reject { |line| line.strip.empty? }.map { |line|
+          JSON.parse(line)
+        }
+      else
+        [JSON.parse(@raw)]
+      end
       @texts = {}.compare_by_identity
     end
 
@@ -973,17 +982,17 @@ module Retranscribe
 
     private
 
-    def walk(node, path, trail, &block)
+    def walk(node, path, trail, &)
       case node
       when Hash
         node.each do |key, value|
           @index += 1
-          walk(value, [*path, key], [*trail, [node, key, trail.size]], &block)
+          walk(value, [*path, key], [*trail, [node, key, trail.size]], &)
         end
 
       when Array
         node.each_with_index { |value, position|
-          walk(value, [*path, position], [*trail, [node, position, trail.size]], &block)
+          walk(value, [*path, position], [*trail, [node, position, trail.size]], &)
         }
       when String
         @index += 1
@@ -1094,11 +1103,13 @@ module Retranscribe
     report(plan, unconfirmed, leftovers)
   end
 
-  def files(globs) = globs
-    .flat_map { |glob| ROOT.glob(glob) }
-    .uniq
-    .map { |path| path.relative_path_from(ROOT).to_s }
-    .sort
+  def files(globs)
+    globs
+      .flat_map { |glob| ROOT.glob(glob) }
+      .uniq
+      .map { |path| path.relative_path_from(ROOT).to_s }
+      .sort
+  end
 
   def report(plan, unconfirmed, leftovers)
     puts("strings: #{plan.size}, unconfirmed: #{unconfirmed.size}, leftovers: #{leftovers.size}")

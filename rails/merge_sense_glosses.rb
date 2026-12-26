@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 source = Rails.root.join(ENV["IN"] || "tmp/translate")
 files = Pathname.glob(source.join("out-*.jsonl")).sort
 abort("no files in #{source}") if files.empty?

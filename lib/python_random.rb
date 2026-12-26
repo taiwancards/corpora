@@ -22,7 +22,7 @@ module Corpus
       result = 0
       shift = 0
       while bits.positive?
-        take = bits < 32 ? bits : 32
+        take = [bits, 32].min
         word = genrand
         word >>= (32 - take) if take < 32
         result |= word << shift
@@ -70,20 +70,20 @@ module Corpus
     def init_genrand(seed)
       @state[0] = seed & MASK32
       (1...N).each do |i|
-        @state[i] = (1812433253 * (@state[i - 1] ^ (@state[i - 1] >> 30)) + i) & MASK32
+        @state[i] = ((1_812_433_253 * (@state[i - 1] ^ (@state[i - 1] >> 30))) + i) & MASK32
       end
 
       @index = N
     end
 
     def init_by_array(key)
-      init_genrand(19650218)
+      init_genrand(19_650_218)
       i = 1
       j = 0
       k = [N, key.length].max
 
       k.downto(1) do
-        @state[i] = ((@state[i] ^ ((@state[i - 1] ^ (@state[i - 1] >> 30)) * 1664525)) + key[j] + j) & MASK32
+        @state[i] = ((@state[i] ^ ((@state[i - 1] ^ (@state[i - 1] >> 30)) * 1_664_525)) + key[j] + j) & MASK32
         i += 1
         j += 1
         if i >= N
@@ -95,7 +95,7 @@ module Corpus
       end
 
       (N - 1).downto(1) do
-        @state[i] = ((@state[i] ^ ((@state[i - 1] ^ (@state[i - 1] >> 30)) * 1566083941)) - i) & MASK32
+        @state[i] = ((@state[i] ^ ((@state[i - 1] ^ (@state[i - 1] >> 30)) * 1_566_083_941)) - i) & MASK32
         i += 1
         if i >= N
           @state[0] = @state[N - 1]

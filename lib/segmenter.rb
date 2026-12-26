@@ -109,7 +109,7 @@ module Segmenter
     [word_counts, char_counts]
   end
 
-  def expectation_maximisation(runs, words, limit, rounds:)
+  def expectation_maximization(runs, words, limit, rounds:)
     word_counts, char_counts = naive_counts(runs, words, limit)
 
     rounds.times do

@@ -3,7 +3,6 @@
 
 require "zip"
 require "fileutils"
-require "pathname"
 
 root = Pathname(ARGV.fetch(0))
 media = ARGV[1] && Pathname(ARGV[1])

@@ -1,7 +1,6 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require "pathname"
 require "zip"
 
 directory = Pathname(ARGV.fetch(0))

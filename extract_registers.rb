@@ -17,7 +17,7 @@ MODERN = /[的了是在有和]/
 BAIHUA = /[的了嗎呢吧著就很說]/
 
 WIKI_STRIP = [
-  [/<ref[^>]*>.*?<\/ref>|<ref[^>]*\/>/m, ""],
+  [%r{<ref[^>]*>.*?</ref>|<ref[^>]*/>}m, ""],
   [/\{\{.*?\}\}/m, ""],
   [/\{\|.*?\|\}/m, ""],
   [/<!--.*?-->/m, ""],
@@ -57,7 +57,7 @@ def wiki_pages(path)
 
   Sentences.each_bz2_line(path) do |line|
     if line.include?("<title>")
-      title = Corpus.strip(line.sub(/.*<title>(.*?)<\/title>.*/m, "\\1"))
+      title = Corpus.strip(line.sub(%r{.*<title>(.*?)</title>.*}m, "\\1"))
     elsif line.include?("<text")
       inside = true
       body = [line.include?(">") ? line.split(">", 2)[1] : ""]
@@ -135,7 +135,7 @@ def extract_wikisource_dump(cap: Integer(ENV.fetch("WIKISOURCE_CAP", "200000")))
   path = Corpus.corpora("wikisource_dump/zhwikisource.xml.bz2")
   return Corpus.say("wikisource_dump: no file, skipped") unless path.exist?
 
-  random = Corpus::PythonRandom.new(20260724)
+  random = Corpus::PythonRandom.new(20_260_724)
   out = []
   seen = 0
 

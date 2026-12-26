@@ -57,7 +57,7 @@ per_corpus = CORPORA.filter_map do |name, source|
   runs = source.call.flat_map { |text| text.scan(Segmenter::CORPUS_HAN_RUN) }
   next Corpus.say("#{name}: no data, skipped") if runs.empty?
 
-  word_counts, char_counts = Segmenter.expectation_maximisation(runs, words, limit, rounds: ROUNDS)
+  word_counts, char_counts = Segmenter.expectation_maximization(runs, words, limit, rounds: ROUNDS)
   Corpus.report(name, runs: runs.length, tokens: word_counts.each_value.sum)
   [name, word_counts, char_counts]
 end

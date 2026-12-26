@@ -2,7 +2,6 @@
 
 require "fileutils"
 require "json"
-require "set"
 
 require_relative "audio"
 require_relative "booklet"
@@ -45,8 +44,8 @@ module Tocfl
       numbers = paper[:answers].keys.map(&:to_i).sort
       @booklet = Booklet.new(@document, numbers).parse
       @report[:problems].concat(@booklet.log)
-      @script_document = listening? && paper[:transcript] && File.exist?(File.join(@papers_dir, paper[:transcript])) ? Document
-        .new(File.join(@papers_dir, paper[:transcript])) : nil
+      transcript = File.join(@papers_dir, paper[:transcript]) if listening? && paper[:transcript]
+      @script_document = Document.new(transcript) if transcript && File.exist?(transcript)
       @script = @script_document && Script.new(@script_document).parse
 
       parts = build_parts
@@ -151,6 +150,7 @@ module Tocfl
       "九" => 9,
       "十" => 10
     }.freeze
+    private_constant :NUMERALS
 
     def stated_pauses(part)
       text = Array(part[:instruction]&.rows).map(&:compact_text).join
@@ -200,7 +200,7 @@ module Tocfl
         path = @cropper.crop(
           page,
           block_box(page, rows),
-          "part#{number}-intro#{index.zero? ? "" : "-#{index + 1}"}",
+          "part#{number}-intro#{"-#{index + 1}" unless index.zero?}",
           pad: 4
         )
         note_crop(@cropper, path, :intro)
@@ -245,15 +245,15 @@ module Tocfl
     end
 
     CLOZE_MARK = /[（(]\s*(\d{1,3})\s*[)）]/
+    private_constant :CLOZE_MARK
 
     def with_cloze(entries)
       present = @booklet
         .parts
         .flat_map { |part| part[:entries] }
         .select { |kind, _| kind == :item }
-        .map { |_, item| item.number }
-        .to_set
-      missing = paper[:answers].keys.map(&:to_i).to_set - present - @cloze_taken.to_a
+        .to_set { |_, item| item.number }
+      missing = paper[:answers].keys.to_set(&:to_i) - present - @cloze_taken.to_a
       merged = entries
         .chunk_while { |(kind_a, a), (kind_b, b)| kind_a == :content && kind_b == :content && a.page == b.page }
         .map do |run|
@@ -404,6 +404,7 @@ module Tocfl
     end
 
     SLACK = 8
+    private_constant :SLACK
 
     def transcript_pictures(script_group, id)
       index = @script.groups.index(script_group)
@@ -412,7 +413,7 @@ module Tocfl
       rows.group_by(&:page).each_with_index.filter_map do |(page, list), position|
         box = Box.around(list.map(&:box))
         box = Box.around([box, @script_document.ink_box(page, box.pad(2))])
-        name = "t-#{id}#{position.zero? ? "" : "-#{position + 1}"}"
+        name = "t-#{id}#{"-#{position + 1}" unless position.zero?}"
         note_crop(@script_cropper, @script_cropper.crop(page, box, name, pad: 4), :transcript)
       end
     end
@@ -517,7 +518,7 @@ module Tocfl
         line = line_text(row.words, row.page)
         previous = index.positive? ? rows[index - 1] : nil
         following = rows[index + 1]
-        ended = previous && previous.compact_text.match?(/[。！？」』：…]\z/)
+        ended = previous&.compact_text&.match?(/[。！？」』：…]\z/)
         fresh = previous.nil? ||
           row.compact_text.match?(Booklet::PASSAGE_MARK) ||
           previous.compact_text.match?(Booklet::PASSAGE_MARK) ||
@@ -526,7 +527,7 @@ module Tocfl
           row.words.first.text.match?(LIST_MARK) ||
           row.compact_text.start_with?("現在請聽") ||
           previous.x0 > left +
-          60 ||
+            60 ||
           (ended && heading?(row, following, left, widest))
         if fresh
           out << line
@@ -546,14 +547,15 @@ module Tocfl
     end
 
     LIST_MARK = /\A(\d{1,3}[.．]|[ⅠⅡⅢⅣⅤ][.．]?)\z/
+    private_constant :LIST_MARK
 
     def heading?(row, following, left, widest)
       !following.nil? &&
         row.x1 < widest -
-        80 &&
+          80 &&
         !row.compact_text.match?(/[。！？」』：…，、；]\z/) &&
         following.x0 > left +
-        10
+          10
     end
 
     def columns(rows)
@@ -573,7 +575,7 @@ module Tocfl
         last = split[:last]
         while (following = rows[last + 1]) &&
             following.y0 -
-            rows[last].y1 < following.height &&
+                rows[last].y1 < following.height &&
             (following.x1 < middle || following.x0 > middle)
           last += 1
         end
@@ -634,7 +636,9 @@ module Tocfl
     end
 
     SLOT = /\A[（(]?(\d{1,3}|[IVX]{1,4}|[ⅠⅡⅢⅣⅤ])[)）]?\z/
+    private_constant :SLOT
     BOX = "□"
+    private_constant :BOX
 
     def slot?(page, token)
       (token.y1 - 4).step(token.y1 + 5, 0.5).any? do |y|
@@ -762,7 +766,7 @@ module Tocfl
         row.words.all? { |token| @booklet.shadow_tokens.include?(token) } &&
           row.box.overlap_x(union).positive? &&
           row.y1 > union.y0 -
-          6 &&
+            6 &&
           row.y0 < union.y0
       end
 
@@ -770,7 +774,7 @@ module Tocfl
         Text.residue?(token.text) &&
           token.box.center_y.between?(union.y0, union.y1) &&
           token.x0 < union.x1 +
-          24 &&
+            24 &&
           token.x1 > union.x0
       end
 
@@ -872,7 +876,7 @@ module Tocfl
       script_options = @script ? @script.options(item.number) : {}
       options = letters.map do |letter|
         option = item.options.find { |candidate| candidate.letter == letter }
-        next ({"k" => letter, "text" => nil, "image" => nil}) unless option
+        next {"k" => letter, "text" => nil, "image" => nil} unless option
 
         image = nil
         text = nil
@@ -934,7 +938,7 @@ module Tocfl
 
     def foreign_marks(page, own, labels: true)
       @booklet.markers.select do |token|
-        token.page == page && own.none? { |mine| mine == token } && (labels || !token.text.match?(Text::LABEL_ONLY))
+        token.page == page && own.none?(token) && (labels || !token.text.match?(Text::LABEL_ONLY))
       end
     end
 
@@ -975,7 +979,7 @@ module Tocfl
       @report[:crop_findings] = findings.map { |finding| "#{finding.image}: #{finding.reason}" }
       return if findings.empty? || @crop_check != :fail
 
-      raise CropError, "#{findings.size} crops cut or hold a neighbour: #{@report[:crop_findings].join("; ")}"
+      raise CropError, "#{findings.size} crops cut or hold a neighbor: #{@report[:crop_findings].join("; ")}"
     end
 
     def issues(text, document: @document, **limits)
@@ -1116,7 +1120,7 @@ module Tocfl
           instruction = part[:instruction]
           images = Array(instruction&.rows).group_by(&:page).each_with_index.filter_map do |(page, rows), position|
             box = edition_block_box(document, booklet, page, rows)
-            path = cropper.crop(page, box, "part#{index + 1}-intro#{position.zero? ? "" : "-#{position + 1}"}", pad: 4)
+            path = cropper.crop(page, box, "part#{index + 1}-intro#{"-#{position + 1}" unless position.zero?}", pad: 4)
             note_crop(cropper, path, :intro, key: path&.sub("img/", "img/#{code}/"))
           end
 
@@ -1301,7 +1305,7 @@ module Tocfl
       parsed = parsed_numbers(booklet)
       raw = (1..document.page_count).map { |page| document.words(page).map(&:text).join }.join
       printed = cloze_plain(raw)
-      marks = raw.scan(CLOZE_MARK).flatten.map(&:to_i).to_set
+      marks = raw.scan(CLOZE_MARK).flatten.to_set(&:to_i)
       parts.flat_map { |part| part["groups"].select { |group| group["options_shared"] } }.sum do |group|
         numbers = group["items"].map { |item| item["n"] }.reject { |number| parsed.include?(number) }
         options = group["items"].first["options"].map { |option| option["text"] }
@@ -1428,8 +1432,8 @@ module Tocfl
       @report[:image_items] = items.size - @report[:text_items] - @report[:picture_items]
       @report[:withheld] = items.reject { |item| item_has_text?(item) }.filter_map { |item|
         unless [item["stem"], *item["options"]].all? { |piece|
-            piece["text"].nil? && (piece["image"].nil? || pictures.include?(piece["image"]))
-          }
+          piece["text"].nil? && (piece["image"].nil? || pictures.include?(piece["image"]))
+        }
           item["n"]
         end
       }
@@ -1444,16 +1448,16 @@ module Tocfl
 
     def pictures = (@pictures ||= Set.new)
 
-    def walk(node, &block)
+    def walk(node, &)
       case node
       when Hash
         node.each do |key, value|
           yield(key, value)
-          walk(value, &block)
+          walk(value, &)
         end
 
       when Array
-        node.each { |value| walk(value, &block) }
+        node.each { |value| walk(value, &) }
       end
     end
   end

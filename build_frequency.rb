@@ -17,8 +17,8 @@ ROUNDS = 3
 
 PRODUCTION = ENV.fetch("FREQUENCY_PRODUCTION", "native").split(",").freeze
 MODEL = PRODUCTION == %w[native] ? "" : "_full"
-OUT_DIR = "huayu/frequency#{MODEL}"
-OUT_FILE = "huayu/corpus_frequency#{MODEL}.json"
+OUT_DIR = "huayu/frequency#{MODEL}".freeze
+OUT_FILE = "huayu/corpus_frequency#{MODEL}.json".freeze
 
 def sources
   Corpus
@@ -51,7 +51,7 @@ per_corpus = sources.filter_map do |slug, register|
   runs = texts(slug).flat_map { |text| text.scan(Segmenter::CORPUS_HAN_RUN) }
   next if runs.empty?
 
-  word_counts, char_counts = Segmenter.expectation_maximisation(runs, words, limit, rounds: ROUNDS)
+  word_counts, char_counts = Segmenter.expectation_maximization(runs, words, limit, rounds: ROUNDS)
   Corpus.say(
     format(
       "%-18s %-14s runs %8d  tokens %9d  distinct %6d",
@@ -156,10 +156,8 @@ applied = by_register.keys.to_h { |register| [register, WEIGHTS.fetch(register, 
   value.zero?
 }
 Corpus.say("production: #{PRODUCTION.join(", ")}")
-Corpus.say(
-  "weights: " +
-    applied.sort_by { |_, value| -value }.map { |key, value| format("%s %.3f", key, value / used) }.join(", ")
-)
+shares = applied.sort_by { |_, value| -value }.map { |key, value| format("%s %.3f", key, value / used) }
+Corpus.say("weights: #{shares.join(", ")}")
 Corpus.say("")
 Corpus.say("top 15 by raw frequency:")
 entries["words"].max_by(15) { |_, entry| entry["f"] }.each do |token, entry|

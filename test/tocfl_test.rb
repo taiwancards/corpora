@@ -129,9 +129,11 @@ class TocflBundleRulesTest < Minitest::Test
     Tocfl::Bundle.new(paper.merge(overrides), papers_dir: "/nowhere", media_dir: "/nowhere", out_dir: Dir.mktmpdir)
   end
 
-  def instruction(text) = {
-    instruction: Tocfl::Booklet::Instruction.new(rows: [row(word(text, 90, 100, 500, 113))], text: text)
-  }
+  def instruction(text)
+    {
+      instruction: Tocfl::Booklet::Instruction.new(rows: [row(word(text, 90, 100, 500, 113))], text: text)
+    }
+  end
 
   def test_a_missing_time_limit_fails_the_build
     error = assert_raises(ArgumentError) { bundle(minutes: nil).build }
@@ -267,7 +269,7 @@ class TocflFrameTest < Minitest::Test
     assert_equal([10, 15, 31, 41], frame.grow([15, 15, 25, 25]))
   end
 
-  def test_a_neighbour_on_the_edge_is_left_out_without_cutting_content
+  def test_a_neighbor_on_the_edge_is_left_out_without_cutting_content
     dark = (12..18).flat_map { |x| (12..18).map { |y| [x, y] } } +
       (30..40).flat_map { |x| (5..40).map { |y| [x, y] } }
     frame = Tocfl::Frame.new(ink(60, 60, dark), [], [0, 0, 60, 60])
@@ -298,7 +300,7 @@ class TocflAbsorbTest < Minitest::Test
     assert_equal([8, 10, 33, 35], frame.absorb(rect, [], 8))
   end
 
-  def test_a_large_neighbour_is_not_taken_in
+  def test_a_large_neighbor_is_not_taken_in
     dark = (10..30).flat_map { |x| (10..30).map { |y| [x, y] } } +
       (5..140).flat_map { |x| (36..140).map { |y| [x, y] } }
     frame = Tocfl::Frame.new(ink(150, 150, dark), [], [0, 0, 150, 150])

@@ -30,7 +30,7 @@ def strip_html(text)
   CGI.unescapeHTML(text.to_s).gsub(BREAK, "\n").gsub(TAG, "").gsub(SPACE, " ")
 end
 
-def han_length(text) = text.unpack("U*").count { |code| code >= 0x4E00 && code <= 0x9FFF }
+def han_length(text) = text.unpack("U*").count { |code| code.between?(0x4E00, 0x9FFF) }
 
 def sentences_from(text)
   return to_enum(:sentences_from, text) unless block_given?

@@ -2,6 +2,7 @@
 import glob
 import json
 import os
+import pathlib
 import subprocess
 import tempfile
 from collections import Counter
@@ -29,8 +30,7 @@ def mock_text():
             txt = os.path.join(tmp, base + ".txt")
             subprocess.run(["pdftotext", "-q", pdf, txt], check=False)
             if os.path.exists(txt):
-                with open(txt, encoding="utf-8", errors="ignore") as handle:
-                    chunks.append(handle.read())
+                chunks.append(pathlib.Path(txt).read_text(encoding="utf-8", errors="ignore"))
     return "\n".join(chunks)
 
 
@@ -54,10 +54,7 @@ def main():
         tbcl_level = next((tbcl_levels[f] for f in forms if f in tbcl_levels), None)
         hits = sum(corpus.count(f) for f in forms)
 
-        streety = (
-            item.get("origin") in STREET_ORIGINS
-            or item.get("register") in STREET_REGISTERS
-        )
+        streety = item.get("origin") in STREET_ORIGINS or item.get("register") in STREET_REGISTERS
 
         if listed_level or tbcl_level:
             status = "exam_listed"
@@ -93,9 +90,7 @@ def main():
         if i["exam_status"] == "exam_listed"
         and (i.get("origin") in STREET_ORIGINS or i.get("register") in STREET_REGISTERS)
     ]
-    print(
-        "street-flavored but officially listed:", len(street_listed), street_listed[:15]
-    )
+    print("street-flavored but officially listed:", len(street_listed), street_listed[:15])
 
 
 if __name__ == "__main__":

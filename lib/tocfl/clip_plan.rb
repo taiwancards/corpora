@@ -77,9 +77,7 @@ module Tocfl
         end
       end
 
-      if @opening.empty? && @intros[1].size > 1 && @intros[1].first.seconds < ANNOUNCEMENT
-        @opening << @intros[1].shift
-      end
+      @opening << @intros[1].shift if @opening.empty? && @intros[1].size > 1 && @intros[1].first.seconds < ANNOUNCEMENT
 
       @part_groups.each do |groups|
         groups.each do |group|

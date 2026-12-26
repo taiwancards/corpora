@@ -43,7 +43,7 @@ end
 def variant_list(value) = value.to_s.split.map { |item| glyph(item.split("<").first) }
 
 def opencc(name)
-  OPENCC.join(name).each_line.each_with_object({}) do |line, memo|
+  OPENCC.join(name).each_line.with_object({}) do |line, memo|
     next if line.start_with?("#") || !line.include?("\t")
 
     key, values = line.chomp.split("\t", 2)
@@ -52,7 +52,7 @@ def opencc(name)
 end
 
 def cns_pairs(name)
-  CNS.join(name).each_line.each_with_object({}) do |line, memo|
+  CNS.join(name).each_line.with_object({}) do |line, memo|
     code, *rest = line.split("\t").map(&:strip)
     memo[code] = rest unless code.nil? || rest.empty?
   end

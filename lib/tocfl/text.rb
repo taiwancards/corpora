@@ -39,7 +39,7 @@ module Tocfl
       ranges << [position, raw.size] unless raw[position..].to_s.strip.empty?
       return [word] if ranges.size <= 1
 
-      cumulative = raw.each_char.each_with_object([0.0]) { |char, sums| sums << (sums.last + weight(char)) }
+      cumulative = raw.each_char.with_object([0.0]) { |char, sums| sums << (sums.last + weight(char)) }
       unit = word.box.width / [cumulative.last, 0.5].max
       ranges.map do |from, to|
         piece = raw[from...to].strip

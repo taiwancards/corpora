@@ -1,7 +1,5 @@
 # frozen_string_literal: true
 
-require "set"
-
 module JapaneseBridge
   module Kana
     SMALL = "ャュョァィゥェォヮ"
@@ -227,7 +225,7 @@ module JapaneseBridge
     SMALL_STROKES = 1
     SMALL_PARTS = 3
 
-    def initialize(pairs:, components:, parts:, strokes: {}, counterpart: -> (_) { })
+    def initialize(pairs:, components:, parts:, strokes: {}, counterpart: -> (_) {})
       @pairs = pairs
       @components = components
       @parts = parts
@@ -368,7 +366,8 @@ module JapaneseBridge
         reliability = expected ? hits.length.fdiv(group.length).round(3) : nil
         [
           cue,
-          {"total" => group.length, "codas" => codas, "reliability" => reliability, "exceptions" => sample(misses)}.compact
+          {"total" => group.length, "codas" => codas, "reliability" => reliability,
+           "exceptions" => sample(misses)}.compact
         ]
       end
     end

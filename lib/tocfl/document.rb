@@ -309,12 +309,16 @@ module Tocfl
           next unless ink.bytes.getbyte(row + x) < level
           next if masks.any? && masked(masks, x, y)
 
-          found = found ? [[found[0], x].min, [found[1], y].min, [found[2], x + 1].max, [found[3], y + 1].max] : [
-            x,
-            y,
-            x + 1,
-            y + 1
-          ]
+          found = if found
+            [[found[0], x].min, [found[1], y].min, [found[2], x + 1].max, [found[3], y + 1].max]
+          else
+            [
+              x,
+              y,
+              x + 1,
+              y + 1
+            ]
+          end
         end
       end
 
